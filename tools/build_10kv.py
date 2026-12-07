@@ -197,11 +197,16 @@ def pcb():
     B.text("HV +", 22, 3.5, 1.5, thick=0.3)
     B.text("HV - (RETURN)", 32, 61, 1.5, thick=0.3)
     B.text("DIVIDER", 96, 3.5, 1.0, thick=0.15)
-    B.text("NO COPPER: HV ISOLATION ZONE", 38, 35, 1.2, thick=0.2)
-    B.text("SCALE: 10 V = ____ kV", 38, 41, 1.5, thick=0.25)
-    B.text("GAIN (R6/R7 hand fitted):", 38, 46, 1.0, thick=0.18)
-    B.text("R2 200k: x1   R6 = 0R   R7 = not fitted", 38, 49, 1.0, thick=0.18)
-    B.text("R2 100k: x2   R6 = R7 = 10k 0.1%", 38, 52, 1.0, thick=0.18)
+    B.text("NO COPPER: HV ISOLATION ZONE", 38, 33.8, 1.0, thick=0.18)
+    # marker-pen field: this board's fitted values and ratio
+    bx0, bx1, by0, by1 = 12, 64, 36, 45.5
+    for a, b in [((bx0, by0), (bx1, by0)), ((bx1, by0), (bx1, by1)), ((bx1, by1), (bx0, by1)), ((bx0, by1), (bx0, by0))]:
+        B.silk_line(a, b, w=0.25)
+    B.text("THIS BOARD:  R2 = _______   R6 = _______   R7 = _______", 38, 38.5, 1.0, thick=0.18)
+    B.text("RATIO  1 : __________     10 V = ______ kV", 38, 42.5, 1.3, thick=0.22)
+    B.text("GAIN (R6/R7 hand fitted, both give 10 V = 10 kV):", 38, 48, 1.0, thick=0.18)
+    B.text("R2 200k: x1   R6 = 0R   R7 = not fitted", 38, 50.5, 1.0, thick=0.18)
+    B.text("R2 100k: x2   R6 = R7 = 10k 0.1%", 38, 53, 1.0, thick=0.18)
     B.text("R6 ALWAYS FITTED (0R = x1)", 86, 53.5, 0.8, thick=0.15)
     B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
