@@ -52,7 +52,7 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
 - **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
 - **J2**: due fili verso l'ADC (OUT, GND).
-- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a ~45 mm l'uno dall'altro, separati dalla fessura S2 (percorso superficiale ~47 mm).
+- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a ~37 mm in aria l'uno dall'altro, separati dalla fessura S2 (percorso superficiale ~43 mm attorno alla fessura).
 
 ## Isolamento: distanze (creepage e clearance)
 
@@ -63,7 +63,7 @@ Con una vernice protettiva (conformal coating, colonna A5) basterebbero circa 31
 | Percorso | Distanza in aria | Distanza superficiale (creepage) |
 |---|---|---|
 | Rame HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
-| HV+ (J1) ↔ HV− (J5) e pista di ritorno | ≥ 50 mm | ≥ 54 mm (attorno alla fessura S2) |
+| HV+ (J1) ↔ HV− (J5) e pista di ritorno | ≥ 37 mm | ~43 mm (attorno alla fessura S2): sotto i 50 mm B2, sopra i 31 mm A5 → **vernice protettiva consigliata** |
 | Rame HV ↔ zona di controllo (massa, elettronica) | ≥ 52 mm | ≥ 65 mm (attorno alla fessura S2) |
 | Rame HV ↔ foro di fissaggio H1 (torretta di plastica) | ≥ 7,9 mm | — |
 | Punto centrale DIV (R2/F1) ↔ zona di controllo | ≥ 9,5 mm | ≥ 29 mm (attorno alla fessura S2) |
@@ -73,7 +73,7 @@ quindi la distanza dal controllo è ampiamente sufficiente.
 
 Accorgimenti adottati:
 - **Fessura fresata sotto il corpo di R1** (2 × 48,5 mm): niente percorso superficiale sotto il resistore, dove si accumulano sporco e flussante.
-- **Fessura S2** (2 × 96 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
+- **Fessura S2** (2 × 102 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
 - **Nessun piano di massa** nelle zone HV e partitore: il rame GND c'è solo nella zona di controllo (in basso a destra).
 - Piazzole HV grandi e rotonde (piazzole filo Ø8 mm, piazzole di R1 Ø3,5 mm) e piste larghe 2,5 mm: meno campo sui bordi, meno effetto corona.
 - Una regola DRC nel progetto (`.kicad_dru`) vieta rame a meno di **20 mm** dalla rete HV e i fori di fissaggio a meno di 6 mm.
