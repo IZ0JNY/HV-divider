@@ -8,9 +8,9 @@ BAV199 (clamp),D1,SOT-23,C68971
 SS54,D2,D_SMC,C22452
 LED red,D3,LED_0805_2012Metric,C84256
 4A slow,F2,Fuse_1206_3216Metric,C206971
-OUT to ADC,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952
-12V IN (esterna),J3,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952
-9V OUT isolato,J6,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C474952
+OUT to ADC,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465
+12V IN (esterna),J3,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465
+9V OUT isolato,J6,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465
 10k,R4,R_0805_2012Metric,C17414
 100R,R5,R_0805_2012Metric,C17408
 4k7,R8,R_0805_2012Metric,C17673
