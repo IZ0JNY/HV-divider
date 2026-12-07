@@ -38,7 +38,7 @@ def axial(name, L, D, P, pad=3.5, drill=1.3, with_slot=False, descr=""):
     x0 = (P - L) / 2.0
     tht(fp, "1", 0, 0, pad, drill); tht(fp, "2", P, 0, pad, drill)
     if with_slot:
-        sl = P - pad - 6.0
+        sl = min(P - pad - 6.0, L - 2.5)
         slot(fp, P / 2.0, 0, sl, 2.0)
     # body outline on silk + fab
     for layer, w in ((pcbnew.F_SilkS, 0.15), (pcbnew.F_Fab, 0.1)):
@@ -98,6 +98,8 @@ def wire_pad(name="HV_WirePad_D8_Drill1.8_TieHoles"):
 
 FOOTPRINTS = [
     lambda: axial("R_Axial_HV_L51_D9_P58", 51, 9, 58, with_slot=True, descr="HV glass-glaze resistor 5 W (HVR80A style), L51 D9, pitch 58 mm, slot under body"),
+    lambda: axial("R_Axial_HV_L51_D9_P63", 51, 9, 63, with_slot=True, descr="HV glass-glaze resistor 5 W (HVR80A style), L51 D9, pitch 63 mm (extra room for lead bending), slot under body"),
+    lambda: axial("R_Axial_L18_D8_P29", 18, 8, 29, pad=3.0, drill=1.2, descr="Glass-glaze resistor 2 W, L18 D8, pitch 29 mm (extra room for lead bending)"),
     lambda: axial("R_Axial_L18_D8_P24", 18, 8, 24, pad=3.0, drill=1.2, descr="Glass-glaze resistor 2 W, L18 D8, pitch 24 mm"),
     lambda: axial("R_Axial_L24_D9_P30", 24, 9, 30, pad=3.0, drill=1.2, descr="Glass-glaze resistor 3 W, L24 D9, pitch 30 mm"),
     lambda: axial("R_Axial_L100_D9_P110", 100, 9, 110, pad=3.5, drill=1.3, descr="Glass-glaze resistor 10 W, L100 D9, pitch 110 mm"),
