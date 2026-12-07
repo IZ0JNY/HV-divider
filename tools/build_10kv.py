@@ -193,7 +193,7 @@ def pcb():
     # isolation slot: HV row + divider tap (top) vs. control electronics (bottom)
     B.slot_h(4, 106, 29.5, 2.0)
     # silkscreen
-    B.text("! HIGH VOLTAGE 10 kV !", 50, 3.5, 2.0, thick=0.35)
+    B.text("! HIGH-VOLTAGE 10 kV !", 50, 3.5, 2.0, thick=0.35)
     B.text("HV +", 22, 3.5, 1.5, thick=0.3)
     B.text("HV - (RETURN)", 32, 61, 1.5, thick=0.3)
     B.text("DIVIDER", 96, 3.5, 1.0, thick=0.15)
