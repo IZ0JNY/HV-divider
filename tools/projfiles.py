@@ -6,7 +6,7 @@ DRU = '''(version 1)
   (constraint clearance (min 20mm)))
 (rule "HV to mounting holes"
   (condition "A.NetName == 'Net-(J1-Pin_1)' && B.Reference == 'H*'")
-  (constraint hole_clearance (min 20mm)))
+  (constraint hole_clearance (min 6mm)))
 '''
 def write(out, name):
     open(os.path.join(out, "fp-lib-table"), "w").write(

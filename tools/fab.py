@@ -13,30 +13,50 @@ subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "
 z = os.path.join(out, name + "_gerber_JLCPCB.zip")
 with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(glob.glob(g + "/*")): zf.write(f, os.path.basename(f))
-# BOM (JLCPCB format), one per assembly variant if the build module defines VARIANTS
-def write_bom(fname, over):
-    rows = {}
+# BOM + CPL for JLCPCB assembly: one pair per variant. SMD parts only are assembled by JLC,
+# THT/HV parts (R1, R2, F1, J1-J3, J5) are hand soldered and listed in a separate full BOM.
+ROT_FIX = [("SOT-23", 180), ("SOIC-", 270)]   # KiCad -> JLC model orientation
+pcbobj = __import__("pcbnew").LoadBoard(pcb)
+smd = {}
+for fp in pcbobj.GetFootprints():
+    if fp.GetAttributes() & __import__("pcbnew").FP_SMD:
+        smd[fp.GetReference()] = fp
+def parts(over):
     for c in M.COMPS:
         if c.get("pcb") is False or c["ref"].startswith("#") or c.get("nobom"): continue
-        val, mpn = c["value"], c.get("mpn", "")
+        val, mpn, lcsc = c["value"], c.get("mpn", ""), c.get("lcsc", "")
         if c["ref"] in over:
             if over[c["ref"]] is None: continue
-            val, mpn = over[c["ref"]]
-        key = (val, c["fp"].split(":")[1], c.get("lcsc", ""), mpn, bool(c.get("dnp")))
-        rows.setdefault(key, []).append(c["ref"])
-    with open(os.path.join(out, fname), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Qty", "Note"])
-        for (val, fp, lcsc, mpn, dnp), refs in sorted(rows.items(), key=lambda r: r[1][0]):
-            w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), "NON MONTARE" if dnp else ""])
-for f in glob.glob(os.path.join(out, "*_BOM*.csv")): os.remove(f)
-for vname, over in getattr(M, "VARIANTS", {"": {}}).items():
-    write_bom(name + "_BOM" + ("_" + vname if vname else "") + ".csv", over)
-# CPL (SMD only)
+            o = over[c["ref"]]; val, mpn = o[0], o[1]; lcsc = o[2] if len(o) > 2 else lcsc
+        if c.get("dnp"): continue
+        yield c["ref"], val, c["fp"].split(":")[1], lcsc, mpn
+def group(items):
+    rows = {}
+    for ref, val, fp, lcsc, mpn in items: rows.setdefault((val, fp, lcsc, mpn), []).append(ref)
+    return sorted(rows.items(), key=lambda r: r[1][0])
+for f in glob.glob(os.path.join(out, "*.csv")): os.remove(f)
 tmp = os.path.join(out, "pos.csv")
 subprocess.run(["kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--smd-only", "--side", "both", "--use-drill-file-origin", "-o", tmp, pcb], check=True, capture_output=True)
-with open(tmp) as f, open(os.path.join(out, name + "_CPL.csv"), "w", newline="") as fo:
-    r = csv.DictReader(f); w = csv.writer(fo); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-    for row in r:
-        w.writerow([row["Ref"], row["PosX"] + "mm", row["PosY"] + "mm", "Top" if row["Side"] == "top" else "Bottom", row["Rot"]])
-os.remove(tmp)
-print(os.listdir(out), os.listdir(g))
+pos = list(csv.DictReader(open(tmp))); os.remove(tmp)
+for vname, over in getattr(M, "VARIANTS", {"": {}}).items():
+    sfx = "_" + vname if vname else ""
+    items = list(parts(over))
+    asm = [it for it in items if it[0] in smd]
+    with open(os.path.join(out, name + "_JLC_BOM" + sfx + ".csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
+        for (val, fp, lcsc, mpn), refs in group(asm): w.writerow([val, ",".join(refs), fp, lcsc])
+    with open(os.path.join(out, name + "_JLC_CPL" + sfx + ".csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        refs = {it[0] for it in asm}
+        for row in pos:
+            if row["Ref"] not in refs: continue
+            rot = float(row["Rot"])
+            for k, d in ROT_FIX:
+                if smd[row["Ref"]].GetFPID().GetLibItemName().wx_str().startswith(k): rot += d
+            rot %= 360
+            w.writerow([row["Ref"], "%.3fmm" % float(row["PosX"]), "%.3fmm" % float(row["PosY"]), "Top" if row["Side"] == "top" else "Bottom", "%g" % rot])
+    with open(os.path.join(out, name + "_BOM_completa" + sfx + ".csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Qty", "Montaggio"])
+        for (val, fp, lcsc, mpn), refs in group(items):
+            w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), "JLC (SMD)" if refs[0] in smd else "a mano (THT)"])
+print(sorted(os.listdir(out)))
