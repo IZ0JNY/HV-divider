@@ -16,14 +16,14 @@ COMPS = [
  dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV+ (10 kV max)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
  dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV- (ritorno alimentatore HV)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "GND"}, at=(30.48, 93.98), rot=180),
  dict(ref="R1", sym="Device:R", value="200M 5W 15kV", fp="HV_Divider:R_Axial_HV_L51_D9_P63", nets={"1": "HV", "2": "DIV"}, at=(48.26, 60.96), rot=90, wired=('1', '2')),
- dict(ref="R2", sym="Device:R", value="200k/100k 2W", fp="HV_Divider:R_Axial_L18_D8_P29", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fpos={"Reference": (-8.5, -1.27), "Value": (-15.5, 1.27)}, fields={"Note": "200k (div. n.1) o 100k (div. n.2), 2 W"}, wired=('1',)),
+ dict(ref="R2", sym="Device:R", value="200k 2W", fp="HV_Divider:R_Axial_L18_D8_P29", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fpos={"Reference": (-8.5, -1.27), "Value": (-11.0, 1.27)}, wired=('1',)),
  dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, fpos={"Reference": (-6.5, -3.0), "Value": (10.0, 8.0)}, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
  dict(ref="R4", sym="Device:R", value="10k", fp=R0805, nets={"1": "DIV", "2": "VPROT"}, at=(95.25, 60.96), rot=90, wired=('1', '2'), mpn="0805 10k 1%", lcsc="C17414"),
  dict(ref="D1", sym="Diode:BAV99", value="BAV199 (clamp)", fp="Package_TO_SOT_SMD:SOT-23", nets={"1": "GND", "2": "+12V", "3": "VPROT"}, at=(109.22, 73.66), rot=180, wired=('3',), mpn="BAV199,215", lcsc="C68971"),
  dict(ref="C1", sym="Device:C", value="10n C0G", fp=C0805, nets={"1": "VPROT", "2": "GND"}, at=(121.92, 73.66), wired=('1',), mpn="CL21C103JBFNNNE (C0G 50V)", lcsc="C27071"),
  dict(ref="U1", nc_unlisted=True, sym="Amplifier_Operational:OPA333xxD", value="OPA197ID", fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", nets={"3": "VPROT", "2": "FB", "6": "BUF", "7": "+12V", "4": "GND"}, at=(139.7, 63.5), ds="https://www.ti.com/lit/ds/symlink/opa197.pdf", wired=('2', '3', '6'), mpn="OPA197IDR", lcsc="C79274"),
- dict(ref="R6", sym="Device:R", value="Rf 0R/10k", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R / 0805 10k 0.1%"),
- dict(ref="R7", sym="Device:R", value="Rg NM/10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare / 0805 10k 0.1%"),
+ dict(ref="R6", sym="Device:R", value="Rf 0R (G=1) / 10k (G=2)", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R (G=1) / TNPW080510K0BEEA 10k 0.1% (G=2)"),
+ dict(ref="R7", sym="Device:R", value="Rg NM (G=1) / 10k (G=2)", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare (G=1) / TNPW080510K0BEEA 10k 0.1% (G=2)"),
  dict(ref="R5", sym="Device:R", value="100R", fp=R0805, nets={"1": "BUF", "2": "OUT"}, at=(157.48, 63.5), rot=90, wired=('1', '2'), mpn="0805 100R 1%", lcsc="C17408"),
  dict(ref="JP1", sym="Jumper:SolderJumper_2_Open", value="BYPASS (open)", fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", nets={"1": "VPROT", "2": "OUT"}, at=(139.7, 45.72), wired=('1', '2')),
  dict(ref="J2", sym="Connector:Screw_Terminal_01x02", value="OUT to ADC", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "OUT", "2": "GND"}, at=(180.34, 66.04), wired=('1',), mpn="MKDS 1,5/2-5,08 (o KF128-5.08-2P)"),
@@ -41,10 +41,10 @@ for i, at in enumerate([(127, 111.76), (139.7, 111.76), (152.4, 111.76), (165.1,
     COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M4/M3", fp="MountingHole:MountingHole_4.3mm_M4", nets={}, at=at, nobom=True))
 
 NOTES = [
- ("PARTITORE HV 10 kV  -  10 kV = 10 V (1 V = 1 kV).  div.1: R2=200k, G=x1 (1001:1).  div.2: R2=100k, G=x2 (2001:1)", 25.4, 147.32, 1.8),
+ ("PARTITORE HV  -  R1 200M + R2 200k = 1001:1.   G=1: 10 V = 10 kV.   G=2: 10 V = 5 kV", 25.4, 147.32, 1.8),
  ("Corrente a 10 kV: 50 uA.  P(R1) = 0.5 W (10% di 5 W), V(R1) = 67% di 15 kV.  P(R2) = 0.5 mW.", 25.4, 152.4, 1.5),
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
- ("U1 OPA197 (Ib ~5 pA): div.1 buffer (R6=0R, R7 NM); div.2 guadagno x2 (R6=R7=10k 0.1%). Uscita 10 V a 10 kV.", 25.4, 160.02, 1.5),
+ ("U1 OPA197 (Ib ~5 pA): G=1 buffer (R6=0R, R7 NM); G=2 (R6=R7=10k 0.1%). R6/R7 saldate a mano.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (la stessa del modulo ADC), D2 contro inversione di polarita'.", 25.4, 163.83, 1.5),
  ("H1-H4: fori 4.3 mm per torrette isolanti M4/M3.  JP1: by-pass del buffer (U1 non montato).", 25.4, 167.64, 1.5),
  ("J1 = HV+, J5 = HV- (ritorno alimentatore HV, = GND): piazzole a saldare per filo HV + fori fascetta.", 25.4, 171.45, 1.5),
@@ -53,10 +53,6 @@ NOTES = [
 # BOM variants for JLCPCB assembly: (value, mpn) overrides, None = do not fit
 # R6/R7 (gain) are SMD but hand-soldered by the user per variant: not in the JLC assembly files
 HAND_SMD = ("R6", "R7")
-VARIANTS = {
-    "div1_200k_x1": {"R2": ("200k 2W", ""), "R6": ("0R", "0805 0R", "C17477"), "R7": None},
-    "div2_100k_x2": {"R2": ("100k 2W", ""), "R6": ("10k 0.1%", "TNPW080510K0BEEA 0.1% 25ppm", "C844893"), "R7": ("10k 0.1%", "TNPW080510K0BEEA 0.1% 25ppm", "C844893")},
-}
 
 def schematic():
     G = 93.98    # GND rail
@@ -211,11 +207,14 @@ def pcb():
     bx0, bx1, by0, by1 = 12, 64, 36, 45.5
     for a, b in [((bx0, by0), (bx1, by0)), ((bx1, by0), (bx1, by1)), ((bx1, by1), (bx0, by1)), ((bx0, by1), (bx0, by0))]:
         B.silk_line(a, b, w=0.25)
-    B.text("THIS BOARD:  R2 = _______   R6 = _______   R7 = _______", 38, 38.5, 1.0, thick=0.18)
+    B.text("THIS BOARD:  R6 = _______   R7 = _______   G = _____", 38, 38.5, 1.0, thick=0.18)
     B.text("RATIO  1 : __________     10 V = ______ kV", 38, 42.5, 1.3, thick=0.22)
-    B.text("OUTPUT RATIO SET BY R6/R7", 38, 48, 1.2, thick=0.22)
-    B.text("G=1,  R6: 0Ω,  R7: not fitted", 38, 50.8, 1.2, thick=0.22)
-    B.text("G=2,  R6: 10kΩ,  R7: 10kΩ", 38, 53.6, 1.2, thick=0.22)
+    B.text("HV DIVIDER  (1001 : 1)", 38, 49, 1.2, thick=0.22)
+    B.text("R1: 200MΩ 5W 15kV", 38, 51.8, 1.2, thick=0.22)
+    B.text("R2: 200kΩ 2W", 38, 54.6, 1.2, thick=0.22)
+    B.text("OUTPUT RATIO SET BY R6/R7", 38, 59, 1.2, thick=0.22)
+    B.text("G=1,  R6: 0Ω,  R7: not fitted   (10 V = 10 kV)", 38, 61.8, 1.2, thick=0.22)
+    B.text("G=2,  R6: 10kΩ,  R7: 10kΩ   (10 V = 5 kV)", 38, 64.6, 1.2, thick=0.22)
     B.text("R6 ALWAYS FITTED", 94, 53.3, 0.8, thick=0.15)
     B.text("0Ω, G=1", 94, 55.0, 0.8, thick=0.15)
     B.text("10kΩ, G=2", 94, 56.7, 0.8, thick=0.15)
