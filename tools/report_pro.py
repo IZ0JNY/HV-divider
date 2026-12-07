@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Professional project report (Italian) for HV_Divider_10kV rev7d, DC-Lab style.
+"""Professional project report (Italian) for HV_Divider_10kV rev7e, DC-Lab style.
 usage: python3 tools/report_pro.py <images_dir> <out.pdf>
 images_dir must contain: sch_full.png, blkA..D.png, pcb.png and optionally jlc_*.png (order snapshots)."""
 import sys, os, csv, glob
@@ -31,7 +31,7 @@ GRID = colors.HexColor("#b8c2cf"); GREY = colors.HexColor("#555555"); ORANGE = c
 CREAM = colors.HexColor("#fff6e5"); BLUEBG = colors.HexColor("#eaf1fb"); BLUE = colors.HexColor("#2f6db5")
 GREEN = colors.HexColor("#1a7f37")
 
-TITLE = "HV DIVIDER 10 kV · rev. 7d"
+TITLE = "HV DIVIDER 10 kV · rev. 7e"
 SUB = "Partitore HV con buffer 0–10 V e uscita 9 V isolata"
 FOOT = "Progetto e PCB Ivan IZ0JNY · Gruppo DC-Lab · Documento rev. 1.0 · 07/12/2026"
 
@@ -74,7 +74,7 @@ def on_cover(c, d):
     c.setFont("DV", 9.5); c.drawString(20 * mm, H - 27 * mm, "DOCUMENTAZIONE TECNICA · DC-LAB")
     c.setFont("DVB", 21); c.drawString(20 * mm, H - 44 * mm, "Partitore resistivo per alta tensione")
     c.drawString(20 * mm, H - 54 * mm, "10 kV con buffer 0–10 V e uscita 9 V isolata")
-    c.setFont("DV", 10.5); c.drawString(20 * mm, H - 66 * mm, "Scheda HV_Divider_10kV — revisione 7d (KiCad 7, produzione JLCPCB)")
+    c.setFont("DV", 10.5); c.drawString(20 * mm, H - 66 * mm, "Scheda HV_Divider_10kV — revisione 7e (KiCad 7, produzione JLCPCB)")
     c.setFont("DV", 8.8); c.drawString(20 * mm, H - 77 * mm, "Descrizione, scelte progettuali, isolamento, montaggio, collaudo, taratura, manuale d'uso e distinta materiali")
     c.restoreState()
 
@@ -173,7 +173,7 @@ cred.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 1.0, NAVY), ("INNERGRID", (0
                           ("LEFTPADDING", (0, 0), (-1, -1), 7)]))
 S += [cred, Spacer(1, 4 * mm)]
 S.append(T([["Documento", "Dati"],
-            ["Progetto di riferimento", "KiCad 7 «HV_Divider_10kV», rev. 7d — repository IZ0JNY/HV-divider, branch claude/project-thread-9350za"],
+            ["Progetto di riferimento", "KiCad 7 «HV_Divider_10kV», rev. 7e — repository IZ0JNY/HV-divider, branch claude/project-thread-9350za"],
             ["Revisione del documento", "1.0 — 07/12/2026"],
             ["Stato del progetto", "Schema e PCB verificati: DRC senza errori, netlist dello schema identica al PCB. Ordine JLCPCB in corso. <b>Valori calcolati, non ancora provati al banco.</b>"],
             ["Quantità", "2 schede identiche, una per ciascun alimentatore da 10 kV"],
@@ -190,7 +190,7 @@ if os.path.exists(os.path.join(IMG, "cover_3d.png")):
     _w, _h = _PI.open(os.path.join(IMG, "cover_3d.png")).size
     _W = 66 * mm; _ci = Image(os.path.join(IMG, "cover_3d.png"), _W, _W * _h / _w)
     _ct = Table([[_ci]], colWidths=[174 * mm]); _ct.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    S += [_ct, Paragraph("Anteprima 3D dell'assemblaggio JLCPCB (rev. 7d)", cap)]
+    S += [_ct, Paragraph("Anteprima 3D dell'assemblaggio JLCPCB (rev. 7e)", cap)]
 S.append(P("<b>In sintesi.</b> Questa scheda misura la tensione di un alimentatore da 10 kV con un partitore a due soli "
            "resistori (200 MΩ 5 W 15 kV e 200 kΩ 2 W, rapporto 1001 : 1) e la porta a un livello 0–10 V adatto al modulo ADC "
            "DFRobot DFR1184. Un buffer OPA197 rende la lettura indipendente dall'impedenza dell'ADC e permette di scegliere la "
@@ -230,7 +230,7 @@ S.append(T([["Parametro", "Valore", "Note"],
             ["Uscita isolata (J6)", "9 V, 2,5 A continui (3,33 A max)", "Modulo URB2409LD-30WR3, isolamento 1,5 kV, protetto da corto e sovracorrente."],
             ["Isolamento HV", "≥ 50 mm superficiale, scheda non verniciata", "IPC-2221B tab. 6-1, colonna B2 (0,005 mm/V). Fessure fresate."],
             ["Circuito stampato", "130 × 130 mm, 2 strati, FR-4 1,6 mm, 1 oz", "4 fori Ø 4,3 mm agli angoli (interasse 121 × 121 mm) per torrette isolanti."],
-            ["Tecnologia", "SMD (JLC) + THT a mano", "JLC monta SMD, il modulo U2 e i morsetti (THT). A mano: resistori HV, GDT, R6/R7."],
+            ["Tecnologia", "SMD (JLC) + THT a mano", "JLC monta SMD e il modulo U2 (THT). A mano: resistori HV, GDT, R6/R7, morsetti."],
             ["Segnalazioni", "LED rosso PWR (D3)", "Acceso con 12 V presenti, ≈ 2 mA."]], [37, 52, 85]))
 S.append(Paragraph("1.1 · Protezioni implementate", h2))
 S.append(P("Ogni protezione agisce in modo passivo e automatico. La colonna «Verifica» rimanda alla prova del capitolo 9."))
@@ -253,7 +253,7 @@ S.append(Paragraph("2 · Schema elettrico", h1))
 S.append(P("Lo schema è disegnato in KiCad 7 con tutte le connessioni come fili (nessuna etichetta di rete), su richiesta del progettista. "
            "In alto a sinistra la parte HV (J1, R1, R2, J5), al centro la protezione e il buffer, in basso l'alimentazione 12 V, "
            "a destra il convertitore isolato."))
-S.append(img("sch_full.png", 174, "Figura 2.1 — Schema elettrico completo HV_Divider_10kV rev. 7d (foglio unico A4)."))
+S.append(img("sch_full.png", 174, "Figura 2.1 — Schema elettrico completo HV_Divider_10kV rev. 7e (foglio unico A4)."))
 S.append(PageBreak())
 # ------------------------------------------------------------------ 3 history
 S.append(Paragraph("3 · Come ci siamo arrivati: scelte e revisioni", h1))
@@ -287,7 +287,7 @@ S.append(P("Il progettista voleva 10 V a fondo scala su ogni scheda. Invece di u
 S.append(Paragraph("3.5 · Uscita 9 V isolata (rev. 7)", h2))
 S.append(P("In un secondo momento è stata aggiunta un'uscita a 9 V 2,5 A, galvanicamente isolata, per alimentare un'altra scheda dalla stessa "
            "12 V. Si è scelto un modulo pronto da LCSC che JLCPCB può montare (THT), invece di un alimentatore da progettare. La scheda è "
-           "passata da 130 × 90 a 130 × 130 mm. In rev. 7d l'avviso «HIGH-VOLTAGE 10 kV» è stato ingrandito, con il simbolo del fulmine, tra i due terminali HV."))
+           "passata da 130 × 90 a 130 × 130 mm. In rev. 7e l'avviso «HIGH-VOLTAGE 10 kV» è stato ingrandito, con il simbolo del fulmine, tra i due terminali HV."))
 S.append(Paragraph("3.6 · Tabella delle revisioni", h2))
 S.append(T([["Rev.", "Modifica principale", "Motivo"],
             ["1–2", "Partitore 200 MΩ + 200 kΩ, buffer OPA197, GDT + clamp; HV IN / OUT passante; solo resistori ≤ 5 W", "Vincoli di magazzino e del DFR1184"],
@@ -298,7 +298,8 @@ S.append(T([["Rev.", "Modifica principale", "Motivo"],
             ["6b", "R2 sempre 200 kΩ; tabelle R1/R2 e guadagno su serigrafia e schema", "Una sola distinta"],
             ["7", "Uscita 9 V 2,5 A isolata (U2), F2 4 A, D2 SS54; scheda 130 × 130 mm", "Alimentare un'altra scheda"],
             ["7b", "Avviso HV grande con fulmine tra HV+ e HV−", "Sicurezza"],
-            ["7c / 7d", "Morsetti J2, J3, J6 montati da JLC (WJ500V-5.08-2P, C8465, a magazzino JLC)", "Montaggio completo da JLC"]], [14, 106, 54]))
+            ["7c / 7d", "Morsetti J2, J3, J6 montati da JLC (WJ500V-5.08-2P, C8465, a magazzino JLC)", "Montaggio completo da JLC"],
+            ["7e", "Morsetti J2, J3, J6 tolti dal montaggio JLC: si saldano a mano (passo 5,08 mm, ingresso fili verso il bordo)", "JLC li orientava verso l'interno"]], [14, 106, 54]))
 S.append(CondPageBreak(120 * mm))
 # ------------------------------------------------------------------ 4 architecture
 S.append(Paragraph("4 · Architettura e schema a blocchi", h1))
@@ -406,17 +407,17 @@ S.append(Paragraph("7 · Circuito stampato", h1))
 S.append(P("Scheda 130 × 130 mm a 2 strati. In alto la fila HV (J1, R1, R2, F1), poi la fessura S2. A destra l'elettronica di controllo con i "
            "morsetti J3 (12 V) e J2 (verso l'ADC) sul bordo opposto all'ingresso HV. In basso il convertitore isolato con il morsetto J6. A sinistra, "
            "tra i due terminali HV, l'avviso di alta tensione e i riquadri di serigrafia per annotare a pennarello i valori montati e il rapporto."))
-S.append(img("pcb.png", 150, "Figura 7.1 — PCB rev. 7d: rame top (rosso), rame bottom (blu), serigrafia e contorno. Non si vedono i fori non metallizzati."))
+S.append(img("pcb.png", 150, "Figura 7.1 — PCB rev. 7e: rame top (rosso), rame bottom (blu), serigrafia e contorno. Non si vedono i fori non metallizzati."))
 S.append(Paragraph("Serigrafia", h2))
 S += (B(["Tabella <i>HV DIVIDER (1001 : 1)</i> con R1 e R2; tabella <i>OUTPUT RATIO SET BY R6/R7</i> con G = 1 e G = 2.",
             "Riquadro «THIS BOARD: R6 = ___ R7 = ___ G = ___» e «RATIO 1 : ___ 10 V = ___ kV» da compilare a pennarello.",
             "Nomi dei morsetti e polarità di ogni pin (J2, J3, J6), «3 A MIN» accanto ai 12 V, «ISOLATED OUT» accanto a J6.",
-            "Sul lato bottom: «IZ0JNY HV_Divider_10kV rev7d»."]))
+            "Sul lato bottom: «IZ0JNY HV_Divider_10kV rev7e»."]))
 jl = sorted(glob.glob(os.path.join(IMG, "jlc_*.png")) + glob.glob(os.path.join(IMG, "jlc_*.jpg")))
 S.append(CondPageBreak(110 * mm)); S.append(Paragraph("7.1 · Ordine JLCPCB: rendering e dettagli", h2))
 if jl:
     for i, f in enumerate(jl, 1):
-        cap_ = {"jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D: elettronica di controllo, condensatori e morsetti montati da JLC", "jlc_0_assembly_full.png": "anteprima 3D dell'assemblaggio completo (U2 è montato ma JLC non ha il suo modello 3D)"}
+        cap_ = {"jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D: elettronica di controllo, condensatori montati da JLC (i morsetti in figura sono poi stati tolti dal montaggio JLC e si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D dell'assemblaggio completo (U2 è montato ma JLC non ha il suo modello 3D)"}
         S.append(img(os.path.basename(f), 160, "Figura 7.%d — Ordine JLCPCB, %s." % (i + 1, cap_.get(os.path.basename(f), "dettaglio")), maxh_mm=88))
 else:
     S.append(placeholder("Rendering JLCPCB (lato top)", "Spazio riservato: immagine dall'ordine JLCPCB, in arrivo"))
@@ -426,17 +427,17 @@ S.append(Paragraph("Opzioni d'ordine", h2))
 S.append(T([["Voce", "Scelta"],
             ["PCB", "2 strati, FR-4, 1,6 mm, 130 × 130 mm, rame 1 oz, HASL senza piombo. Le fessure sono nel contorno e nella foratura NPTH: JLCPCB le fresa."],
             ["PCBA", "<b>Standard</b> (necessario per il montaggio THT del modulo U2), solo lato top."],
-            ["File", "HV_Divider_10kV_rev7d_gerber_JLCPCB.zip, _JLC_BOM.csv, _JLC_CPL.csv"],
+            ["File", "HV_Divider_10kV_rev7e_gerber_JLCPCB.zip, _JLC_BOM.csv, _JLC_CPL.csv"],
             ["Da controllare nell'anteprima", "Pin 1 di U1, verso di D1, D2 e del LED D3; i 6 pin del modulo U2 sulle piazzole (ingresso a sinistra, pin 1 quadrato)."]], [40, 134]))
 # ------------------------------------------------------------------ 8 assembly
 S.append(PageBreak())
 S.append(Paragraph("8 · Montaggio", h1))
 S.append(T([["Montati da JLCPCB", "Da saldare a mano"],
-            ["U1 OPA197, D1 BAV199, D2 SS54, D3 LED, F2 fusibile, R4, R5, R8, C1–C7, <b>U2 modulo DC-DC</b> e <b>morsetti J2, J3, J6</b> (THT)",
-             "R1 200 MΩ 5 W, R2 200 kΩ 2 W, F1 GDT (su LCSC solo in versione SMD), fili HV su J1/J5, <b>R6/R7</b> (guadagno)"]], [87, 87]))
+            ["U1 OPA197, D1 BAV199, D2 SS54, D3 LED, F2 fusibile, R4, R5, R8, C1–C7, e <b>U2 modulo DC-DC</b> (THT)",
+             "R1 200 MΩ 5 W, R2 200 kΩ 2 W, F1 GDT (su LCSC solo in versione SMD), fili HV su J1/J5, <b>R6/R7</b> (guadagno), <b>morsetti J2, J3, J6</b> (2 poli, passo 5,08 mm, fori 1,3 mm)"]], [87, 87]))
 S.append(Paragraph("Ordine consigliato", h2))
 S += (B(["Saldare R6 (0 Ω per G = 1, 10 kΩ per G = 2) ed eventualmente R7. Segnare i valori nel riquadro di serigrafia.",
-            "Montare il GDT F1 (i morsetti li monta JLC).",
+            "Montare il GDT F1 e i morsetti J2, J3, J6, con l'ingresso dei fili rivolto verso il bordo destro della scheda.",
             "Eseguire la fase 1 del collaudo (capitolo 9) <b>prima</b> di montare R1.",
             "Montare R1 e R2 sollevati di 2–3 mm dalla scheda, con i reofori piegati dolcemente.",
             "Saldare i fili HV su J1 e J5 e fissarli con le fascette. Saldature lisce e arrotondate, <b>senza punte</b>.",
@@ -507,12 +508,12 @@ refs = ["Texas Instruments, <i>OPA197 — 36-V, precision, rail-to-rail input/ou
         "IPC-2221B, <i>Generic Standard on Printed Board Design</i>, tabella 6-1 (distanze tra conduttori).",
         "ISO 7010, segnale W012 «Pericolo di elettricità».",
         "JLCPCB, <i>PCB capabilities</i> e <i>PCB assembly (Standard/Economic)</i>, documentazione online.",
-        "Progetto KiCad 7: repository IZ0JNY/HV-divider, branch claude/project-thread-9350za; file HV_Divider_10kV_rev7d_* (gerber, BOM, CPL, schema, KiCad)."]
+        "Progetto KiCad 7: repository IZ0JNY/HV-divider, branch claude/project-thread-9350za; file HV_Divider_10kV_rev7e_* (gerber, BOM, CPL, schema, KiCad)."]
 for i, r in enumerate(refs, 1):
     S.append(Paragraph("[%d] %s" % (i, r), ParagraphStyle("ref", parent=bodyL, fontSize=8.4, leading=11, leftIndent=16, firstLineIndent=-16, spaceAfter=3)))
 
 doc = Doc(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=18 * mm,
-          title="HV_Divider_10kV rev. 7d — documentazione tecnica", author="Ivan IZ0JNY · DC-Lab", subject="Partitore HV 10 kV")
+          title="HV_Divider_10kV rev. 7e — documentazione tecnica", author="Ivan IZ0JNY · DC-Lab", subject="Partitore HV 10 kV")
 fr = Frame(18 * mm, 18 * mm, A4[0] - 36 * mm, A4[1] - 36 * mm, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 doc.addPageTemplates([PageTemplate("cover", [fr], onPage=on_cover), PageTemplate("normal", [fr], onPage=on_page)])
 doc.multiBuild(S)
