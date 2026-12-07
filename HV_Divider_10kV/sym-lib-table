@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "HV_Divider")(type "KiCad")(uri "${KIPRJMOD}/../HV_Divider.kicad_sym")(options "")(descr "Simboli custom (modulo DC-DC)"))
+)

@@ -11,6 +11,8 @@ DRU = '''(version 1)
 def write(out, name):
     open(os.path.join(out, "fp-lib-table"), "w").write(
         '(fp_lib_table\n  (version 7)\n  (lib (name "HV_Divider")(type "KiCad")(uri "${KIPRJMOD}/../HV_Divider.pretty")(options "")(descr "Footprint HV per il partitore"))\n)\n')
+    open(os.path.join(out, "sym-lib-table"), "w").write(
+        '(sym_lib_table\n  (version 7)\n  (lib (name "HV_Divider")(type "KiCad")(uri "${KIPRJMOD}/../HV_Divider.kicad_sym")(options "")(descr "Simboli custom (modulo DC-DC)"))\n)\n')
     pro = {"meta": {"filename": name + ".kicad_pro", "version": 1},
            "board": {"design_settings": {"rules": {"min_clearance": 0.2}}},
            "net_settings": {"classes": [{"name": "Default", "clearance": 0.2, "track_width": 0.3, "via_diameter": 0.8, "via_drill": 0.4}], "meta": {"version": 3}},

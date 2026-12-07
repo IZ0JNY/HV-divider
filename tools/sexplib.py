@@ -21,7 +21,8 @@ _cache = {}
 def get_symbol(lib, name):
     key = (lib, name)
     if key in _cache: return _cache[key]
-    t = open(os.path.join(SYMDIR, lib + ".kicad_sym")).read()
+    f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "HV_Divider.kicad_sym") if lib == "HV_Divider" else os.path.join(SYMDIR, lib + ".kicad_sym")
+    t = open(f).read()
     i = t.find('(symbol "%s"' % name)
     if i < 0: raise KeyError(key)
     s = _block(t, i)

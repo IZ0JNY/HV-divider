@@ -48,7 +48,7 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 - **R4** 10 kΩ + **D1** BAV199 (clamp verso +12 V e GND, perdite di pA) + **C1** 10 nF C0G come filtro.
 - **U1** OPA197: rail-to-rail, corrente di polarizzazione di circa 5 pA, montato non invertente. Con R6 = 0 Ω e R7 non montata fa da buffer (×1); con R6 = R7 = 10 kΩ 0,1 % ha guadagno ×2. Il DFR1184 ha circa 1 MΩ d'ingresso: senza buffer falserebbe il rapporto del 17%. Alimentato a 12 V, arriva comodamente a 10 V in uscita.
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
-- **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
+- **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **F2** (4 A ritardato) e **D2** SS54 proteggono da corto e inversione di polarità. J3 deve dare almeno 3 A perché alimenta anche il DC-DC isolato U2 (uscita 9 V 2,5 A su J6). L'isolamento verso il lettore è garantito dalla fibra ottica.
 - **J2**: due fili verso l'ADC (OUT, GND).
 - **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono speculari sul lato sinistro, a 50 mm l'uno dall'altro (piazzola-piazzola), ~54 mm in superficie attorno alla fessura S2: IPC-2221B B2 senza vernice. J2/J3 sono sul lato destro, opposto all'ingresso HV. LED rosso D3 (con R8 4,7 kΩ) di accensione sui 12 V.
 
@@ -86,7 +86,7 @@ Raccomandazioni di montaggio:
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
 3. Assemblaggio SMD (solo la parte op-amp, lato TOP): caricare `HV_Divider_10kV_JLC_BOM.csv` + `HV_Divider_10kV_JLC_CPL.csv`, uguali per entrambe le schede (codici LCSC già inseriti). **R6 va sempre montata** (0 Ω per ×1, altrimenti l'op-amp è ad anello aperto e satura). R6/R7 (guadagno) **non** sono nell'assemblaggio JLC: si saldano a mano secondo il divisore (G=1: R6 = 0 Ω, R7 vuota; G=2: R6 = R7 = 10 kΩ 0,1%). Le rotazioni hanno la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa.csv`.
-4. Dimensioni scheda: **130 × 90 mm**, 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 121 × 81 mm) per torrette isolanti M4, o M3 con rondella.
+4. Dimensioni scheda: **130 × 130 mm** (rev7), 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 121 × 121 mm) per torrette isolanti M4, o M3 con rondella.
 
 ## Acquisti futuri (AliExpress)
 
@@ -94,7 +94,7 @@ Raccomandazioni di montaggio:
 - **Seconda scheda 10 kV (subito)**: 1× 200 kΩ 2 W (a magazzino ce n'è uno solo; R2 = 200 kΩ su tutte le schede).
 - **Divisore 30 kV** (scheda da fare): 2× RI80 10 W 500 MΩ (9×100 mm, 30 kV ciascuno) in serie, più il 300 kΩ 10 W già in magazzino → 3334:1, 30 kV = 9,0 V.
 - Saldare il filo HV con una bella goccia di stagno arrotondata (niente punte), poi fissarlo con la fascetta.
-- Per ogni scheda: OPA197 (SOIC-8), BAV199 (SOT-23), GDT 90 V a 2 elettrodi, SS14, morsetti a vite passo 5,08 mm.
+- Per ogni scheda: OPA197 (SOIC-8), BAV199 (SOT-23), GDT 90 V a 2 elettrodi, SS54, DC-DC URB2409LD-30WR3, morsetti a vite passo 5,08 mm.
 
 ## Rigenerare i file
 
