@@ -9,10 +9,12 @@ for f in glob.glob(g + "/*"): os.remove(f)
 pcb = os.path.join(d, name + ".kicad_pcb")
 layers = "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 subprocess.run(["kicad-cli", "pcb", "export", "gerbers", "-l", layers, "--subtract-soldermask", "--no-x2", "--use-drill-file-origin", "-o", g + "/", pcb], check=True, capture_output=True)
-subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2", "--drill-origin", "absolute", "--excellon-oval-format", "route", "-o", g + "/", pcb], check=True, capture_output=True)
+subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--drill-origin", "plot", "--excellon-oval-format", "route", "-o", g + "/", pcb], check=True, capture_output=True)
 z = os.path.join(out, name + "_gerber_JLCPCB.zip")
 with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
-    for f in sorted(glob.glob(g + "/*")): zf.write(f, os.path.basename(f))
+    for f in sorted(glob.glob(g + "/*")):
+        if f.endswith((".gbrjob", "drl_map.gbr")): continue
+        zf.write(f, os.path.basename(f))
 # BOM + CPL for JLCPCB assembly: one pair per variant. SMD parts only are assembled by JLC,
 # THT/HV parts (R1, R2, F1, J1-J3, J5) are hand soldered and listed in a separate full BOM.
 ROT_FIX = [("SOT-23", 180), ("SOIC-", 270)]   # KiCad -> JLC model orientation
