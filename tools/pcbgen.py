@@ -103,6 +103,7 @@ class Board:
         else:
             z.SetNet(self.net(net)); z.SetLocalClearance(mm(clearance)); z.SetMinThickness(mm(0.3))
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
             z.SetThermalReliefGap(mm(0.5)); z.SetThermalReliefSpokeWidth(mm(0.5))
         self.b.Add(z); return z
     def finish(self, path, min_clear=0.25):

@@ -13,16 +13,24 @@ subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "
 z = os.path.join(out, name + "_gerber_JLCPCB.zip")
 with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(glob.glob(g + "/*")): zf.write(f, os.path.basename(f))
-# BOM (JLCPCB format)
-rows = {}
-for c in M.COMPS:
-    if c.get("pcb") is False or c["ref"].startswith("#") or c.get("nobom"): continue
-    key = (c["value"], c["fp"].split(":")[1], c.get("lcsc", ""), c.get("mpn", ""), bool(c.get("dnp")))
-    rows.setdefault(key, []).append(c["ref"])
-with open(os.path.join(out, name + "_BOM.csv"), "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Qty", "Note"])
-    for (val, fp, lcsc, mpn, dnp), refs in sorted(rows.items(), key=lambda r: r[1][0]):
-        w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), "NON MONTARE (alternativa)" if dnp else ""])
+# BOM (JLCPCB format), one per assembly variant if the build module defines VARIANTS
+def write_bom(fname, over):
+    rows = {}
+    for c in M.COMPS:
+        if c.get("pcb") is False or c["ref"].startswith("#") or c.get("nobom"): continue
+        val, mpn = c["value"], c.get("mpn", "")
+        if c["ref"] in over:
+            if over[c["ref"]] is None: continue
+            val, mpn = over[c["ref"]]
+        key = (val, c["fp"].split(":")[1], c.get("lcsc", ""), mpn, bool(c.get("dnp")))
+        rows.setdefault(key, []).append(c["ref"])
+    with open(os.path.join(out, fname), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Qty", "Note"])
+        for (val, fp, lcsc, mpn, dnp), refs in sorted(rows.items(), key=lambda r: r[1][0]):
+            w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), "NON MONTARE" if dnp else ""])
+for f in glob.glob(os.path.join(out, "*_BOM*.csv")): os.remove(f)
+for vname, over in getattr(M, "VARIANTS", {"": {}}).items():
+    write_bom(name + "_BOM" + ("_" + vname if vname else "") + ".csv", over)
 # CPL (SMD only)
 tmp = os.path.join(out, "pos.csv")
 subprocess.run(["kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--smd-only", "--side", "both", "--use-drill-file-origin", "-o", tmp, pcb], check=True, capture_output=True)

@@ -12,7 +12,7 @@ con buffer a operazionale e uscita **0–10 V** verso il modulo ADC DFRobot DFR1
 | Cartella / file | Cosa contiene |
 |---|---|
 | `HV_Divider_10kV/` | Progetto KiCad 7: `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, regole DRC HV (`.kicad_dru`) |
-| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM, CPL (pick&place) |
+| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM (una per divisore), CPL (pick&place) |
 | `HV_Divider.pretty/` | Footprint custom: resistori HV assiali, GDT, capocorda HV |
 | `docs/` | Schema in PDF/PNG e anteprima del PCB |
 | `tools/` | Script Python che generano footprint, schema, PCB e file di produzione |
@@ -21,10 +21,16 @@ Il progetto si apre con KiCad 7 o successivi (KiCad 8/9 lo convertono all'apertu
 
 ## Dimensionamento (2 divisori da 10 kV, resistori ≤ 5 W dal magazzino)
 
-| | Ramo alto (R1) | Ramo basso (R2) | Rapporto | 10 kV in ingresso |
-|---|---|---|---|---|
-| Divisore n.1 | 200 MΩ 5 W, 15 kV (9×50 mm) | 200 kΩ 2 W (18×8 mm) | 1001 : 1 | 9,99 V (1 V = 1 kV) |
-| Divisore n.2 | 200 MΩ 5 W, 15 kV (9×50 mm) | 100 kΩ 2 W (18×8 mm) | 2001 : 1 | 5,00 V (oppure 200 kΩ 2 W da comprare → come il n.1) |
+Entrambe le schede danno **10 V a 10 kV** (1 V = 1 kV). Il partitore resta a 2 resistori; per il
+divisore n.2, che ha il 100 kΩ, il guadagno ×2 lo fa l'operazionale.
+
+| | Ramo alto (R1) | Ramo basso (R2) | Rapporto partitore | Guadagno U1 (R6/R7) | 10 kV in ingresso |
+|---|---|---|---|---|---|
+| Divisore n.1 | 200 MΩ 5 W, 15 kV | 200 kΩ 2 W | 1001 : 1 | ×1 (R6 = 0 Ω, R7 non montata) | 9,99 V |
+| Divisore n.2 | 200 MΩ 5 W, 15 kV | 100 kΩ 2 W | 2001 : 1 | ×2 (R6 = R7 = 10 kΩ 0,1 %) | 9,99 V |
+
+In alternativa si può tenere il guadagno ×1 e decidere che 10 V corrispondono a 5 kV.
+Sulla serigrafia c'è un campo **"SCALA: 10 V = ____ kV"** e **"R2 = ____ G = ×1/×2"** da compilare con quanto montato.
 
 **Margini di potenza e tensione** (a 10 kV, 50 µA):
 
@@ -42,7 +48,7 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 
 - **F1**: GDT 90 V tra il nodo del partitore e GND. Se R1 cede o c'è una scarica, il nodo resta limitato a circa 90 V.
 - **R4** 10 kΩ + **D1** BAV199 (clamp verso +12 V e GND, perdite di pA) + **C1** 10 nF C0G come filtro.
-- **U1** OPA197: buffer rail-to-rail, corrente di polarizzazione di circa 5 pA. Il DFR1184 ha circa 1 MΩ d'ingresso: senza buffer falserebbe il rapporto del 17%.
+- **U1** OPA197: rail-to-rail, corrente di polarizzazione di circa 5 pA, montato non invertente. Con R6 = 0 Ω e R7 non montata fa da buffer (×1); con R6 = R7 = 10 kΩ 0,1 % ha guadagno ×2. Il DFR1184 ha circa 1 MΩ d'ingresso: senza buffer falserebbe il rapporto del 17%. Alimentato a 12 V, arriva comodamente a 10 V in uscita.
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
 - **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
 - **J2**: due fili verso l'ADC (OUT, GND). **J4**: capocorda M3 per il ritorno dell'alimentatore HV.
@@ -57,15 +63,17 @@ Con una vernice protettiva (conformal coating, colonna A5) basterebbero circa 31
 | Percorso | Distanza in aria | Distanza superficiale (creepage) |
 |---|---|---|
 | Rame HV (J1, J5, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
-| Rame HV ↔ piano di massa / elettronica | ≥ 100 mm | ≥ 100 mm |
-| Rame HV ↔ fori di fissaggio H1/H2 | ≥ 29 mm | ≥ 41 mm (attorno alla fessura S2, viti di **nylon**) |
-| Nodo DIV (punto centrale) ↔ elettronica di controllo | ≥ 35 mm | ≥ 40 mm (attorno alla fessura S3) |
+| Rame HV ↔ zona di controllo (massa, elettronica) | ≥ 52 mm | ≥ 65 mm (attorno alla fessura S2) |
+| Rame HV ↔ fori di fissaggio | ≥ 30 mm | ≥ 35 mm (viti di **nylon**) |
+| Punto centrale DIV (R2/F1) ↔ zona di controllo | ≥ 9,5 mm | ≥ 29 mm (attorno alla fessura S2) |
+
+Il punto centrale in funzionamento normale sta sotto i 10 V. Se R1 cede, il GDT lo limita a circa 90 V,
+quindi la distanza dal controllo è ampiamente sufficiente.
 
 Accorgimenti adottati:
 - **Fessura fresata sotto il corpo di R1** (2 × 48,5 mm): niente percorso superficiale sotto il resistore, dove si accumulano sporco e flussante.
-- **Fessura S2** (2 × 73 mm) tra la fila HV e la parte bassa della scheda (fori di fissaggio).
-- **Fessura S3** (2 × 29 mm) tra il punto centrale del partitore (R1/R2/F1) e l'elettronica di controllo. Il segnale DIV passa sopra la fessura e il ritorno GND sotto.
-- **Nessun piano di massa** nelle zone HV e partitore: il rame GND c'è solo nella zona di controllo (x ≥ 130 mm).
+- **Fessura S2** (2 × 96 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
+- **Nessun piano di massa** nelle zone HV e partitore: il rame GND c'è solo nella zona di controllo (in basso a destra).
 - Piazzole HV grandi e rotonde (capocorda Ø10 mm, piazzole di R1 Ø3,5 mm) e piste larghe 2,5 mm: meno campo sui bordi, meno effetto corona.
 - Una regola DRC nel progetto (`.kicad_dru`) vieta rame e fori di fissaggio a meno di **20 mm** dalla rete HV.
 
@@ -78,12 +86,12 @@ Raccomandazioni di montaggio:
 
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
-3. Assemblaggio SMD (facoltativo): caricare `_BOM.csv` e `_CPL.csv`. I componenti THT (resistori HV, GDT, morsetti) si saldano a mano.
-4. Dimensioni scheda: 214 × 46 mm.
+3. Assemblaggio SMD (facoltativo): CPL `_CPL.csv` e una delle due BOM: `_BOM_div1_200k_x1.csv` (divisore n.1) o `_BOM_div2_100k_x2.csv` (divisore n.2). I componenti THT (resistori HV, GDT, morsetti) si saldano a mano.
+4. Dimensioni scheda: **116 × 64 mm**.
 
 ## Acquisti futuri (AliExpress)
 
-- **Terzo divisore 10 kV** (stesso PCB): 1× resistore HV 200 MΩ 5 W 15 kV (tipo RI80 / HVR80A, 9×50 mm) e 2× 200 kΩ 2 W (uno anche per il divisore n.2, così diventa 1001:1).
+- **Terzo divisore 10 kV** (stesso PCB): 1× resistore HV 200 MΩ 5 W 15 kV (tipo RI80 / HVR80A, 9×50 mm) e 2× 200 kΩ 2 W (uno anche per il divisore n.2, se preferisci il guadagno ×1).
 - **Divisore 30 kV** (scheda da fare): 2× RI80 10 W 500 MΩ (9×100 mm, 30 kV ciascuno) in serie, più il 300 kΩ 10 W già in magazzino → 3334:1, 30 kV = 9,0 V.
 - Per ogni scheda: OPA197 (SOIC-8), BAV199 (SOT-23), GDT 90 V a 2 elettrodi, SS14, morsetti a vite passo 5,08 mm.
 
