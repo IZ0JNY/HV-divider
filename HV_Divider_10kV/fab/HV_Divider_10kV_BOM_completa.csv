@@ -23,4 +23,4 @@ Rf 0R / 10k,R6,R_0805_2012Metric,,0805 0R (G=1) / TNPW080510K0BEEA 10k 0.1% (G=2
 Rg NM / 10k,R7,R_0805_2012Metric,,non montare (G=1) / TNPW080510K0BEEA 10k 0.1% (G=2),1,"a mano (SMD 0805, guadagno)"
 4k7,R8,R_0805_2012Metric,C17673,0805 4.7k 1%,1,JLC (SMD)
 OPA197ID,U1,SOIC-8_3.9x4.9mm_P1.27mm,C79274,OPA197IDR,1,JLC (SMD)
-TSR 3-2490N 9V 3A,U2,Converter_DCDC_TRACO_TSR-3N_THT,,"TRACO POWER TSR 3-2490N (9V 3A, non isolato) - TME, a mano",1,a mano (THT)
+TSR 3-2490N 9V 3A,U2,Converter_DCDC_TRACO_TSR-3N_THT,,"TRACO POWER TSR 3-2490N (9V 3A, non isolato), a mano - TME: https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/",1,a mano (THT)

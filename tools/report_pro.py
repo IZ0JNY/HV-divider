@@ -176,7 +176,7 @@ S.append(T([["Documento", "Dati"],
             ["Progetto di riferimento", "KiCad 7 «HV_Divider_10kV», rev. 8 — repository IZ0JNY/HV-divider, branch claude/project-thread-9350za"],
             ["Revisione del documento", "1.0 — 07/12/2026"],
             ["Stato del progetto", "Schema e PCB verificati: DRC senza errori, netlist dello schema identica al PCB. Ordine JLCPCB in corso. <b>Valori calcolati, non ancora provati al banco.</b>"],
-            ["Quantità", "2 schede identiche, una per ciascun alimentatore da 10 kV"],
+            ["Quantità", "5 schede assemblate ordinate a JLCPCB; 2 in uso, una per ciascun alimentatore da 10 kV"],
             ["Lingua", "Italiano"]], [45, 129]))
 S.append(Spacer(1, 4 * mm))
 def kpi(v, l): return [Paragraph("<b>%s</b>" % v, ParagraphStyle("k", fontName="DVB", fontSize=10.5, leading=13, textColor=NAVY)), Paragraph(l, small)]
@@ -359,7 +359,7 @@ S.append(box("Alimentatore 12 V", "Deve essere <b>flottante</b> (non riferito a 
              "La massa della scheda è il ritorno HV: non collegarla a terra.", "note"))
 S.append(Paragraph("5.4 · Blocco D — Convertitore 9 V (U2)", h2))
 S.append(img("blkD.png", 140, "Blocco D: U2, C4, C5, C6, C7, J6."))
-S.append(P("<b>U2 TRACO TSR 3-2490N</b> [4] è un regolatore switching a 3 pin (SIP-3, 14 × 7,6 × 10,2 mm, compatibile TO-220), non isolato. "
+S.append(P("<b>U2 TRACO TSR 3-2490N</b> [4] (acquisto: <link href='https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/' color='#1f3a5f'><u>TME</u></link> [5]) è un regolatore switching a 3 pin (SIP-3, 14 × 7,6 × 10,2 mm, compatibile TO-220), non isolato. "
            "Accetta 11–36 V e fornisce 9 V ±2 % fino a 3 A, con rendimento del 93 %, protezione continua da corto circuito con ripartenza automatica "
            "e limitazione di corrente al 240 % circa. Ha già il condensatore d'ingresso interno: C4 (100 µF) resta come serbatoio vicino al modulo. "
            "C5 + C6 (200 µF) e C7 (1 µF) filtrano l'uscita (il datasheet specifica il ripple con 10 µF) e restano sotto i 620 µF di carico capacitivo massimo."))
@@ -444,7 +444,7 @@ if os.path.exists(_ob):
     for r in csv.DictReader(open(os.path.join(ROOT, "HV_Divider_10kV", "fab", "HV_Divider_10kV_BOM_completa.csv"))):
         for d in r["Designator"].split(","):
             _mpn[d.strip()] = r["MPN"]
-    rows = [["Designator", "Commento JLC", "Codice JLC/LCSC", "Componente", "Q.tà/scheda", "Q.tà ×2", "Verifica"]]
+    rows = [["Designator", "Commento JLC", "Codice JLC/LCSC", "Componente", "Q.tà/scheda", "Q.tà ×5", "Verifica"]]
     _seen, _bad = set(), 0
     _ord = list(csv.DictReader(open(_ob)))
     _key = lambda r: (r["Designator"][0] != "U", r["Designator"][0], int("".join(c for c in r["Designator"].split(",")[0] if c.isdigit()) or 0))
@@ -454,14 +454,14 @@ if os.path.exists(_ob):
         ok = all(_ours.get(d) == code for d in ds)
         _bad += 0 if ok else 1
         _seen.update(ds)
-        rows.append([", ".join(ds), r["Comment"], code, _mpn.get(ds[0], ""), str(len(ds)), str(2 * len(ds)),
+        rows.append([", ".join(ds), r["Comment"], code, _mpn.get(ds[0], ""), str(len(ds)), str(5 * len(ds)),
                      "<font color='#1a7f37'><b>✓ OK</b></font>" if ok else "<font color='#c0392b'><b>✗ DIVERSO</b></font>"])
     _missing = sorted(set(_ours) - _seen); _extra = sorted(_seen - set(_ours))
     S.append(PageBreak())
     S.append(Paragraph("7.2 · Distinta di montaggio ordinata (export JLCPCB)", h2))
     S.append(P("Questa è la distinta che JLCPCB ha effettivamente selezionato per l'ordine della rev. 8 (elenco componenti del sito, "
                "trascritto in docs/JLC_ordine_bom_rev8.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 8: "
-               "stesso componente, stesso codice JLC/LCSC, stessi designatori. Le quantità totali si riferiscono alle 2 schede assemblate."))
+               "stesso componente, stesso codice JLC/LCSC, stessi designatori. Le quantità totali si riferiscono alle 5 schede assemblate ordinate."))
     S.append(T(rows, [24, 30, 21, 57, 13, 13, 16], font=7))
     S.append(Spacer(1, 3))
     _res = ("<b>Esito del confronto:</b> %d righe, %d componenti per scheda. " % (len(_ord), len(_seen)) +
@@ -530,10 +530,15 @@ S.append(T([["Per", "Comprare", "Risultato"],
 S.append(PageBreak())
 S.append(Paragraph("11 · Distinta materiali (BOM)", h1))
 S.append(P("Distinta per una scheda. «JLC» = montato da JLCPCB; «a mano» = da saldare. I codici LCSC sono quelli usati nei file di montaggio."))
+def _mpnlink(m):
+    if " - TME: " in m:
+        t, u = m.split(" - TME: ", 1)
+        return t + " — <link href='%s' color='#1f3a5f'><u>link TME</u></link>" % u
+    return m
 rows = [["Rif.", "Valore", "Package", "LCSC", "Codice / note", "Q.tà", "Montaggio"]]
 bom = os.path.join(ROOT, "HV_Divider_10kV", "fab", "HV_Divider_10kV_BOM_completa.csv")
 for r in csv.DictReader(open(bom)):
-    rows.append([r["Designator"].replace(",", ", "), r["Comment"], r["Footprint"].replace("_", " "), r["LCSC Part #"], r["MPN"], r["Qty"], r["Montaggio"]])
+    rows.append([r["Designator"].replace(",", ", "), r["Comment"], r["Footprint"].replace("_", " "), r["LCSC Part #"], _mpnlink(r["MPN"]), r["Qty"], r["Montaggio"]])
 S.append(T(rows, [17, 26, 34, 18, 46, 9, 24]))
 S.append(P("<br/>Totale: %d componenti più 4 fori di fissaggio." % sum(int(r[5]) for r in rows[1:]) + " Più, a parte: 4 torrette e viti di nylon, fascette, filo HV (isolato almeno 15–20 kV)."))
 # ------------------------------------------------------------------ 12 bibliography
@@ -542,7 +547,7 @@ refs = ["Texas Instruments, <i>OPA197 — 36-V, precision, rail-to-rail input/ou
         "Texas Instruments, <i>ADS1115 — 16-bit, 860-SPS, 4-channel ADC with PGA</i>, datasheet SBAS444.",
         "DFRobot, <i>DFR1184 — modulo ADC 0–10 V (ADS1115)</i>, wiki e documentazione del prodotto.",
         "TRACO POWER, <i>TSR 3N Series, 3 A — non-isolated DC/DC converter</i>, datasheet rev. 18 dicembre 2024 (TSR 3-2490N: 11–36 V, 9 V 3 A, pinout e dimensioni SIP-3).",
-        "TME, <i>TSR 3-2490N</i>, scheda prodotto: tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/",
+        "TME, <i>TSR 3-2490N</i>, scheda prodotto (acquisto di U2): <link href='https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/' color='#1f3a5f'>https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/</link>",
         "Littelfuse, <i>SL1002A series gas discharge tubes</i>, datasheet (SL1002A090).",
         "Nexperia, <i>BAV199 — low-leakage double diode</i>, datasheet.",
         "IPC-2221B, <i>Generic Standard on Printed Board Design</i>, tabella 6-1 (distanze tra conduttori).",
