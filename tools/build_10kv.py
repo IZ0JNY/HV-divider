@@ -106,7 +106,7 @@ def pcb():
         return B.place(ref, c["fp"], c["value"], x, y, rot, c["nets"], side, c.get("dnp"))
     P = B.pad
     # ---------------- HV / divider row (top) ----------------
-    put("J1", 12.5, 16); put("J5", 18, 61)
+    put("J1", 12.5, 16); put("J5", 12.5, 56)   # mirror of J1 (12.5, 16) about the board centre line
     put("R1", 20.5, yh)               # pads 20.5 .. 78.5
     put("R2", 84, yh)                 # pads 84 .. 108 (DIV .. GND)
     put("F1", 84, 22)                 # pads 84 .. 96.7 (DIV .. GND)
@@ -195,7 +195,7 @@ def pcb():
     # silkscreen
     B.text("! HIGH-VOLTAGE 10 kV !", 50, 3.5, 2.0, thick=0.35)
     B.text("HV +", 22, 3.5, 1.5, thick=0.3)
-    B.text("HV - (RETURN)", 32, 61, 1.5, thick=0.3)
+    B.text("HV - (RETURN)", 28, 66, 1.5, thick=0.3)
     B.text("DIVIDER", 96, 3.5, 1.0, thick=0.15)
     B.text("NO COPPER: HV ISOLATION ZONE", 38, 33.8, 1.0, thick=0.18)
     # marker-pen field: this board's fitted values and ratio
@@ -211,7 +211,7 @@ def pcb():
     B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
-    B.fps["F1"].Reference().SetPosition(B.v(90.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(9, 55.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
+    B.fps["F1"].Reference().SetPosition(B.v(90.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(19, 51)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
     B.text("IZ0JNY  HV_Divider_10kV  rev6", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
