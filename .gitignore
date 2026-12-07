@@ -1,0 +1,7 @@
+*-backups/
+*.bak
+_autosave-*
+*.kicad_prl
+fp-info-cache
+__pycache__/
+HV_Divider_10kV/fab/gerber/

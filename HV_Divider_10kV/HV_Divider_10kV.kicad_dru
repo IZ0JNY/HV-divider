@@ -1,0 +1,8 @@
+(version 1)
+# Regole per alta tensione: distanza minima del rame HV da qualunque altro rame
+(rule "HV clearance"
+  (condition "A.NetName == '/HV' && B.NetName != '/HV'")
+  (constraint clearance (min 20mm)))
+(rule "HV to mounting holes"
+  (condition "A.NetName == '/HV' && B.Reference == 'H*'")
+  (constraint hole_clearance (min 20mm)))

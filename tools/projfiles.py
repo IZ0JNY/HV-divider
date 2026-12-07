@@ -1,0 +1,21 @@
+import os, json
+DRU = '''(version 1)
+# Regole per alta tensione: distanza minima del rame HV da qualunque altro rame
+(rule "HV clearance"
+  (condition "A.NetName == '/HV' && B.NetName != '/HV'")
+  (constraint clearance (min 20mm)))
+(rule "HV to mounting holes"
+  (condition "A.NetName == '/HV' && B.Reference == 'H*'")
+  (constraint hole_clearance (min 20mm)))
+'''
+def write(out, name):
+    open(os.path.join(out, "fp-lib-table"), "w").write(
+        '(fp_lib_table\n  (version 7)\n  (lib (name "HV_Divider")(type "KiCad")(uri "${KIPRJMOD}/../HV_Divider.pretty")(options "")(descr "Footprint HV per il partitore"))\n)\n')
+    pro = {"meta": {"filename": name + ".kicad_pro", "version": 1},
+           "board": {"design_settings": {"rules": {"min_clearance": 0.2}}},
+           "net_settings": {"classes": [{"name": "Default", "clearance": 0.2, "track_width": 0.3, "via_diameter": 0.8, "via_drill": 0.4}], "meta": {"version": 3}},
+           "sheets": [["", ""]]}
+    p = os.path.join(out, name + ".kicad_pro")
+    if not os.path.exists(p):
+        json.dump(pro, open(p, "w"), indent=2)
+    open(os.path.join(out, name + ".kicad_dru"), "w").write(DRU)
