@@ -422,7 +422,7 @@ jl = sorted(glob.glob(os.path.join(IMG, "jlc_*.png")) + glob.glob(os.path.join(I
 S.append(CondPageBreak(110 * mm)); S.append(Paragraph("7.1 · Ordine JLCPCB: rendering e dettagli", h2))
 if jl:
     for i, f in enumerate(jl, 1):
-        cap_ = {"jlc_0_rev8_top.png": "rendering JLCPCB della rev. 8 (lato top): U2 TSR 3-2490N, morsetti e componenti HV si montano a mano", "jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d, con il vecchio modulo isolato (in rev. 8 U2 è il TSR 3-2490N, morsetti e U2 si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d, con il vecchio modulo isolato URB (sostituito in rev. 8)"}
+        cap_ = {"jlc_1_rev8_assembly.png": "anteprima 3D del montaggio JLCPCB della rev. 8 (solo SMD, PCBA Economic): polarità di U1, D1, D2, D3 e C4–C6 verificate", "jlc_0_rev8_top.png": "rendering JLCPCB della rev. 8 (lato top): U2 TSR 3-2490N, morsetti e componenti HV si montano a mano", "jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d, con il vecchio modulo isolato (in rev. 8 U2 è il TSR 3-2490N, morsetti e U2 si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d, con il vecchio modulo isolato URB (sostituito in rev. 8)"}
         S.append(img(os.path.basename(f), 160, "Figura 7.%d — Ordine JLCPCB, %s." % (i + 1, cap_.get(os.path.basename(f), "dettaglio")), maxh_mm=88))
 else:
     S.append(placeholder("Rendering JLCPCB (lato top)", "Spazio riservato: immagine dall'ordine JLCPCB, in arrivo"))
