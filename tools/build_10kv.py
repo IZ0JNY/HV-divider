@@ -199,6 +199,7 @@ def pcb():
     B.text("NESSUN RAME: ZONA ISOLAMENTO HV", 38, 36, 1.2, thick=0.2)
     B.text("SCALA: 10 V = ____ kV", 38, 44, 1.5, thick=0.25)
     B.text("R2 = ______  G = x1 / x2", 38, 49, 1.2, thick=0.2)
+    B.text("R6 SEMPRE MONTATA (0R = x1)", 86, 53.5, 0.8, thick=0.15)
     B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
