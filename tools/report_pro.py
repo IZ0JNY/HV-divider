@@ -429,6 +429,41 @@ S.append(T([["Voce", "Scelta"],
             ["PCBA", "<b>Standard</b> (necessario per il montaggio THT del modulo U2), solo lato top."],
             ["File", "HV_Divider_10kV_rev7e_gerber_JLCPCB.zip, _JLC_BOM.csv, _JLC_CPL.csv"],
             ["Da controllare nell'anteprima", "Pin 1 di U1, verso di D1, D2 e del LED D3; i 6 pin del modulo U2 sulle piazzole (ingresso a sinistra, pin 1 quadrato)."]], [40, 134]))
+_ob = os.path.join(IMG, "JLC_ordine_bom_export.csv")
+if os.path.exists(_ob):
+    _ours = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, "HV_Divider_10kV", "fab", "HV_Divider_10kV_JLC_BOM.csv"))):
+        for d in r["Designator"].split(","):
+            _ours[d.strip()] = r["LCSC Part #"].strip()
+    _mpn = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, "HV_Divider_10kV", "fab", "HV_Divider_10kV_BOM_completa.csv"))):
+        for d in r["Designator"].split(","):
+            _mpn[d.strip()] = r["MPN"]
+    rows = [["Designator", "Commento JLC", "Codice JLC/LCSC", "Componente", "Q.tà/scheda", "Q.tà ×2", "Verifica"]]
+    _seen, _bad = set(), 0
+    _ord = list(csv.DictReader(open(_ob)))
+    _key = lambda r: (r["Designator"][0] != "U", r["Designator"][0], int("".join(c for c in r["Designator"].split(",")[0] if c.isdigit()) or 0))
+    for r in sorted(_ord, key=_key):
+        ds = [d.strip() for d in r["Designator"].split(",")]
+        code = r["JLCPCB Part #"].strip()
+        ok = all(_ours.get(d) == code for d in ds)
+        _bad += 0 if ok else 1
+        _seen.update(ds)
+        rows.append([", ".join(ds), r["Comment"], code, _mpn.get(ds[0], ""), str(len(ds)), str(2 * len(ds)),
+                     "<font color='#1a7f37'><b>✓ OK</b></font>" if ok else "<font color='#c0392b'><b>✗ DIVERSO</b></font>"])
+    _missing = sorted(set(_ours) - _seen); _extra = sorted(_seen - set(_ours))
+    S.append(PageBreak())
+    S.append(Paragraph("7.2 · Distinta di montaggio ordinata (export JLCPCB)", h2))
+    S.append(P("Questa è la distinta che JLCPCB ha effettivamente selezionato per l'ordine (file «bom.xls» esportato dal sito, "
+               "copiato in docs/JLC_ordine_bom_export.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 7e: "
+               "stesso componente, stesso codice JLC/LCSC, stessi designatori. Le quantità totali si riferiscono alle 2 schede assemblate."))
+    S.append(T(rows, [24, 30, 21, 57, 13, 13, 16], font=7))
+    S.append(Spacer(1, 3))
+    _res = ("<b>Esito del confronto:</b> %d righe, %d componenti per scheda. " % (len(_ord), len(_seen)) +
+            ("Nessuna sostituzione: tutti i codici coincidono con la BOM del progetto. " if not _bad else "<font color='#c0392b'>%d righe con codice diverso.</font> " % _bad) +
+            ("Nessun componente mancante o in più. " if not (_missing or _extra) else "Mancanti: %s. In più: %s. " % (", ".join(_missing) or "nessuno", ", ".join(_extra) or "nessuno")) +
+            "Non sono in distinta, e quindi si montano a mano: R1, R2, R6, R7, F1 (GDT) e i morsetti J2, J3, J6.")
+    S.append(P(_res))
 # ------------------------------------------------------------------ 8 assembly
 S.append(PageBreak())
 S.append(Paragraph("8 · Montaggio", h1))
