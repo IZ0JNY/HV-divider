@@ -12,7 +12,7 @@ con buffer a operazionale e uscita **0–10 V** verso il modulo ADC DFRobot DFR1
 | Cartella / file | Cosa contiene |
 |---|---|
 | `HV_Divider_10kV/` | Progetto KiCad 7: `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, regole DRC HV (`.kicad_dru`) |
-| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM e CPL per l'assemblaggio SMD JLC (`_JLC_BOM.csv`, `_JLC_CPL.csv`, uguali per i due divisori) e BOM completa per divisore (`_BOM_completa_*`) |
+| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM e CPL per l'assemblaggio SMD JLC (`_JLC_BOM.csv`, `_JLC_CPL.csv`, uguali per i due divisori) e BOM completa per divisore (`_BOM_completa.csv`) |
 | `HV_Divider.pretty/` | Footprint custom: resistori HV assiali, GDT, piazzole a saldare per filo HV |
 | `docs/` | Schema in PDF/PNG e anteprima del PCB |
 | `tools/` | Script Python che generano footprint, schema, PCB e file di produzione |
@@ -21,16 +21,15 @@ Il progetto si apre con KiCad 7 o successivi (KiCad 8/9 lo convertono all'apertu
 
 ## Dimensionamento (2 divisori da 10 kV, resistori ≤ 5 W dal magazzino)
 
-Entrambe le schede danno **10 V a 10 kV** (1 V = 1 kV). Il partitore resta a 2 resistori; per il
-divisore n.2, che ha il 100 kΩ, il guadagno ×2 lo fa l'operazionale.
+Il partitore è sempre **R1 = 200 MΩ 5 W + R2 = 200 kΩ 2 W (1001 : 1)** su tutte le schede.
+La scala si sceglie solo con il guadagno dell'operazionale (R6/R7, saldate a mano):
 
-| | Ramo alto (R1) | Ramo basso (R2) | Rapporto partitore | Guadagno U1 (R6/R7) | 10 kV in ingresso |
-|---|---|---|---|---|---|
-| Divisore n.1 | 200 MΩ 5 W, 15 kV | 200 kΩ 2 W | 1001 : 1 | ×1 (R6 = 0 Ω, R7 non montata) | 9,99 V |
-| Divisore n.2 | 200 MΩ 5 W, 15 kV | 100 kΩ 2 W | 2001 : 1 | ×2 (R6 = R7 = 10 kΩ 0,1 %) | 9,99 V |
+| Guadagno | R6 | R7 | Uscita |
+|---|---|---|---|
+| G=1 | 0 Ω | non montata | 10 V = 10 kV |
+| G=2 | 10 kΩ 0,1 % | 10 kΩ 0,1 % | 10 V = 5 kV |
 
-In alternativa si può tenere il guadagno ×1 e decidere che 10 V corrispondono a 5 kV.
-Sulla serigrafia c'è un campo **"SCALA: 10 V = ____ kV"** e **"R2 = ____ G = ×1/×2"** da compilare con quanto montato.
+Sulla serigrafia ci sono le tabelle HV DIVIDER (R1/R2) e OUTPUT RATIO SET BY R6/R7, e un riquadro per scrivere a pennarello R6, R7, G e il rapporto della scheda.
 
 **Margini di potenza e tensione** (a 10 kV, 50 µA):
 
@@ -38,7 +37,6 @@ Sulla serigrafia c'è un campo **"SCALA: 10 V = ____ kV"** e **"R2 = ____ G = ×
 |---|---|---|---|---|---|
 | R1 200 MΩ 5 W | 0,50 W | 5 W | 10 % | 9,99 kV | 67 % di 15 kV |
 | R2 200 kΩ 2 W | 0,5 mW | 2 W | 0,025 % | 9,99 V | trascurabile |
-| R2 100 kΩ 2 W (n.2) | 0,25 mW | 2 W | 0,0125 % | 5 V | trascurabile |
 
 Guasto (scarica o cortocircuito di R1): il GDT F1 innesca a circa 90 V. R2 vede al massimo 90 V,
 cioè 40–80 mW, sempre molto sotto i 2 W. La corrente di guasto la limita l'alimentatore HV.
@@ -87,12 +85,13 @@ Raccomandazioni di montaggio:
 
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
-3. Assemblaggio SMD (solo la parte op-amp, lato TOP): caricare `HV_Divider_10kV_JLC_BOM.csv` + `HV_Divider_10kV_JLC_CPL.csv`, uguali per entrambe le schede (codici LCSC già inseriti). **R6 va sempre montata** (0 Ω per ×1, altrimenti l'op-amp è ad anello aperto e satura). R6/R7 (guadagno) **non** sono nell'assemblaggio JLC: si saldano a mano secondo il divisore (n.1: R6 = 0R o ponticello, R7 vuoto; n.2: R6 = R7 = 10k 0,1%). Le rotazioni hanno la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa_*`.
+3. Assemblaggio SMD (solo la parte op-amp, lato TOP): caricare `HV_Divider_10kV_JLC_BOM.csv` + `HV_Divider_10kV_JLC_CPL.csv`, uguali per entrambe le schede (codici LCSC già inseriti). **R6 va sempre montata** (0 Ω per ×1, altrimenti l'op-amp è ad anello aperto e satura). R6/R7 (guadagno) **non** sono nell'assemblaggio JLC: si saldano a mano secondo il divisore (G=1: R6 = 0 Ω, R7 vuota; G=2: R6 = R7 = 10 kΩ 0,1%). Le rotazioni hanno la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa.csv`.
 4. Dimensioni scheda: **130 × 90 mm**, 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 121 × 81 mm) per torrette isolanti M4, o M3 con rondella.
 
 ## Acquisti futuri (AliExpress)
 
-- **Terzo divisore 10 kV** (stesso PCB): 1× resistore HV 200 MΩ 5 W 15 kV (tipo RI80 / HVR80A, 9×50 mm) e 2× 200 kΩ 2 W (uno anche per il divisore n.2, se preferisci il guadagno ×1).
+- **Terzo divisore 10 kV** (stesso PCB): 1× resistore HV 200 MΩ 5 W 15 kV (tipo RI80 / HVR80A, 9×50 mm) e 1× 200 kΩ 2 W.
+- **Seconda scheda 10 kV (subito)**: 1× 200 kΩ 2 W (a magazzino ce n'è uno solo; R2 = 200 kΩ su tutte le schede).
 - **Divisore 30 kV** (scheda da fare): 2× RI80 10 W 500 MΩ (9×100 mm, 30 kV ciascuno) in serie, più il 300 kΩ 10 W già in magazzino → 3334:1, 30 kV = 9,0 V.
 - Saldare il filo HV con una bella goccia di stagno arrotondata (niente punte), poi fissarlo con la fascetta.
 - Per ogni scheda: OPA197 (SOIC-8), BAV199 (SOT-23), GDT 90 V a 2 elettrodi, SS14, morsetti a vite passo 5,08 mm.
