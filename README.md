@@ -13,7 +13,7 @@ con buffer a operazionale e uscita **0–10 V** verso il modulo ADC DFRobot DFR1
 |---|---|
 | `HV_Divider_10kV/` | Progetto KiCad 7: `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, regole DRC HV (`.kicad_dru`) |
 | `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM (una per divisore), CPL (pick&place) |
-| `HV_Divider.pretty/` | Footprint custom: resistori HV assiali, GDT, capocorda HV |
+| `HV_Divider.pretty/` | Footprint custom: resistori HV assiali, GDT, piazzole a saldare per filo HV |
 | `docs/` | Schema in PDF/PNG e anteprima del PCB |
 | `tools/` | Script Python che generano footprint, schema, PCB e file di produzione |
 
@@ -52,7 +52,7 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
 - **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
 - **J2**: due fili verso l'ADC (OUT, GND).
-- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: piazzole rotonde con foro M3 per capocorda ad occhiello + vite (J1 Ø10 mm, J5 Ø6 mm). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a 52 mm l'uno dall'altro.
+- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a ~58 mm l'uno dall'altro.
 
 ## Isolamento: distanze (creepage e clearance)
 
@@ -75,7 +75,7 @@ Accorgimenti adottati:
 - **Fessura fresata sotto il corpo di R1** (2 × 48,5 mm): niente percorso superficiale sotto il resistore, dove si accumulano sporco e flussante.
 - **Fessura S2** (2 × 96 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
 - **Nessun piano di massa** nelle zone HV e partitore: il rame GND c'è solo nella zona di controllo (in basso a destra).
-- Piazzole HV grandi e rotonde (capocorda Ø10 mm, piazzole di R1 Ø3,5 mm) e piste larghe 2,5 mm: meno campo sui bordi, meno effetto corona.
+- Piazzole HV grandi e rotonde (piazzole filo Ø8 mm, piazzole di R1 Ø3,5 mm) e piste larghe 2,5 mm: meno campo sui bordi, meno effetto corona.
 - Una regola DRC nel progetto (`.kicad_dru`) vieta rame e fori di fissaggio a meno di **20 mm** dalla rete HV.
 
 Raccomandazioni di montaggio:
@@ -94,6 +94,7 @@ Raccomandazioni di montaggio:
 
 - **Terzo divisore 10 kV** (stesso PCB): 1× resistore HV 200 MΩ 5 W 15 kV (tipo RI80 / HVR80A, 9×50 mm) e 2× 200 kΩ 2 W (uno anche per il divisore n.2, se preferisci il guadagno ×1).
 - **Divisore 30 kV** (scheda da fare): 2× RI80 10 W 500 MΩ (9×100 mm, 30 kV ciascuno) in serie, più il 300 kΩ 10 W già in magazzino → 3334:1, 30 kV = 9,0 V.
+- Saldare il filo HV con una bella goccia di stagno arrotondata (niente punte), poi fissarlo con la fascetta.
 - Per ogni scheda: OPA197 (SOIC-8), BAV199 (SOT-23), GDT 90 V a 2 elettrodi, SS14, morsetti a vite passo 5,08 mm.
 
 ## Rigenerare i file
@@ -106,3 +107,7 @@ sudo apt-get install kicad kicad-footprints kicad-symbols   # KiCad 7 (Ubuntu 24
 ```
 
 Se modifichi il PCB a mano in KiCad, non rilanciare `build_10kv.py`: sovrascriverebbe le modifiche.
+
+## Schema
+
+Nello schema tutti i collegamenti sono disegnati con fili (nessuna net label). I nomi delle net nel PCB sono quindi quelli automatici di KiCad (es. `Net-(J1-Pin_1)` = HV, `Net-(J2-Pin_2)` = GND), usati anche nelle regole `.kicad_dru`.

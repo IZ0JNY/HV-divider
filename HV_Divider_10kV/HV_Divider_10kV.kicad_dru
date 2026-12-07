@@ -1,8 +1,8 @@
 (version 1)
-# Regole per alta tensione: distanza minima del rame HV da qualunque altro rame
+# Regole per alta tensione: distanza minima del rame HV (rete di J1 = HV+) da qualunque altro rame e dai fori di fissaggio
 (rule "HV clearance"
-  (condition "A.NetName == '/HV' && B.NetName != '/HV'")
+  (condition "A.NetName == 'Net-(J1-Pin_1)' && B.NetName != 'Net-(J1-Pin_1)'")
   (constraint clearance (min 20mm)))
 (rule "HV to mounting holes"
-  (condition "A.NetName == '/HV' && B.Reference == 'H*'")
+  (condition "A.NetName == 'Net-(J1-Pin_1)' && B.Reference == 'H*'")
   (constraint hole_clearance (min 20mm)))

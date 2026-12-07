@@ -13,29 +13,29 @@ os.makedirs(OUT, exist_ok=True)
 R0805 = "Resistor_SMD:R_0805_2012Metric"; C0805 = "Capacitor_SMD:C_0805_2012Metric"
 # ref, sym, value, footprint, nets, sch(x,y,rot), extra
 COMPS = [
- dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV+ (10 kV max)", fp="HV_Divider:HV_Lug_M3_D10", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
- dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV- (ritorno alimentatore HV)", fp="MountingHole:MountingHole_3.2mm_M3_Pad", nets={"1": "GND"}, at=(30.48, 50.8), rot=180),
+ dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV+ (10 kV max)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
+ dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV- (ritorno alimentatore HV)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "GND"}, at=(30.48, 93.98), rot=180),
  dict(ref="R1", sym="Device:R", value="200M 5W 15kV", fp="HV_Divider:R_Axial_HV_L51_D9_P58", nets={"1": "HV", "2": "DIV"}, at=(48.26, 60.96), rot=90, wired=('1', '2')),
- dict(ref="R2", sym="Device:R", value="200k/100k 2W", fp="HV_Divider:R_Axial_L18_D8_P24", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fields={"Note": "200k (div. n.1) o 100k (div. n.2), 2 W"}, wired=('1',)),
- dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V (SL1002A090)", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
+ dict(ref="R2", sym="Device:R", value="200k/100k 2W", fp="HV_Divider:R_Axial_L18_D8_P24", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fpos={"Reference": (-8.5, -1.27), "Value": (-15.5, 1.27)}, fields={"Note": "200k (div. n.1) o 100k (div. n.2), 2 W"}, wired=('1',)),
+ dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, fpos={"Reference": (-6.5, -3.0), "Value": (10.0, 8.0)}, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
  dict(ref="R4", sym="Device:R", value="10k", fp=R0805, nets={"1": "DIV", "2": "VPROT"}, at=(95.25, 60.96), rot=90, wired=('1', '2'), mpn="0805 10k 1%"),
  dict(ref="D1", sym="Diode:BAV99", value="BAV199 (clamp)", fp="Package_TO_SOT_SMD:SOT-23", nets={"1": "GND", "2": "+12V", "3": "VPROT"}, at=(109.22, 73.66), rot=180, wired=('3',), mpn="BAV199,215"),
  dict(ref="C1", sym="Device:C", value="10n C0G", fp=C0805, nets={"1": "VPROT", "2": "GND"}, at=(119.38, 73.66), wired=('1',), mpn="CL21C103JBANNNC (C0G)"),
  dict(ref="U1", nc_unlisted=True, sym="Amplifier_Operational:OPA333xxD", value="OPA197ID", fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", nets={"3": "VPROT", "2": "FB", "6": "BUF", "7": "+12V", "4": "GND"}, at=(139.7, 63.5), ds="https://www.ti.com/lit/ds/symlink/opa197.pdf", wired=('2', '3', '6'), mpn="OPA197IDR"),
- dict(ref="R6", sym="Device:R", value="Rf 0R/10k", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(139.7, 76.2), rot=90, wired=("1", "2"), mpn="0805 0R / 0805 10k 0.1%"),
- dict(ref="R7", sym="Device:R", value="Rg NM/10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 83.82), wired=("1",), mpn="non montare / 0805 10k 0.1%"),
+ dict(ref="R6", sym="Device:R", value="Rf 0R/10k", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R / 0805 10k 0.1%"),
+ dict(ref="R7", sym="Device:R", value="Rg NM/10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare / 0805 10k 0.1%"),
  dict(ref="R5", sym="Device:R", value="100R", fp=R0805, nets={"1": "BUF", "2": "OUT"}, at=(157.48, 63.5), rot=90, wired=('1', '2'), mpn="0805 100R 1%"),
  dict(ref="JP1", sym="Jumper:SolderJumper_2_Open", value="BYPASS (open)", fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", nets={"1": "VPROT", "2": "OUT"}, at=(139.7, 45.72), wired=('1', '2')),
  dict(ref="J2", sym="Connector:Screw_Terminal_01x02", value="OUT to ADC", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "OUT", "2": "GND"}, at=(180.34, 66.04), wired=('1',), mpn="MKDS 1,5/2-5,08 (o KF128-5.08-2P)"),
- dict(ref="J3", sym="Connector:Screw_Terminal_01x02", value="12V IN (esterna)", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "GND", "2": "+12V_IN"}, at=(45.72, 111.76), mpn="MKDS 1,5/2-5,08 (o KF128-5.08-2P)"),
- dict(ref="D2", sym="Device:D", value="SS14 (protezione inversione)", fp="Diode_SMD:D_SMA", nets={"1": "+12V", "2": "+12V_IN"}, at=(66.04, 111.76), mpn="SS14", lcsc="C2480"),
+ dict(ref="J3", sym="Connector:Screw_Terminal_01x02", value="12V IN (esterna)", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "GND", "2": "+12V_IN"}, at=(45.72, 111.76), rot=180, fpos={"Reference": (-6.5, -3.5), "Value": (-15.5, 5.5)}, mpn="MKDS 1,5/2-5,08 (o KF128-5.08-2P)"),
+ dict(ref="D2", sym="Device:D", value="SS14", fp="Diode_SMD:D_SMA", nets={"1": "+12V", "2": "+12V_IN"}, at=(66.04, 109.22), rot=180, fpos={"Reference": (1.5, -3.0), "Value": (-2.0, 3.2)}, mpn="SS14", lcsc="C2480"),
  dict(ref="C2", sym="Device:C", value="100n", fp=C0805, nets={"1": "+12V", "2": "GND"}, at=(83.82, 114.3), mpn="0805 100nF X7R 50V"),
  dict(ref="C3", sym="Device:C", value="10u 25V", fp="Capacitor_SMD:C_1206_3216Metric", nets={"1": "+12V", "2": "GND"}, at=(93.98, 114.3), mpn="1206 10uF 25V X7R"),
- dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(73.66, 104.14), nobom=True, pcb=False),
-  dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(106.68, 104.14), nobom=True, pcb=False),
+ dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(57.15, 109.22), hide_ref=True, fpos={"Value": (-4.0, -3.5)}, nobom=True, pcb=False),
+  dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(55.88, 121.92), hide_ref=True, nobom=True, pcb=False),
 ]
 for i, at in enumerate([(127, 111.76), (139.7, 111.76), (152.4, 111.76), (165.1, 111.76)], 1):
-    COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M4/M3 torretta isolante", fp="MountingHole:MountingHole_4.3mm_M4", nets={}, at=at, nobom=True))
+    COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M4/M3", fp="MountingHole:MountingHole_4.3mm_M4", nets={}, at=at, nobom=True))
 
 NOTES = [
  ("PARTITORE HV 10 kV  -  10 kV = 10 V (1 V = 1 kV).  div.1: R2=200k, G=x1 (1001:1).  div.2: R2=100k, G=x2 (2001:1)", 25.4, 147.32, 1.8),
@@ -43,7 +43,8 @@ NOTES = [
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
  ("U1 OPA197 (Ib ~5 pA): div.1 buffer (R6=0R, R7 NM); div.2 guadagno x2 (R6=R7=10k 0.1%). Uscita 10 V a 10 kV.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (la stessa del modulo ADC), D2 contro inversione di polarita'.", 25.4, 163.83, 1.5),
- ("JP1: by-pass del buffer (U1 non montato).  J1 = HV+, J5 = HV- (ritorno alimentatore HV, = GND).", 25.4, 167.64, 1.5),
+ ("H1-H4: fori 4.3 mm per torrette isolanti M4/M3.  JP1: by-pass del buffer (U1 non montato).", 25.4, 167.64, 1.5),
+ ("J1 = HV+, J5 = HV- (ritorno alimentatore HV, = GND): piazzole a saldare per filo HV + fori fascetta.", 25.4, 171.45, 1.5),
 ]
 
 # BOM variants for JLCPCB assembly: (value, mpn) overrides, None = do not fit
@@ -53,27 +54,48 @@ VARIANTS = {
 }
 
 def schematic():
+    G = 93.98    # GND rail
+    V = 50.8     # +12V rail
     W = [
-        [(35.56, 60.96), (44.45, 60.96)],                       # J1 -> R1
-        [(52.07, 60.96), (91.44, 60.96)],                       # DIV bus
-        [(60.96, 60.96), (60.96, 69.85)], [(88.9, 60.96), (88.9, 68.58)],
+        [(35.56, 60.96), (44.45, 60.96)],                       # J1 (HV+) -> R1
+        [(52.07, 60.96), (91.44, 60.96)],                       # DIV bus -> R4
+        [(60.96, 60.96), (60.96, 69.85)], [(88.9, 60.96), (88.9, 68.58)],   # R2, F1
         [(99.06, 60.96), (132.08, 60.96)],                      # VPROT bus -> U1 +IN
-        [(109.22, 60.96), (109.22, 68.58)], [(119.38, 60.96), (119.38, 69.85)],
+        [(109.22, 60.96), (109.22, 68.58)], [(119.38, 60.96), (119.38, 69.85)],   # D1, C1
         [(125.73, 60.96), (125.73, 45.72), (135.89, 45.72)],    # VPROT -> JP1
         [(147.32, 63.5), (153.67, 63.5)],                       # U1 out -> R5
-        [(149.86, 63.5), (149.86, 76.2), (143.51, 76.2)],      # OUT -> Rf
-        [(135.89, 76.2), (129.54, 76.2), (129.54, 66.04), (132.08, 66.04)],  # Rf -> -IN
-        [(129.54, 76.2), (129.54, 80.01)],                      # -IN -> Rg
+        [(149.86, 63.5), (149.86, 78.74)],                      # U1 out -> Rf (R6)
+        [(142.24, 78.74), (129.54, 78.74), (129.54, 66.04), (132.08, 66.04)],  # Rf -> -IN
+        [(129.54, 78.74), (129.54, 81.28)],                     # -IN -> Rg (R7)
         [(161.29, 63.5), (170.18, 63.5), (170.18, 66.04), (175.26, 66.04)],  # OUT -> J2
         [(143.51, 45.72), (170.18, 45.72), (170.18, 63.5)],     # JP1 -> OUT
+        # GND rail and drops
+        [(35.56, G), (172.72, G)],
+        [(60.96, 77.47), (60.96, G)], [(88.9, 78.74), (88.9, G)], [(116.84, 73.66), (116.84, G)],
+        [(119.38, 77.47), (119.38, G)], [(129.54, 88.9), (129.54, G)], [(137.16, 71.12), (137.16, G)],
+        [(175.26, 68.58), (172.72, 68.58), (172.72, G)],
+        [(60.96, G), (60.96, 121.92)],
+        [(50.8, 111.76), (55.88, 111.76), (55.88, 121.92), (93.98, 121.92)],
+        [(83.82, 118.11), (83.82, 121.92)], [(93.98, 118.11), (93.98, 121.92)],
+        # +12V
+        [(50.8, 109.22), (62.23, 109.22)],                      # J3 -> D2 anode
+        [(69.85, 109.22), (101.6, 109.22)],                     # D2 cathode -> C2/C3 -> D1
+        [(83.82, 109.22), (83.82, 110.49)], [(93.98, 109.22), (93.98, 110.49)],
+        [(101.6, 109.22), (101.6, 73.66)], [(101.6, 73.66), (101.6, V)],
+        [(101.6, V), (137.16, V), (137.16, 55.88)],
     ]
-    J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (119.38, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5), (129.54, 76.2)]
-    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 99.06, 1.5)]
-    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="4", date="2026-12-07", wires=W, junctions=J,
-                 net_labels=[("HV", 38.1, 60.96), ("DIV", 78.74, 60.96), ("VPROT", 101.6, 60.96), ("BUF", 149.86, 71.12), ("FB", 129.54, 71.12), ("OUT", 165.1, 63.5)])
+    J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (119.38, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5),
+         (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (119.38, G), (129.54, G), (137.16, G), (60.96, 121.92),
+         (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (57.15, 109.22), (101.6, 73.66)]
+    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5)]
+    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="5", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
 def pcb():
     B = pcbgen.Board(libdir=ROOT)
+    # schematic has wires only (no labels): use eeschema's automatic net names on the PCB too
+    B.netmap = {"HV": "Net-(J1-Pin_1)", "DIV": "Net-(F1-Pad1)", "VPROT": "Net-(JP1-A)", "BUF": "Net-(R5-Pad1)",
+                "FB": "Net-(U1--)", "OUT": "Net-(J2-Pin_1)", "GND": "Net-(J2-Pin_2)", "+12V": "Net-(D1-A)",
+                "+12V_IN": "Net-(D2-A)"}
     W, H = 120.0, 72.0
     yh = 12.0  # HV row
     def put(ref, x, y, rot=0, side="F"):
@@ -81,7 +103,7 @@ def pcb():
         return B.place(ref, c["fp"], c["value"], x, y, rot, c["nets"], side, c.get("dnp"))
     P = B.pad
     # ---------------- HV / divider row (top) ----------------
-    put("J1", 8, 6.5); put("J5", 8, 66.5)
+    put("J1", 12, 7); put("J5", 12, 65.5)
     put("R1", 22, yh)                 # pads 22 .. 80
     put("R2", 87, yh)                 # pads 87 .. 111 (DIV .. GND)
     put("F1", 87, 22)                 # pads 87 .. 99.7 (DIV .. GND)
@@ -169,8 +191,8 @@ def pcb():
     B.slot_h(4, 106, 29.5, 2.0)
     # silkscreen
     B.text("! ALTA TENSIONE 10 kV !", 50, 3.5, 2.0, thick=0.35)
-    B.text("HV +", 18, 3.5, 1.5, thick=0.3)
-    B.text("HV - (RITORNO)", 22, 66.5, 1.5, thick=0.3)
+    B.text("HV +", 22, 3.5, 1.5, thick=0.3)
+    B.text("HV - (RITORNO)", 26, 65.5, 1.5, thick=0.3)
     B.text("PARTITORE", 100, 3.5, 1.0, thick=0.15)
     B.text("NESSUN RAME: ZONA ISOLAMENTO HV", 38, 36, 1.2, thick=0.2)
     B.text("SCALA: 10 V = ____ kV", 38, 44, 1.5, thick=0.25)
@@ -178,8 +200,8 @@ def pcb():
     B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
-    B.fps["F1"].Reference().SetPosition(B.v(93.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(8, 14)); B.fps["J5"].Reference().SetPosition(B.v(8, 61.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
-    B.text("IZ0JNY  HV_Divider_10kV  rev4", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.fps["F1"].Reference().SetPosition(B.v(93.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(12, 13.5)); B.fps["J5"].Reference().SetPosition(B.v(12, 59.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
+    B.text("IZ0JNY  HV_Divider_10kV  rev5", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path

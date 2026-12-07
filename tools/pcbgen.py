@@ -11,9 +11,10 @@ class Board:
         self.libdir = libdir
         self.nets = {}
         self.fps = {}
+        self.netmap = {}
     def v(self, x, y): return V(mm(x + self.ox), mm(y + self.oy))
     def net(self, name):
-        name = name if name.startswith("/") else "/" + name   # match eeschema net names
+        name = self.netmap.get(name, name if name.startswith("/") else "/" + name)   # match eeschema net names
         if name not in self.nets:
             n = pcbnew.NETINFO_ITEM(self.b, name); self.b.Add(n); self.nets[name] = n
         return self.nets[name]

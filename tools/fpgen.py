@@ -77,13 +77,32 @@ def lug(name="HV_Lug_M3_D10"):
     fp.Value().SetPos0(vv(0, 7)); fp.Value().SetLayer(pcbnew.F_Fab)
     return fp
 
+def wire_pad(name="HV_WirePad_D8_Drill1.8_TieHoles"):
+    """Solder pad for an HV wire (no metal screw): plated hole 1.8 mm, 8 mm round pad,
+    two 2.6 mm unplated holes on the board-edge side for a cable-tie strain relief."""
+    fp = pcbnew.FOOTPRINT(None)
+    fp.SetFPID(pcbnew.LIB_ID("HV_Divider", name))
+    fp.SetDescription("HV wire solder pad: PTH 1.8 mm in 8 mm round pad, cable-tie holes 2.6 mm at x=-7, y=+/-3.5")
+    fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+    tht(fp, "1", 0, 0, 8.0, 1.8)
+    for y in (-3.5, 3.5):
+        p = pcbnew.PAD(fp)
+        p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetLayerSet(p.UnplatedHoleMask())
+        p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(vv(2.6, 2.6)); p.SetDrillSize(vv(2.6, 2.6))
+        p.SetNumber(""); p.SetPos0(vv(-7, y)); p.SetPosition(vv(-7, y)); fp.Add(p)
+    s = pcbnew.FP_SHAPE(fp, pcbnew.SHAPE_T_RECT); s.SetLayer(pcbnew.F_CrtYd); s.SetWidth(mm(0.05))
+    s.SetStart0(vv(-9, -5)); s.SetEnd0(vv(4.5, 5)); fp.Add(s)
+    fp.Reference().SetPos0(vv(0, -6)); fp.Reference().SetLayer(pcbnew.F_SilkS)
+    fp.Value().SetPos0(vv(0, 6)); fp.Value().SetLayer(pcbnew.F_Fab)
+    return fp
+
 FOOTPRINTS = [
     lambda: axial("R_Axial_HV_L51_D9_P58", 51, 9, 58, with_slot=True, descr="HV glass-glaze resistor 5 W (HVR80A style), L51 D9, pitch 58 mm, slot under body"),
     lambda: axial("R_Axial_L18_D8_P24", 18, 8, 24, pad=3.0, drill=1.2, descr="Glass-glaze resistor 2 W, L18 D8, pitch 24 mm"),
     lambda: axial("R_Axial_L24_D9_P30", 24, 9, 30, pad=3.0, drill=1.2, descr="Glass-glaze resistor 3 W, L24 D9, pitch 30 mm"),
     lambda: axial("R_Axial_L100_D9_P110", 100, 9, 110, pad=3.5, drill=1.3, descr="Glass-glaze resistor 10 W, L100 D9, pitch 110 mm"),
     lambda: axial("R_Axial_HV_L100_D9_P110", 100, 9, 110, pad=4.0, drill=1.3, with_slot=True, descr="HV glass-glaze resistor 10 W, L100 D9, pitch 110 mm, slot under body"),
-    gdt, lug,
+    gdt, lug, wire_pad,
 ]
 
 if __name__ == "__main__":
