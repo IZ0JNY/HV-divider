@@ -188,9 +188,9 @@ S += [k, Spacer(1, 3 * mm)]
 if os.path.exists(os.path.join(IMG, "cover_3d.png")):
     from PIL import Image as _PI
     _w, _h = _PI.open(os.path.join(IMG, "cover_3d.png")).size
-    _W = 62 * mm; _ci = Image(os.path.join(IMG, "cover_3d.png"), _W, _W * _h / _w)
+    _W = 70 * mm; _ci = Image(os.path.join(IMG, "cover_3d.png"), _W, _W * _h / _w)
     _ct = Table([[_ci]], colWidths=[174 * mm]); _ct.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    S += [_ct, Paragraph("Rendering JLCPCB della scheda rev. 8", cap)]
+    S += [_ct, Paragraph("Vista 3D JLCPCB della scheda rev. 8", cap)]
 S.append(P("<b>In sintesi.</b> Questa scheda misura la tensione di un alimentatore da 10 kV con un partitore a due soli "
            "resistori (200 MΩ 5 W 15 kV e 200 kΩ 2 W, rapporto 1001 : 1) e la porta a un livello 0–10 V adatto al modulo ADC "
            "DFRobot DFR1184. Un buffer OPA197 rende la lettura indipendente dall'impedenza dell'ADC e permette di scegliere la "
@@ -422,7 +422,7 @@ jl = sorted(glob.glob(os.path.join(IMG, "jlc_*.png")) + glob.glob(os.path.join(I
 S.append(CondPageBreak(110 * mm)); S.append(Paragraph("7.1 · Ordine JLCPCB: rendering e dettagli", h2))
 if jl:
     for i, f in enumerate(jl, 1):
-        cap_ = {"jlc_1_rev8_assembly.png": "anteprima 3D del montaggio JLCPCB della rev. 8 (solo SMD, PCBA Economic): polarità di U1, D1, D2, D3 e C4–C6 verificate", "jlc_0_rev8_top.png": "rendering JLCPCB della rev. 8 (lato top): U2 TSR 3-2490N, morsetti e componenti HV si montano a mano", "jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d, con il vecchio modulo isolato (in rev. 8 U2 è il TSR 3-2490N, morsetti e U2 si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d, con il vecchio modulo isolato URB (sostituito in rev. 8)"}
+        cap_ = {"jlc_2_rev8_3d.png": "vista 3D in prospettiva della rev. 8 assemblata da JLCPCB", "jlc_1_rev8_assembly.png": "anteprima 3D del montaggio JLCPCB della rev. 8 (solo SMD, PCBA Economic): polarità di U1, D1, D2, D3 e C4–C6 verificate", "jlc_0_rev8_top.png": "rendering JLCPCB della rev. 8 (lato top): U2 TSR 3-2490N, morsetti e componenti HV si montano a mano", "jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d, con il vecchio modulo isolato (in rev. 8 U2 è il TSR 3-2490N, morsetti e U2 si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d, con il vecchio modulo isolato URB (sostituito in rev. 8)"}
         S.append(img(os.path.basename(f), 160, "Figura 7.%d — Ordine JLCPCB, %s." % (i + 1, cap_.get(os.path.basename(f), "dettaglio")), maxh_mm=88))
 else:
     S.append(placeholder("Rendering JLCPCB (lato top)", "Spazio riservato: immagine dall'ordine JLCPCB, in arrivo"))
