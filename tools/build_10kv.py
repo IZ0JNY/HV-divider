@@ -30,12 +30,12 @@ COMPS = [
  dict(ref="J3", sym="Connector:Screw_Terminal_01x02", value="12V IN (esterna)", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "GND", "2": "+12V_IN"}, at=(45.72, 111.76), rot=180, fpos={"Reference": (-6.5, -3.5), "Value": (-15.5, 5.5)}, mpn="Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P)", lcsc="C8465"),
  dict(ref="F2", sym="Device:Fuse", value="4A slow", fp="Fuse:Fuse_1206_3216Metric", nets={"1": "+12V_IN", "2": "+12V_F"}, at=(57.15, 109.22), rot=90, wired=("1", "2"), fpos={"Reference": (-1.5, -4.4), "Value": (-2.5, -2.2)}, mpn="Littelfuse 0440004.WR (1206 4A slow-blow)", lcsc="C206971"),
  dict(ref="D2", sym="Device:D", value="SS54", fp="Diode_SMD:D_SMC", nets={"1": "+12V", "2": "+12V_F"}, at=(66.04, 109.22), rot=180, fpos={"Reference": (1.5, -3.0), "Value": (-2.0, 3.2)}, mpn="SS54 (5 A 40 V, SMC)", lcsc="C22452"),
- dict(ref="U2", sym="HV_Divider:URB2409LD-30WR3", value="URB2409LD-30WR3 9V 30W", fp="HV_Divider:DCDC_URB_LD-30WR3_2x1_THT", nets={"1": "+12V", "2": "GND", "6": "+9V_ISO", "5": "0V_ISO"}, nc_unlisted=True, at=(215.9, 101.6), wired=("1", "2", "5", "6"), fpos={"Reference": (-10.16, -10.16), "Value": (-10.16, 10.5)}, mpn="MORNSUN URB2409LD-30WR3 (9V 3.33A, 1.5kV) - da TME, a mano", lcsc=""),
+ dict(ref="U2", sym="Regulator_Switching:TSR_1-2450", value="TSR 3-2490N 9V 3A", fp="HV_Divider:Converter_DCDC_TRACO_TSR-3N_THT", nets={"1": "+12V", "2": "GND", "3": "+9V"}, at=(215.9, 101.6), wired=("1", "2", "3"), fpos={"Reference": (-6.0, -7.0), "Value": (6.0, -7.0)}, mpn="TRACO POWER TSR 3-2490N (9V 3A, non isolato) - TME, a mano", lcsc=""),
  dict(ref="C4", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+12V", "2": "GND"}, at=(190.5, 116.84), wired=("1", "2"), mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
- dict(ref="C5", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(236.22, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 8.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
- dict(ref="C6", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(243.84, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 13.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
- dict(ref="C7", sym="Device:C", value="1u 50V", fp=C0805, nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(251.46, 101.6), wired=("1", "2"), fpos={"Value": (-1.0, 8.0)}, mpn="CL21B105KBFNNNE", lcsc="C28323"),
- dict(ref="J6", sym="Connector:Screw_Terminal_01x02", value="9V OUT isolato", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(266.7, 96.52), wired=("1", "2"), fpos={"Reference": (-1.0, -3.5), "Value": (2.0, 4.5)}, mpn="Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P)", lcsc="C8465"),
+ dict(ref="C5", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V", "2": "GND"}, at=(236.22, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 8.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
+ dict(ref="C6", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V", "2": "GND"}, at=(243.84, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 13.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
+ dict(ref="C7", sym="Device:C", value="1u 50V", fp=C0805, nets={"1": "+9V", "2": "GND"}, at=(251.46, 101.6), wired=("1", "2"), fpos={"Value": (-1.0, 8.0)}, mpn="CL21B105KBFNNNE", lcsc="C28323"),
+ dict(ref="J6", sym="Connector:Screw_Terminal_01x02", value="9V OUT (non isolato)", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "+9V", "2": "GND"}, at=(266.7, 96.52), wired=("1", "2"), fpos={"Reference": (-1.0, -3.5), "Value": (2.0, 4.5)}, mpn="Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P)", lcsc="C8465"),
  dict(ref="C2", sym="Device:C", value="100n", fp=C0805, nets={"1": "+12V", "2": "GND"}, at=(83.82, 114.3), mpn="0805 100nF X7R 50V", lcsc="C49678"),
  dict(ref="C3", sym="Device:C", value="10u 25V", fp="Capacitor_SMD:C_1206_3216Metric", nets={"1": "+12V", "2": "GND"}, at=(93.98, 114.3), mpn="1206 10uF 25V X7R", lcsc="C13585"),
  dict(ref="R8", sym="Device:R", value="4k7", fp=R0805, nets={"1": "+12V", "2": "LEDA"}, at=(109.22, 113.03), wired=("1", "2"), mpn="0805 4.7k 1%", lcsc="C17673"),
@@ -52,7 +52,7 @@ NOTES = [
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
  ("U1 OPA197 (Ib ~5 pA): G=1 buffer (R6=0R, R7 NM); G=2 (R6=R7=10k 0.1%). R6/R7 saldate a mano.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (almeno 3 A), F2 fusibile 4 A, D2 SS54 contro inversione di polarita'.", 25.4, 163.83, 1.5),
- ("U2: DC-DC isolato 1.5 kV 12 V -> 9 V 2.5 A su J6 (0V_ISO separato da GND). Assorbe ~2.2 A da J3 a pieno carico.", 25.4, 175.26, 1.5),
+ ("U2: TRACO TSR 3-2490N (non isolato) 12 V -> 9 V 3 A su J6, 0 V = GND = HV-. Vin min 11 V: alimentare 12-13 V.", 25.4, 175.26, 1.5),
  ("H1-H4: fori 4.3 mm per torrette isolanti M4/M3.  JP1: by-pass del buffer (U1 non montato).", 25.4, 167.64, 1.5),
  ("J1 = HV+, J5 = HV- (ritorno alimentatore HV, = GND): piazzole a saldare per filo HV + fori fascetta.", 25.4, 171.45, 1.5),
 ]
@@ -88,11 +88,11 @@ def schematic():
         # +12V
         [(50.8, 109.22), (53.34, 109.22)], [(60.96, 109.22), (62.23, 109.22)],   # J3 -> F2 -> D2 anode
         # isolated DC-DC U2
-        [(109.22, 109.22), (195.58, 109.22), (195.58, 96.52), (203.2, 96.52)],
+        [(109.22, 109.22), (195.58, 109.22), (195.58, 99.06), (205.74, 99.06)],
         [(190.5, 109.22), (190.5, 113.03)], [(190.5, 120.65), (190.5, 125.73)],
-        [(109.22, 125.73), (200.66, 125.73), (200.66, 106.68), (203.2, 106.68)],
-        [(228.6, 96.52), (261.62, 96.52)],
-        [(228.6, 106.68), (256.54, 106.68), (256.54, 99.06), (261.62, 99.06)],
+        [(109.22, 125.73), (236.22, 125.73)], [(215.9, 106.68), (215.9, 125.73)], [(236.22, 106.68), (236.22, 125.73)],
+        [(226.06, 99.06), (231.14, 99.06), (231.14, 96.52), (261.62, 96.52)],
+        [(236.22, 106.68), (256.54, 106.68), (256.54, 99.06), (261.62, 99.06)],
         [(236.22, 96.52), (236.22, 97.79)], [(243.84, 96.52), (243.84, 97.79)], [(251.46, 96.52), (251.46, 97.79)],
         [(236.22, 105.41), (236.22, 106.68)], [(243.84, 105.41), (243.84, 106.68)], [(251.46, 105.41), (251.46, 106.68)],
         [(69.85, 109.22), (101.6, 109.22)],                     # D2 cathode -> C2/C3 -> D1
@@ -105,9 +105,9 @@ def schematic():
     J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (121.92, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5),
          (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (121.92, G), (129.54, G), (137.16, G), (40.64, G), (55.88, 121.92),
          (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (76.2, 109.22),
-         (109.22, 109.22), (190.5, 109.22), (190.5, 125.73), (109.22, 125.73), (236.22, 96.52), (243.84, 96.52), (251.46, 96.52), (236.22, 106.68), (243.84, 106.68), (251.46, 106.68), (101.6, 73.66), (101.6, 109.22), (93.98, 121.92)]
-    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5), ("OUTPUT RATIO SET BY R6/R7 (saldate a mano):", 124.46, 99.06, 1.4), ("G=1:  R6 = 0Ω,  R7 non montata   ->  10 V = 10 kV", 124.46, 102.87, 1.3), ("G=2:  R6 = R7 = 10kΩ 0.1%   ->  10 V = 5 kV", 124.46, 106.68, 1.3), ("USCITA 9 V ISOLATA (1.5 kV) per altra scheda", 200.66, 83.82, 1.5)]
-    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="7", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
+         (109.22, 109.22), (190.5, 109.22), (190.5, 125.73), (109.22, 125.73), (215.9, 125.73), (236.22, 96.52), (243.84, 96.52), (251.46, 96.52), (236.22, 106.68), (243.84, 106.68), (251.46, 106.68), (101.6, 73.66), (101.6, 109.22), (93.98, 121.92)]
+    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5), ("OUTPUT RATIO SET BY R6/R7 (saldate a mano):", 124.46, 99.06, 1.4), ("G=1:  R6 = 0Ω,  R7 non montata   ->  10 V = 10 kV", 124.46, 102.87, 1.3), ("G=2:  R6 = R7 = 10kΩ 0.1%   ->  10 V = 5 kV", 124.46, 106.68, 1.3), ("USCITA 9 V 3 A (non isolata, 0 V = GND) per altra scheda", 200.66, 83.82, 1.5)]
+    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="8", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
 def pcb():
     B = pcbgen.Board(libdir=ROOT)
@@ -115,7 +115,7 @@ def pcb():
     B.netmap = {"HV": "Net-(J1-Pin_1)", "DIV": "Net-(F1-Pad1)", "VPROT": "Net-(JP1-A)", "BUF": "Net-(R5-Pad1)",
                 "FB": "Net-(U1--)", "OUT": "Net-(J2-Pin_1)", "GND": "Net-(D3-K)", "+12V": "Net-(D1-A)",
                 "+12V_IN": "Net-(J3-Pin_2)", "+12V_F": "Net-(D2-A)", "LEDA": "Net-(D3-A)",
-                "+9V_ISO": "Net-(J6-Pin_1)", "0V_ISO": "Net-(J6-Pin_2)"}
+                "+9V": "Net-(J6-Pin_1)"}
     W, H = 130.0, 130.0
     yh = 12.0  # HV row
     def put(ref, x, y, rot=0, side="F"):
@@ -150,7 +150,7 @@ def pcb():
     put("D2", 116, 46.5, 90)
     # ---------------- isolated DC-DC 12 V -> 9 V (bottom strip) ----------------
     put("F2", 120.5, 50.3, 90)
-    put("U2", 90, H - 20)             # input row left (x 67.1), output row right (x 112.9)
+    put("U2", 90, H - 25)             # TRACO TSR 3N SIP-3: pins 1 Vin / 2 GND / 3 Vout along x
     put("C4", 70, H - 37, 0)
     put("C5", 99.5, H - 37, 0); put("C6", 109.3, H - 37, 0); put("C7", 116.3, H - 38, 90)
     put("J6", 124, H - 30, 90)
@@ -214,11 +214,11 @@ def pcb():
     B.track("+12V", [(d2k[0], 57.5), (d2k[0], ym), (xl, ym), (xl, u21[1]), u21], w=1.5, layer="B")
     B.track("+12V", [c41, (xl, c41[1])], w=1.2); B.via("+12V", xl, c41[1], 1.2, 0.6)
     # isolated output: U2 +Vo -> J6 pin 1, C5/C6/C7 on a bus at y = 96.5; 0V via its own pour
-    u26 = P("U2", "6"); j61 = P("J6", "1"); xo9 = 119.5; yb9 = H - 33.5
-    B.track("+9V_ISO", [u26, (xo9, u26[1]), (xo9, j61[1]), j61], w=1.5)
-    B.track("+9V_ISO", [(xo9, j61[1]), (xo9, yb9), (P("C5", "1")[0], yb9), P("C5", "1")], w=1.5)
-    B.track("+9V_ISO", [(P("C6", "1")[0], yb9), P("C6", "1")], w=1.2)
-    B.track("+9V_ISO", [(P("C7", "1")[0], yb9), P("C7", "1")], w=0.6)
+    u26 = P("U2", "3"); j61 = P("J6", "1"); xo9 = 119.5; yb9 = H - 33.5
+    B.track("+9V", [u26, (xo9, u26[1]), (xo9, j61[1]), j61], w=1.5)
+    B.track("+9V", [(xo9, j61[1]), (xo9, yb9), (P("C5", "1")[0], yb9), P("C5", "1")], w=1.5)
+    B.track("+9V", [(P("C6", "1")[0], yb9), P("C6", "1")], w=1.2)
+    B.track("+9V", [(P("C7", "1")[0], yb9), P("C7", "1")], w=0.6)
     c32 = P("C3", "2"); c22 = P("C2", "2")
     B.track("GND", [c32, (97.2, c32[1])], w=0.5); B.via("GND", 97.2, c32[1])
     B.track("GND", [c22, (c22[0], 39.6), (91.8, 39.6)], w=0.5); B.via("GND", 91.8, 39.6)
@@ -231,9 +231,9 @@ def pcb():
     yg = 86.5
     lv = [(82, 31.5), (W - 0.5, 31.5), (W - 0.5, yg), (91, yg), (91, H - 0.5), (58, H - 0.5), (58, yg), (82, yg)]
     B.zone("GND", "F", lv); B.zone("GND", "B", lv)
-    # isolated 0 V pour (DC-DC output side), 3-4 mm from GND
-    iv = [(95, yg + 3), (W - 0.5, yg + 3), (W - 0.5, H - 0.5), (95, H - 0.5)]
-    B.zone("0V_ISO", "F", iv); B.zone("0V_ISO", "B", iv)
+    # 9 V output side: same GND (TSR 3N is non-isolated)
+    iv = [(90, yg), (W - 0.5, yg), (W - 0.5, H - 0.5), (90, H - 0.5)]
+    B.zone("GND", "F", iv); B.zone("GND", "B", iv)
     B.edge_rect(0, 0, W, H)
     B.b.GetDesignSettings().SetAuxOrigin(B.v(0, H))
     # isolation slot: HV row + divider tap (top) vs. control electronics (bottom)
@@ -266,18 +266,17 @@ def pcb():
     B.text("J3: 12 V IN", 124.6, 44.6, 0.9, thick=0.16); B.text("3 A MIN", 124.6, 46.2, 0.9, thick=0.16)
     B.fps["C7"].Reference().SetPosition(B.v(113.8, H - 41.3))
     B.fps["F2"].Reference().SetPosition(B.v(123.2, 50.3)); B.fps["F2"].Reference().SetTextAngleDegrees(90)
-    B.text("J6: 9 V 2.5 A", 120.5, H - 43.5, 1.0, thick=0.18)
-    B.text("ISOLATED OUT", 120.5, H - 41.8, 1.0, thick=0.18)
-    B.text("+9V", 117.3, P("J6", "1")[1], 0.8, thick=0.15); B.text("0V", 116.3, P("J6", "2")[1], 0.8, thick=0.15)
-    B.text("DC-DC  12 V -> 9 V  2.5 A  ISOLATED 1.5 kV", 90, H - 10, 1.0, thick=0.18)
-    B.text("IN", 72, H - 20, 1.2, thick=0.2); B.text("OUT", 107, H - 20, 1.2, thick=0.2)
+    B.text("J6: 9 V 3 A OUT", 120.5, H - 43.5, 1.0, thick=0.18)
+    B.text("+9V", 117.3, P("J6", "1")[1], 0.8, thick=0.15); B.text("GND", 116.3, P("J6", "2")[1], 0.8, thick=0.15)
+    B.text("DC-DC  12 V -> 9 V  3 A  (TRACO TSR 3-2490N)", 90, H - 12, 1.0, thick=0.18)
+    B.text("IN  OUT", 90, H - 19.8, 0.8, thick=0.15)
     B.text("J2: TO ADC", 122.5, 67.3, 1.0, thick=0.18)
     for lab, ref, pn in (("+12V", "J3", "2"), ("GND", "J3", "1"), ("GND", "J2", "2"), ("OUT", "J2", "1")):
         B.text(lab, 115.3, P(ref, pn)[1], 0.9, thick=0.15)
     for r in ("J2", "J3", "J6"): B.fps[r].Reference().SetVisible(False)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
     B.fps["F1"].Reference().SetPosition(B.v(95.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(19, H - 21)); B.fps["C2"].Reference().SetPosition(B.v(87, 37.5))
-    B.text("IZ0JNY  HV_Divider_10kV  rev7f", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("IZ0JNY  HV_Divider_10kV  rev8", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path

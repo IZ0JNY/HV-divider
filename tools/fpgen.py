@@ -117,6 +117,24 @@ def dcdc_2x1(name="DCDC_URB_LD-30WR3_2x1_THT"):
     fp.Value().SetPos0(vv(0, 0)); fp.Value().SetLayer(pcbnew.F_Fab)
     return fp
 
+def tsr3n(name="Converter_DCDC_TRACO_TSR-3N_THT"):
+    """TRACO TSR 3N (SIP-3, 14 x 7.6 x 10.2 mm), non-isolated 3 A regulator, top view.
+    Datasheet (TSR 3N, Dec 2024): pins 1 +Vin, 2 GND, 3 +Vout, pitch 2.54 mm, square 0.64 mm pins,
+    pin row 1.44 mm from the front face, centred on the 14 mm width. Hole 1.0 mm. Origin = pin 2."""
+    fp = pcbnew.FOOTPRINT(None)
+    fp.SetFPID(pcbnew.LIB_ID("HV_Divider", name))
+    fp.SetDescription(tsr3n.__doc__.replace("\n", " "))
+    fp.SetKeywords("DC-DC TRACO TSR-3N SIP-3")
+    fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+    for n, x in (("1", -2.54), ("2", 0.0), ("3", 2.54)):
+        tht(fp, n, x, 0, 1.8, 1.0, pcbnew.PAD_SHAPE_RECT if n == "1" else pcbnew.PAD_SHAPE_CIRCLE)
+    for layer, w in ((pcbnew.F_SilkS, 0.15), (pcbnew.F_Fab, 0.1)):
+        shape(fp, pcbnew.SHAPE_T_RECT, layer, (-7.0, -1.44), (7.0, 6.16), w)
+    shape(fp, pcbnew.SHAPE_T_RECT, pcbnew.F_CrtYd, (-7.4, -1.85), (7.4, 6.55), 0.05)
+    fp.Reference().SetPos0(vv(0, 3.6)); fp.Reference().SetLayer(pcbnew.F_SilkS)
+    fp.Value().SetPos0(vv(0, 5.0)); fp.Value().SetLayer(pcbnew.F_Fab)
+    return fp
+
 FOOTPRINTS = [
     lambda: axial("R_Axial_HV_L51_D9_P58", 51, 9, 58, with_slot=True, descr="HV glass-glaze resistor 5 W (HVR80A style), L51 D9, pitch 58 mm, slot under body"),
     lambda: axial("R_Axial_HV_L51_D9_P63", 51, 9, 63, with_slot=True, descr="HV glass-glaze resistor 5 W (HVR80A style), L51 D9, pitch 63 mm (extra room for lead bending), slot under body"),
@@ -125,7 +143,7 @@ FOOTPRINTS = [
     lambda: axial("R_Axial_L24_D9_P30", 24, 9, 30, pad=3.0, drill=1.2, descr="Glass-glaze resistor 3 W, L24 D9, pitch 30 mm"),
     lambda: axial("R_Axial_L100_D9_P110", 100, 9, 110, pad=3.5, drill=1.3, descr="Glass-glaze resistor 10 W, L100 D9, pitch 110 mm"),
     lambda: axial("R_Axial_HV_L100_D9_P110", 100, 9, 110, pad=4.0, drill=1.3, with_slot=True, descr="HV glass-glaze resistor 10 W, L100 D9, pitch 110 mm, slot under body"),
-    gdt, lug, wire_pad, dcdc_2x1,
+    gdt, lug, wire_pad, dcdc_2x1, tsr3n,
 ]
 
 if __name__ == "__main__":

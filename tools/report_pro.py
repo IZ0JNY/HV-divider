@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Professional project report (Italian) for HV_Divider_10kV rev7f, DC-Lab style.
+"""Professional project report (Italian) for HV_Divider_10kV rev8, DC-Lab style.
 usage: python3 tools/report_pro.py <images_dir> <out.pdf>
 images_dir must contain: sch_full.png, blkA..D.png, pcb.png and optionally jlc_*.png (order snapshots)."""
 import sys, os, csv, glob
@@ -31,8 +31,8 @@ GRID = colors.HexColor("#b8c2cf"); GREY = colors.HexColor("#555555"); ORANGE = c
 CREAM = colors.HexColor("#fff6e5"); BLUEBG = colors.HexColor("#eaf1fb"); BLUE = colors.HexColor("#2f6db5")
 GREEN = colors.HexColor("#1a7f37")
 
-TITLE = "HV DIVIDER 10 kV · rev. 7f"
-SUB = "Partitore HV con buffer 0–10 V e uscita 9 V isolata"
+TITLE = "HV DIVIDER 10 kV · rev. 8"
+SUB = "Partitore HV con buffer 0–10 V e uscita 9 V 3 A"
 FOOT = "Progetto e PCB Ivan IZ0JNY · Gruppo DC-Lab · Documento rev. 1.0 · 07/12/2026"
 
 body = ParagraphStyle("body", fontName="DV", fontSize=9, leading=12.6, alignment=TA_JUSTIFY, spaceAfter=5)
@@ -73,8 +73,8 @@ def on_cover(c, d):
     c.setFillColor(colors.white)
     c.setFont("DV", 9.5); c.drawString(20 * mm, H - 27 * mm, "DOCUMENTAZIONE TECNICA · DC-LAB")
     c.setFont("DVB", 21); c.drawString(20 * mm, H - 44 * mm, "Partitore resistivo per alta tensione")
-    c.drawString(20 * mm, H - 54 * mm, "10 kV con buffer 0–10 V e uscita 9 V isolata")
-    c.setFont("DV", 10.5); c.drawString(20 * mm, H - 66 * mm, "Scheda HV_Divider_10kV — revisione 7f (KiCad 7, produzione JLCPCB)")
+    c.drawString(20 * mm, H - 54 * mm, "10 kV con buffer 0–10 V e uscita 9 V 3 A")
+    c.setFont("DV", 10.5); c.drawString(20 * mm, H - 66 * mm, "Scheda HV_Divider_10kV — revisione 8 (KiCad 7, produzione JLCPCB)")
     c.setFont("DV", 8.8); c.drawString(20 * mm, H - 77 * mm, "Descrizione, scelte progettuali, isolamento, montaggio, collaudo, taratura, manuale d'uso e distinta materiali")
     c.restoreState()
 
@@ -154,10 +154,10 @@ def block_diagram():
     bx(44, 30, 36, 15, "D · Ingresso 12 V", "J3, F2 4 A, D2 SS54", NAVY)
     ar(32, 37.5, 44, 37.5, colors.black, "J3")
     ar(80, 41, 104, 70, colors.black, "+12 V (U1)", -7, 1)
-    bx(92, 30, 36, 15, "E · DC-DC isolato U2", "URB2409LD-30WR3", NAVY)
+    bx(92, 30, 36, 15, "E · DC-DC U2", "TRACO TSR 3-2490N", NAVY)
     ar(80, 35, 92, 35, colors.black, "+12 V")
-    bx(92, 4, 36, 15, "J6 · 9 V 2,5 A", "uscita isolata 1,5 kV", GREEN, colors.HexColor("#e8f5ec"))
-    ar(110, 30, 110, 19, GREEN, "9 V ISO", 6, 0)
+    bx(92, 4, 36, 15, "J6 · 9 V 3 A", "0 V = GND (non isolata)", GREEN, colors.HexColor("#e8f5ec"))
+    ar(110, 30, 110, 19, GREEN, "9 V", 6, 0)
     d.add(String(0, 63 * mm, "lato HV (sopra la fessura S2)", fontName="DVI", fontSize=6.3, fillColor=RED))
     d.add(Line(0, 66.5 * mm, 132 * mm, 66.5 * mm, strokeColor=RED, strokeDashArray=[3, 2], strokeWidth=0.6))
     return d
@@ -173,7 +173,7 @@ cred.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 1.0, NAVY), ("INNERGRID", (0
                           ("LEFTPADDING", (0, 0), (-1, -1), 7)]))
 S += [cred, Spacer(1, 4 * mm)]
 S.append(T([["Documento", "Dati"],
-            ["Progetto di riferimento", "KiCad 7 «HV_Divider_10kV», rev. 7f — repository IZ0JNY/HV-divider, branch claude/project-thread-9350za"],
+            ["Progetto di riferimento", "KiCad 7 «HV_Divider_10kV», rev. 8 — repository IZ0JNY/HV-divider, branch claude/project-thread-9350za"],
             ["Revisione del documento", "1.0 — 07/12/2026"],
             ["Stato del progetto", "Schema e PCB verificati: DRC senza errori, netlist dello schema identica al PCB. Ordine JLCPCB in corso. <b>Valori calcolati, non ancora provati al banco.</b>"],
             ["Quantità", "2 schede identiche, una per ciascun alimentatore da 10 kV"],
@@ -181,22 +181,22 @@ S.append(T([["Documento", "Dati"],
 S.append(Spacer(1, 4 * mm))
 def kpi(v, l): return [Paragraph("<b>%s</b>" % v, ParagraphStyle("k", fontName="DVB", fontSize=10.5, leading=13, textColor=NAVY)), Paragraph(l, small)]
 k = Table([[kpi("10 kV", "ingresso max HV+"), kpi("1001 : 1", "partitore R1/R2"), kpi("0–10 V", "uscita (G = 1 o 2)"),
-            kpi("50 µA", "corrente a 10 kV"), kpi("9 V 2,5 A", "uscita isolata 1,5 kV")]], colWidths=[34.8 * mm] * 5)
+            kpi("50 µA", "corrente a 10 kV"), kpi("9 V 3 A", "uscita per altra scheda")]], colWidths=[34.8 * mm] * 5)
 k.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 1.0, NAVY), ("INNERGRID", (0, 0), (-1, -1), 0.4, GRID),
                        ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4), ("LEFTPADDING", (0, 0), (-1, -1), 6)]))
 S += [k, Spacer(1, 3 * mm)]
 if os.path.exists(os.path.join(IMG, "cover_3d.png")):
     from PIL import Image as _PI
     _w, _h = _PI.open(os.path.join(IMG, "cover_3d.png")).size
-    _W = 66 * mm; _ci = Image(os.path.join(IMG, "cover_3d.png"), _W, _W * _h / _w)
+    _W = 50 * mm; _ci = Image(os.path.join(IMG, "cover_3d.png"), _W, _W * _h / _w)
     _ct = Table([[_ci]], colWidths=[174 * mm]); _ct.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    S += [_ct, Paragraph("Anteprima 3D dell'assemblaggio JLCPCB (rev. 7f)", cap)]
+    S += [_ct, Paragraph("Circuito stampato rev. 8 (rame top e bottom, serigrafia)", cap)]
 S.append(P("<b>In sintesi.</b> Questa scheda misura la tensione di un alimentatore da 10 kV con un partitore a due soli "
            "resistori (200 MΩ 5 W 15 kV e 200 kΩ 2 W, rapporto 1001 : 1) e la porta a un livello 0–10 V adatto al modulo ADC "
            "DFRobot DFR1184. Un buffer OPA197 rende la lettura indipendente dall'impedenza dell'ADC e permette di scegliere la "
            "scala con due resistori saldati a mano: G = 1 (10 V = 10 kV) oppure G = 2 (10 V = 5 kV). Il nodo del partitore è "
            "protetto da uno spinterometro a gas, da una resistenza serie e da un clamp a bassa perdita. Dalla stessa "
-           "alimentazione 12 V un modulo DC-DC genera un'uscita <b>9 V 2,5 A galvanicamente isolata</b> per alimentare un'altra scheda."))
+           "alimentazione 12 V un modulo DC-DC genera un'uscita <b>9 V 3 A</b> (non isolata, 0 V = GND) per alimentare un'altra scheda."))
 S.append(NextPageTemplate("normal")); S.append(PageBreak())
 # ------------------------------------------------------------------ TOC
 toc = TableOfContents()
@@ -226,8 +226,8 @@ S.append(T([["Parametro", "Valore", "Note"],
             ["Banda passante", "≈ 75 Hz (τ ≈ 2,1 ms)", "Filtro (R2 + R4) · C1 = 210 kΩ · 10 nF."],
             ["Precisione prima della taratura", "± 5–6 %", "Dominata dalle tolleranze di R1 e R2. Si annulla con la taratura (cap. 9)."],
             ["Alimentazione (J3)", "12 V DC (11–13 V), flottante", "Almeno 3 A se si usa l'uscita 9 V. Fusibile F2 4 A, D2 contro l'inversione."],
-            ["Consumo", "≈ 5 mA senza carico su J6", "≈ 2,2 A a 12 V con 9 V × 2,5 A su J6."],
-            ["Uscita isolata (J6)", "9 V, 2,5 A continui (3,33 A max)", "Modulo URB2409LD-30WR3, isolamento 1,5 kV, protetto da corto e sovracorrente."],
+            ["Consumo", "≈ 5 mA senza carico su J6", "≈ 2,6 A a 11,5 V con 9 V × 3 A su J6 (rendimento 93 %)."],
+            ["Uscita 9 V (J6)", "9 V ±2 %, 3 A max", "Regolatore switching TRACO TSR 3-2490N, non isolato (0 V = GND), protetto da corto circuito."],
             ["Isolamento HV", "≥ 50 mm superficiale, scheda non verniciata", "IPC-2221B tab. 6-1, colonna B2 (0,005 mm/V). Fessure fresate."],
             ["Circuito stampato", "130 × 130 mm, 2 strati, FR-4 1,6 mm, 1 oz", "4 fori Ø 4,3 mm agli angoli (interasse 121 × 121 mm) per torrette isolanti."],
             ["Tecnologia", "SMD (JLC) + THT a mano", "JLC monta solo gli SMD (PCBA Economic). A mano: modulo U2, resistori HV, GDT, R6/R7, morsetti."],
@@ -241,7 +241,7 @@ S.append(T([["Protezione", "Soglia / condizione", "Come agisce", "Componenti", "
             ["Corto sull'uscita J2", "uscita a GND", "R5 100 Ω limita la corrente; l'OPA197 è protetto internamente.", "R5, U1", "9.2"],
             ["Inversione di polarità 12 V", "+ e − scambiati", "D2 SS54 in serie non conduce: la scheda resta spenta.", "D2", "9.1"],
             ["Sovracorrente / corto 12 V", "> 4 A (ritardato)", "Il fusibile F2 si apre.", "F2", "—"],
-            ["Corto o sovraccarico su J6", "> 3,3 A", "Il modulo U2 limita e si riavvia (hiccup); protetto anche da sovratensione e sottotensione d'ingresso.", "U2", "9.1"],
+            ["Corto o sovraccarico su J6", "> 3 A", "U2 limita la corrente (≈ 240 %) e riparte da solo quando il corto è rimosso.", "U2", "9.1"],
             ["Esclusione del buffer", "U1 non montato", "Il ponticello JP1 (normalmente aperto) collega il nodo protetto direttamente all'uscita.", "JP1", "—"]],
            [30, 24, 76, 20, 24 - 0]))
 S.append(box("Attenzione", ["Tutti i valori di questo documento sono <b>calcolati</b> dallo schema e dai datasheet. Le schede non sono ancora state provate: "
@@ -252,8 +252,8 @@ S.append(CondPageBreak(150 * mm))
 S.append(Paragraph("2 · Schema elettrico", h1))
 S.append(P("Lo schema è disegnato in KiCad 7 con tutte le connessioni come fili (nessuna etichetta di rete), su richiesta del progettista. "
            "In alto a sinistra la parte HV (J1, R1, R2, J5), al centro la protezione e il buffer, in basso l'alimentazione 12 V, "
-           "a destra il convertitore isolato."))
-S.append(img("sch_full.png", 174, "Figura 2.1 — Schema elettrico completo HV_Divider_10kV rev. 7f (foglio unico A4)."))
+           "a destra il convertitore 9 V."))
+S.append(img("sch_full.png", 174, "Figura 2.1 — Schema elettrico completo HV_Divider_10kV rev. 8 (foglio unico A4)."))
 S.append(PageBreak())
 # ------------------------------------------------------------------ 3 history
 S.append(Paragraph("3 · Come ci siamo arrivati: scelte e revisioni", h1))
@@ -284,10 +284,12 @@ S.append(Paragraph("3.4 · Scala dell'uscita: guadagno invece di cambiare R2", h
 S.append(P("Il progettista voleva 10 V a fondo scala su ogni scheda. Invece di usare valori diversi di R2 (100 kΩ o 200 kΩ), che avrebbero "
            "dato rapporti diversi e due distinte, il partitore è <b>uguale su tutte le schede</b> (200 MΩ / 200 kΩ) e la scala si sceglie con il "
            "guadagno del buffer: ×1 per 10 V a 10 kV, ×2 per 10 V a 5 kV. R6 e R7 sono saldate a mano, così la stessa distinta JLC vale per tutte."))
-S.append(Paragraph("3.5 · Uscita 9 V isolata (rev. 7)", h2))
+S.append(Paragraph("3.5 · Uscita 9 V (rev. 7 e rev. 8)", h2))
 S.append(P("In un secondo momento è stata aggiunta un'uscita a 9 V 2,5 A, galvanicamente isolata, per alimentare un'altra scheda dalla stessa "
            "12 V. Si è scelto un modulo pronto da LCSC che JLCPCB può montare (THT), invece di un alimentatore da progettare. La scheda è "
-           "passata da 130 × 90 a 130 × 130 mm. In rev. 7f l'avviso «HIGH-VOLTAGE 10 kV» è stato ingrandito, con il simbolo del fulmine, tra i due terminali HV."))
+           "passata da 130 × 90 a 130 × 130 mm. In rev. 7b l'avviso «HIGH-VOLTAGE 10 kV» è stato ingrandito, con il simbolo del fulmine, tra i due terminali HV. "
+           "In <b>rev. 8</b> il modulo isolato è stato sostituito da un <b>TRACO TSR 3-2490N</b> (9 V 3 A, non isolato) acquistato da TME e saldato a mano: "
+           "per l'altra scheda l'isolamento non serve, il modulo è molto più piccolo ed economico, e JLC monta solo gli SMD (PCBA Economic)."))
 S.append(Paragraph("3.6 · Tabella delle revisioni", h2))
 S.append(T([["Rev.", "Modifica principale", "Motivo"],
             ["1–2", "Partitore 200 MΩ + 200 kΩ, buffer OPA197, GDT + clamp; HV IN / OUT passante; solo resistori ≤ 5 W", "Vincoli di magazzino e del DFR1184"],
@@ -300,20 +302,21 @@ S.append(T([["Rev.", "Modifica principale", "Motivo"],
             ["7b", "Avviso HV grande con fulmine tra HV+ e HV−", "Sicurezza"],
             ["7c / 7d", "Morsetti J2, J3, J6 montati da JLC (WJ500V-5.08-2P, C8465, a magazzino JLC)", "Montaggio completo da JLC"],
             ["7e", "Morsetti J2, J3, J6 tolti dal montaggio JLC: si saldano a mano (passo 5,08 mm, ingresso fili verso il bordo)", "JLC li orientava verso l'interno"],
-            ["7f", "Modulo U2 tolto dal montaggio JLC: Mornsun URB2409LD-30WR3 originale da TME, saldato a mano. JLC monta solo SMD (Economic)", "Stesso footprint, PCB invariato"]], [14, 106, 54]))
+            ["7f", "U2 tolto dal montaggio JLC; JLC monta solo SMD (Economic)", "Modulo da TME"],
+            ["8", "U2 = TRACO TSR 3-2490N (SIP-3, 9 V 3 A, non isolato); uscita J6 riferita a GND, piano 0V_ISO eliminato", "Isolamento non necessario, modulo TRACO da TME"]], [14, 106, 54]))
 S.append(CondPageBreak(120 * mm))
 # ------------------------------------------------------------------ 4 architecture
 S.append(Paragraph("4 · Architettura e schema a blocchi", h1))
 S.append(P("Il segnale percorre la catena alimentatore HV → partitore → protezione → buffer → ADC → fibra → display. L'alimentazione 12 V "
-           "arriva da un alimentatore esterno flottante e serve sia il buffer sia il convertitore isolato. Tutta la parte a bassa tensione "
-           "è riferita al ritorno HV− (GND della scheda); solo l'uscita J6 ha un riferimento proprio, isolato."))
+           "arriva da un alimentatore esterno flottante e serve sia il buffer sia il convertitore 9 V. Tutta la parte a bassa tensione "
+           "è riferita al ritorno HV− (GND della scheda), compresa l'uscita J6."))
 S.append(block_diagram())
-S.append(Paragraph("Figura 4.1 — Schema a blocchi. In rosso il lato ad alta tensione, in verde l'uscita isolata.", cap))
+S.append(Paragraph("Figura 4.1 — Schema a blocchi. In rosso il lato ad alta tensione, in verde l'uscita 9 V.", cap))
 S.append(Paragraph("Riferimenti di massa", h2))
 S.append(T([["Rete", "Collegata a", "Note"],
-            ["GND", "HV− (J5), J2 pin 2, J3 pin 1, U2 pin 2", "È il ritorno dell'alimentatore HV. <b>Non va collegata a terra</b>: si perderebbe l'isolamento galvanico dell'impianto."],
+            ["GND", "HV− (J5), J2 pin 2, J3 pin 1, U2 pin 2, J6 pin 2", "È il ritorno dell'alimentatore HV. <b>Non va collegata a terra</b>: si perderebbe l'isolamento galvanico dell'impianto."],
             ["+12 V", "dopo F2 e D2: U1, LED, ingresso U2", "Da alimentatore esterno flottante (lo stesso del DFR1184)."],
-            ["0V_ISO / +9V_ISO", "J6, uscita di U2, C5–C7", "Isolati da GND fino a 1,5 kV (barriera del modulo). Piano di rame proprio, a 3–4 mm dal rame GND."]],
+            ["+9V", "U2 pin 3, C5–C7, J6 pin 1", "Uscita del regolatore U2, riferita a GND."]],
            [30, 60, 84]))
 # ------------------------------------------------------------------ 5 blocks
 S.append(PageBreak())
@@ -349,34 +352,36 @@ S.append(box("R6 va SEMPRE montata", "Per G = 1 R6 = 0 Ω. Se R6 resta vuota l'o
 S.append(Paragraph("5.3 · Blocco C — Ingresso 12 V e segnalazione", h2))
 S.append(img("blkC.png", 130, "Blocco C: J3, F2, D2, C2, C3, R8, D3."))
 S.append(P("I 12 V entrano da <b>J3</b> (pin 1 GND, pin 2 +12 V), passano per il fusibile <b>F2</b> (4 A ritardato, 1206) e per il diodo "
-           "Schottky <b>D2 SS54</b> (5 A), che protegge dall'inversione di polarità. Con 2,2 A la caduta su D2 è circa 0,45 V (≈ 1 W, contenitore SMC "
+           "Schottky <b>D2 SS54</b> (5 A), che protegge dall'inversione di polarità. Con 2,6 A la caduta su D2 è circa 0,5 V (≈ 1,3 W, contenitore SMC "
            "su rame). C2 e C3 filtrano l'alimentazione di U1; R8 e il LED rosso D3 segnalano la presenza dei 12 V. A U1 arrivano circa 11,5 V: "
            "10 V in uscita ci stanno con margine."))
 S.append(box("Alimentatore 12 V", "Deve essere <b>flottante</b> (non riferito a terra) e dare <b>almeno 3 A</b> se si usa l'uscita 9 V. "
              "La massa della scheda è il ritorno HV: non collegarla a terra.", "note"))
-S.append(Paragraph("5.4 · Blocco D — Convertitore isolato 9 V (U2)", h2))
+S.append(Paragraph("5.4 · Blocco D — Convertitore 9 V (U2)", h2))
 S.append(img("blkD.png", 140, "Blocco D: U2, C4, C5, C6, C7, J6."))
-S.append(P("<b>U2 URB2409LD-30WR3</b> (Mornsun originale, acquistato da TME e saldato a mano; equivalente HI-LINK LCSC C20199267) accetta 9–36 V e fornisce 9 V fino a "
-           "3,33 A (30 W), con isolamento 1,5 kV, efficienza ≈ 88 %, protezioni da corto, sovracorrente, sovratensione e sottotensione. Il pin "
-           "Ctrl lasciato aperto tiene il modulo acceso; il Trim aperto dà 9 V nominali (regolabile ±10 % con una resistenza, se servisse). "
-           "C4 (100 µF) è il condensatore d'ingresso consigliato dal datasheet; C5 + C6 (200 µF) e C7 (1 µF) filtrano l'uscita, sotto i 4700 µF "
-           "di carico capacitivo massimo."))
+S.append(P("<b>U2 TRACO TSR 3-2490N</b> [4] è un regolatore switching a 3 pin (SIP-3, 14 × 7,6 × 10,2 mm, compatibile TO-220), non isolato. "
+           "Accetta 11–36 V e fornisce 9 V ±2 % fino a 3 A, con rendimento del 93 %, protezione continua da corto circuito con ripartenza automatica "
+           "e limitazione di corrente al 240 % circa. Ha già il condensatore d'ingresso interno: C4 (100 µF) resta come serbatoio vicino al modulo. "
+           "C5 + C6 (200 µF) e C7 (1 µF) filtrano l'uscita (il datasheet specifica il ripple con 10 µF) e restano sotto i 620 µF di carico capacitivo massimo."))
 S.append(T([["Pin U2", "Funzione", "Collegamento"],
-            ["1", "Vin", "+12 V (dopo D2), C4"], ["2", "GND", "GND della scheda"], ["3", "Ctrl", "aperto = acceso"],
-            ["4", "Trim", "aperto = 9 V"], ["5", "0V", "0V_ISO → J6 pin 2"], ["6", "+Vo", "+9V_ISO → J6 pin 1"]], [20, 30, 124]))
-S.append(P("Con 9 V × 2,5 A = 22,5 W in uscita il modulo assorbe circa 2,2 A da 12 V. Le piste di potenza sono larghe 1,2–1,5 mm e il "
-           "passaggio tra gli strati usa due via da 0,6 mm."))
+            ["1", "+Vin", "+12 V (dopo D2), C4"], ["2", "Ground", "GND della scheda, J6 pin 2"], ["3", "+Vout", "+9V → C5, C6, C7, J6 pin 1"]], [20, 30, 124]))
+S.append(box("Tensione d'ingresso", ["Il TSR 3-2490N vuole almeno <b>11 V</b>. Con 12 V sul morsetto J3, D2 (SS54) fa cadere circa 0,45–0,5 V a 2,6 A, "
+                                    "quindi al modulo arrivano circa 11,5 V: va bene ma con poco margine. Meglio un alimentatore da <b>12–13 V, almeno 3 A</b>, "
+                                    "con cavi corti e non troppo sottili. Il buffer U1 funziona bene anche a 13 V (OPA197 fino a 36 V)."]))
+S.append(P("Con 9 V × 3 A = 27 W in uscita il modulo assorbe circa 2,5–2,6 A da 11,5 V. Le piste di potenza sono larghe 1,2–1,5 mm e il "
+           "passaggio tra gli strati usa due via da 0,6 mm. Il fusibile F2 (4 A ritardato) protegge cavi e scheda; il datasheet indica 7 A rapido "
+           "solo come valore massimo per il modulo."))
 S.append(Paragraph("5.5 · Interfacce e connettori", h2))
 S.append(T([["Rif.", "Tipo", "Pin", "Funzione"],
             ["J1", "Piazzola HV Ø 8 mm, foro 1,8 mm", "1", "HV+ dall'alimentatore (max 10 kV)"],
             ["J5", "Piazzola HV Ø 8 mm, foro 1,8 mm", "1", "HV− (ritorno) = GND della scheda"],
             ["J2", "Morsetto a vite 5,08 mm, 2 poli", "1 OUT · 2 GND", "Uscita 0–10 V verso il DFR1184"],
             ["J3", "Morsetto a vite 5,08 mm, 2 poli", "1 GND · 2 +12 V", "Alimentazione 12 V flottante, ≥ 3 A"],
-            ["J6", "Morsetto a vite 5,08 mm, 2 poli", "1 +9 V · 2 0 V", "Uscita 9 V 2,5 A isolata per un'altra scheda"]], [12, 52, 30, 80]))
+            ["J6", "Morsetto a vite 5,08 mm, 2 poli", "1 +9 V · 2 GND", "Uscita 9 V 3 A per un'altra scheda"]], [12, 52, 30, 80]))
 S += (B(["<b>DFRobot DFR1184:</b> convertitore ADS1115 a 16 bit con ingresso 0–10 V. Il buffer lo pilota a bassa impedenza, quindi la lettura "
             "non dipende dal suo ingresso (circa 1 MΩ). OUT e GND di J2 vanno all'ingresso analogico e alla massa del modulo.",
             "<b>Display:</b> collegato all'ADC tramite fibra ottica, che separa galvanicamente l'utente dal potenziale del ritorno HV.",
-            "<b>Altra scheda:</b> riceve i 9 V da J6 con un riferimento proprio, isolato da GND."]))
+            "<b>Altra scheda:</b> riceve i 9 V da J6; il suo 0 V coincide con GND, cioè con il ritorno HV−."]))
 # ------------------------------------------------------------------ 6 insulation
 S.append(PageBreak())
 S.append(Paragraph("6 · Isolamento: distanze, fessure e zone di rame", h1))
@@ -387,10 +392,9 @@ S.append(T([["Percorso", "In aria", "Sulla superficie", "Esito"],
             ["HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2)", "≈ 54 mm", "≈ 55 mm (fessura sotto R1)", "OK B2"],
             ["HV ↔ zona di controllo (GND, elettronica)", "≥ 52 mm", "≥ 60 mm (attorno alla fessura S2)", "OK B2"],
             ["HV+ (J1) ↔ HV− (J5)", "≈ 90 mm", "≈ 90 mm", "OK B2"],
-            ["HV+ (J1) ↔ modulo U2 / J6", "97 / 131 mm", "≥ 97 mm", "OK B2"],
+            ["HV+ (J1) ↔ modulo U2 / J6", "≥ 85 / 131 mm", "≥ 85 mm", "OK B2"],
             ["HV+ (J1) ↔ foro H1 (torretta di plastica)", "≈ 7,9 mm", "+ altezza della torretta", "nylon ≥ 20–25 mm"],
-            ["Nodo DIV (R2/F1) ↔ zona di controllo", "≥ 9,5 mm", "≥ 29 mm", "OK (max 90 V)"],
-            ["GND ↔ 0V_ISO (rame)", "3–4 mm", "3–4 mm", "isolamento funzionale, modulo 1,5 kV"]], [62, 26, 50, 36]))
+            ["Nodo DIV (R2/F1) ↔ zona di controllo", "≥ 9,5 mm", "≥ 29 mm", "OK (max 90 V)"]], [62, 26, 50, 36]))
 S += (B(["<b>Fessura S2</b> (2 × 112 mm) per quasi tutta la larghezza: separa la fila HV e il partitore dall'elettronica. DIV e la GND di R2/F1 "
             "passano dal ponte a destra.",
             "<b>Fessura sotto R1</b> (2 × 48,5 mm): toglie il percorso superficiale sotto il corpo del resistore.",
@@ -401,24 +405,24 @@ S += (B(["<b>Fessura S2</b> (2 × 112 mm) per quasi tutta la larghezza: separa l
 S.append(box("Messa a terra e ritorno HV", ["HV− (GND della scheda) <b>non</b> va collegato a terra: l'impianto deve restare galvanicamente isolato. Anche "
                                             "l'alimentatore 12 V deve essere flottante.",
                                             "Il filo di ritorno HV− va <b>saldato e fissato con la fascetta</b>: se si staccasse, la massa della scheda potrebbe "
-                                            "salire verso l'alta tensione, e tutta l'elettronica (uscita 9 V compresa, isolata solo 1,5 kV) sarebbe a rischio."]))
+                                            "salire verso l'alta tensione, e tutta l'elettronica (uscita 9 V e scheda collegata a J6 comprese) sarebbe a rischio."]))
 # ------------------------------------------------------------------ 7 PCB
 S.append(PageBreak())
 S.append(Paragraph("7 · Circuito stampato", h1))
 S.append(P("Scheda 130 × 130 mm a 2 strati. In alto la fila HV (J1, R1, R2, F1), poi la fessura S2. A destra l'elettronica di controllo con i "
-           "morsetti J3 (12 V) e J2 (verso l'ADC) sul bordo opposto all'ingresso HV. In basso il convertitore isolato con il morsetto J6. A sinistra, "
+           "morsetti J3 (12 V) e J2 (verso l'ADC) sul bordo opposto all'ingresso HV. In basso il regolatore 9 V U2 con il morsetto J6. A sinistra, "
            "tra i due terminali HV, l'avviso di alta tensione e i riquadri di serigrafia per annotare a pennarello i valori montati e il rapporto."))
-S.append(img("pcb.png", 150, "Figura 7.1 — PCB rev. 7f: rame top (rosso), rame bottom (blu), serigrafia e contorno. Non si vedono i fori non metallizzati."))
+S.append(img("pcb.png", 150, "Figura 7.1 — PCB rev. 8: rame top (rosso), rame bottom (blu), serigrafia e contorno. Non si vedono i fori non metallizzati."))
 S.append(Paragraph("Serigrafia", h2))
 S += (B(["Tabella <i>HV DIVIDER (1001 : 1)</i> con R1 e R2; tabella <i>OUTPUT RATIO SET BY R6/R7</i> con G = 1 e G = 2.",
             "Riquadro «THIS BOARD: R6 = ___ R7 = ___ G = ___» e «RATIO 1 : ___ 10 V = ___ kV» da compilare a pennarello.",
-            "Nomi dei morsetti e polarità di ogni pin (J2, J3, J6), «3 A MIN» accanto ai 12 V, «ISOLATED OUT» accanto a J6.",
-            "Sul lato bottom: «IZ0JNY HV_Divider_10kV rev7f»."]))
+            "Nomi dei morsetti e polarità di ogni pin (J2, J3, J6), «3 A MIN» accanto ai 12 V, «9 V 3 A OUT» accanto a J6.",
+            "Sul lato bottom: «IZ0JNY HV_Divider_10kV rev8»."]))
 jl = sorted(glob.glob(os.path.join(IMG, "jlc_*.png")) + glob.glob(os.path.join(IMG, "jlc_*.jpg")))
 S.append(CondPageBreak(110 * mm)); S.append(Paragraph("7.1 · Ordine JLCPCB: rendering e dettagli", h2))
 if jl:
     for i, f in enumerate(jl, 1):
-        cap_ = {"jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d (in rev. 7f morsetti e U2 non sono più montati da JLC)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d (U2 allora era montato da JLC, che non ha il suo modello 3D)"}
+        cap_ = {"jlc_1_top.png": "rendering del PCB nudo (lato top)", "jlc_2_top_hasl.png": "rendering con finitura HASL", "jlc_3_assembly.png": "dettaglio dell'anteprima 3D della rev. 7d, con il vecchio modulo isolato (in rev. 8 U2 è il TSR 3-2490N, morsetti e U2 si saldano a mano)", "jlc_0_assembly_full.png": "anteprima 3D della rev. 7d, con il vecchio modulo isolato URB (sostituito in rev. 8)"}
         S.append(img(os.path.basename(f), 160, "Figura 7.%d — Ordine JLCPCB, %s." % (i + 1, cap_.get(os.path.basename(f), "dettaglio")), maxh_mm=88))
 else:
     S.append(placeholder("Rendering JLCPCB (lato top)", "Spazio riservato: immagine dall'ordine JLCPCB, in arrivo"))
@@ -428,8 +432,8 @@ S.append(Paragraph("Opzioni d'ordine", h2))
 S.append(T([["Voce", "Scelta"],
             ["PCB", "2 strati, FR-4, 1,6 mm, 130 × 130 mm, rame 1 oz, HASL senza piombo. Le fessure sono nel contorno e nella foratura NPTH: JLCPCB le fresa."],
             ["PCBA", "<b>Economic</b>, solo SMD, lato top. Il modulo U2 e tutti i componenti THT si saldano a mano."],
-            ["File", "HV_Divider_10kV_rev7f_gerber_JLCPCB.zip, _JLC_BOM.csv, _JLC_CPL.csv"],
-            ["Da controllare nell'anteprima", "Pin 1 di U1, verso di D1, D2 e del LED D3; i 6 pin del modulo U2 sulle piazzole (ingresso a sinistra, pin 1 quadrato)."]], [40, 134]))
+            ["File", "HV_Divider_10kV_rev8_gerber_JLCPCB.zip, _JLC_BOM.csv, _JLC_CPL.csv"],
+            ["Da controllare nell'anteprima", "Pin 1 di U1, verso di D1, D2 e del LED D3; U2 non è nell'ordine (si salda a mano)."]], [40, 134]))
 _ob = os.path.join(IMG, "JLC_ordine_bom_export.csv")
 if os.path.exists(_ob):
     _ours = {}
@@ -456,7 +460,7 @@ if os.path.exists(_ob):
     S.append(PageBreak())
     S.append(Paragraph("7.2 · Distinta di montaggio ordinata (export JLCPCB)", h2))
     S.append(P("Questa è la distinta che JLCPCB ha effettivamente selezionato per l'ordine (file «bom.xls» esportato dal sito, "
-               "copiato in docs/JLC_ordine_bom_export.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 7f: "
+               "copiato in docs/JLC_ordine_bom_export.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 8: "
                "stesso componente, stesso codice JLC/LCSC, stessi designatori. Le quantità totali si riferiscono alle 2 schede assemblate."))
     S.append(T(rows, [24, 30, 21, 57, 13, 13, 16], font=7))
     S.append(Spacer(1, 3))
@@ -470,10 +474,10 @@ S.append(PageBreak())
 S.append(Paragraph("8 · Montaggio", h1))
 S.append(T([["Montati da JLCPCB", "Da saldare a mano"],
             ["U1 OPA197, D1 BAV199, D2 SS54, D3 LED, F2 fusibile, R4, R5, R8, C1–C7 (solo SMD, PCBA Economic)",
-             "<b>U2 modulo DC-DC Mornsun URB2409LD-30WR3</b> (da TME), R1 200 MΩ 5 W, R2 200 kΩ 2 W, F1 GDT (su LCSC solo in versione SMD), fili HV su J1/J5, <b>R6/R7</b> (guadagno), <b>morsetti J2, J3, J6</b> (2 poli, passo 5,08 mm, fori 1,3 mm)"]], [87, 87]))
+             "<b>U2 TRACO TSR 3-2490N</b> (da TME), R1 200 MΩ 5 W, R2 200 kΩ 2 W, F1 GDT (su LCSC solo in versione SMD), fili HV su J1/J5, <b>R6/R7</b> (guadagno), <b>morsetti J2, J3, J6</b> (2 poli, passo 5,08 mm, fori 1,3 mm)"]], [87, 87]))
 S.append(Paragraph("Ordine consigliato", h2))
 S += (B(["Saldare R6 (0 Ω per G = 1, 10 kΩ per G = 2) ed eventualmente R7. Segnare i valori nel riquadro di serigrafia.",
-            "Montare il modulo U2 (pin 1 quadrato, ingresso a sinistra, ben appoggiato alla scheda), il GDT F1 e i morsetti J2, J3, J6, con l'ingresso dei fili rivolto verso il bordo destro della scheda.",
+            "Montare U2 (pin 1 = +Vin sulla piazzola quadrata a sinistra, scritte del modulo verso il bordo inferiore), il GDT F1 e i morsetti J2, J3, J6, con l'ingresso dei fili rivolto verso il bordo destro della scheda.",
             "Eseguire la fase 1 del collaudo (capitolo 9) <b>prima</b> di montare R1.",
             "Montare R1 e R2 sollevati di 2–3 mm dalla scheda, con i reofori piegati dolcemente.",
             "Saldare i fili HV su J1 e J5 e fissarli con le fascette. Saldature lisce e arrotondate, <b>senza punte</b>.",
@@ -486,7 +490,7 @@ S.append(T([["#", "Prova", "Atteso"],
             ["1.1", "Alimentare J3 con 12 V da alimentatore con limite di corrente (100 mA), J6 senza carico", "LED acceso, consumo ≈ 10–20 mA"],
             ["1.2", "Tensione su U1 pin 7", "≈ 11,5 V"],
             ["1.3", "Tensione su J6 a vuoto", "9,0 V ± 1 %"],
-            ["1.4", "J6 con carico 3,6 Ω 25 W (o carico elettronico 2,5 A), limite 3 A sull'alimentatore", "9 V, ≈ 2,2 A da 12 V, U2 tiepido"],
+            ["1.4", "J6 con carico 3 Ω 30 W (o carico elettronico 3 A), limite 3,5 A sull'alimentatore", "9 V, ≈ 2,6 A da 12 V, U2 tiepido"],
             ["1.5", "Inversione di polarità su J3 (limite 100 mA)", "Nessun consumo, LED spento"]], [12, 104, 58]))
 S.append(Paragraph("9.2 · Fase 2 — Buffer con tensione iniettata", h2))
 S.append(P("Senza R1 montato, iniettare 0–5 V sul nodo DIV (piazzola di R2) con un generatore da banco e misurare J2: con G = 1 l'uscita "
@@ -499,7 +503,7 @@ S.append(Paragraph("9.4 · Fase 4 — Taratura", h2))
 S.append(P("Con una tensione nota (sonda HV di riferimento) si calcola per ogni scheda il fattore k = V<sub>HV</sub> / V<sub>OUT</sub> e lo si salva nel "
            "firmware del display. Il valore teorico è 1001 (G = 1) o 500,5 (G = 2); la tolleranza attesa prima della taratura è ± 5–6 %."))
 S.append(T([["Grandezza", "Atteso", "Scheda 1", "Scheda 2"],
-            ["Guadagno montato (G)", "1 o 2", "", ""], ["V su U1 pin 7", "≈ 11,5 V", "", ""], ["V su J6 a vuoto / a 2,5 A", "9,0 V / 9,0 V", "", ""],
+            ["Guadagno montato (G)", "1 o 2", "", ""], ["V su U1 pin 7", "≈ 11,5 V", "", ""], ["V su J6 a vuoto / a 3 A", "9,0 V / 8,8–9,0 V", "", ""],
             ["V<sub>OUT</sub> a 1 kV", "1,0 / 2,0 V", "", ""], ["V<sub>OUT</sub> a 5 kV", "5,0 / 10,0 V", "", ""], ["V<sub>OUT</sub> a 10 kV (solo G = 1)", "9,99 V", "", ""],
             ["Fattore k misurato", "1001 / 500,5", "", ""]], [62, 40, 36, 36]))
 # ------------------------------------------------------------------ 10 user manual
@@ -509,7 +513,7 @@ S.append(Paragraph("10.1 · Collegamenti", h2))
 S += (B(["<b>J5</b>: ritorno HV− dell'alimentatore (collegare per primo). <b>J1</b>: HV+ (collegare per ultimo, ad alimentatore spento e scarico).",
             "<b>J3</b>: 12 V flottanti, pin 1 GND, pin 2 +12 V, almeno 3 A se si usa J6.",
             "<b>J2</b>: OUT e GND verso l'ingresso del DFR1184.",
-            "<b>J6</b>: 9 V isolati verso l'altra scheda, pin 1 +9 V, pin 2 0 V. Massimo 2,5 A continui."]))
+            "<b>J6</b>: 9 V verso l'altra scheda, pin 1 +9 V, pin 2 GND (non isolata). Massimo 3 A."]))
 S.append(Paragraph("10.2 · Avvertenze", h2))
 S += (B(["Alta tensione: <b>pericolo di morte</b>. Non toccare la scheda con l'alimentatore acceso o non scaricato.",
             "Non collegare GND/HV− a terra e non usare un alimentatore 12 V riferito a terra.",
@@ -537,19 +541,19 @@ S.append(Paragraph("12 · Bibliografia e documenti di riferimento", h1))
 refs = ["Texas Instruments, <i>OPA197 — 36-V, precision, rail-to-rail input/output, low offset voltage operational amplifier</i>, datasheet SBOS737.",
         "Texas Instruments, <i>ADS1115 — 16-bit, 860-SPS, 4-channel ADC with PGA</i>, datasheet SBAS444.",
         "DFRobot, <i>DFR1184 — modulo ADC 0–10 V (ADS1115)</i>, wiki e documentazione del prodotto.",
-        "Mornsun, <i>URB_LD-30WR3 series, 30 W isolated DC-DC converter</i>, datasheet (pinout e dimensioni del formato 2\" × 1\").",
-        "HI-LINK, <i>URB2409LD-30WR3</i>, scheda prodotto LCSC C20199267.",
+        "TRACO POWER, <i>TSR 3N Series, 3 A — non-isolated DC/DC converter</i>, datasheet rev. 18 dicembre 2024 (TSR 3-2490N: 11–36 V, 9 V 3 A, pinout e dimensioni SIP-3).",
+        "TME, <i>TSR 3-2490N</i>, scheda prodotto: tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/",
         "Littelfuse, <i>SL1002A series gas discharge tubes</i>, datasheet (SL1002A090).",
         "Nexperia, <i>BAV199 — low-leakage double diode</i>, datasheet.",
         "IPC-2221B, <i>Generic Standard on Printed Board Design</i>, tabella 6-1 (distanze tra conduttori).",
         "ISO 7010, segnale W012 «Pericolo di elettricità».",
         "JLCPCB, <i>PCB capabilities</i> e <i>PCB assembly (Standard/Economic)</i>, documentazione online.",
-        "Progetto KiCad 7: repository IZ0JNY/HV-divider, branch claude/project-thread-9350za; file HV_Divider_10kV_rev7f_* (gerber, BOM, CPL, schema, KiCad)."]
+        "Progetto KiCad 7: repository IZ0JNY/HV-divider, branch claude/project-thread-9350za; file HV_Divider_10kV_rev8_* (gerber, BOM, CPL, schema, KiCad)."]
 for i, r in enumerate(refs, 1):
     S.append(Paragraph("[%d] %s" % (i, r), ParagraphStyle("ref", parent=bodyL, fontSize=8.4, leading=11, leftIndent=16, firstLineIndent=-16, spaceAfter=3)))
 
 doc = Doc(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=18 * mm,
-          title="HV_Divider_10kV rev. 7f — documentazione tecnica", author="Ivan IZ0JNY · DC-Lab", subject="Partitore HV 10 kV")
+          title="HV_Divider_10kV rev. 8 — documentazione tecnica", author="Ivan IZ0JNY · DC-Lab", subject="Partitore HV 10 kV")
 fr = Frame(18 * mm, 18 * mm, A4[0] - 36 * mm, A4[1] - 36 * mm, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 doc.addPageTemplates([PageTemplate("cover", [fr], onPage=on_cover), PageTemplate("normal", [fr], onPage=on_page)])
 doc.multiBuild(S)
