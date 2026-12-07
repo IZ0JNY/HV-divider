@@ -13,8 +13,8 @@ os.makedirs(OUT, exist_ok=True)
 R0805 = "Resistor_SMD:R_0805_2012Metric"; C0805 = "Capacitor_SMD:C_0805_2012Metric"
 # ref, sym, value, footprint, nets, sch(x,y,rot), extra
 COMPS = [
- dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV_IN 10kV max (da alimentatore)", fp="HV_Divider:HV_Lug_M3_D10", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
- dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV_OUT (verso carico)", fp="HV_Divider:HV_Lug_M3_D10", nets={"1": "HV"}, at=(30.48, 50.8), rot=180, wired=("1",)),
+ dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV+ (10 kV max)", fp="HV_Divider:HV_Lug_M3_D10", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
+ dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV- (ritorno alimentatore HV)", fp="MountingHole:MountingHole_3.2mm_M3_Pad", nets={"1": "GND"}, at=(30.48, 50.8), rot=180),
  dict(ref="R1", sym="Device:R", value="200M 5W 15kV", fp="HV_Divider:R_Axial_HV_L51_D9_P58", nets={"1": "HV", "2": "DIV"}, at=(48.26, 60.96), rot=90, wired=('1', '2')),
  dict(ref="R2", sym="Device:R", value="200k/100k 2W", fp="HV_Divider:R_Axial_L18_D8_P24", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fields={"Note": "200k (div. n.1) o 100k (div. n.2), 2 W"}, wired=('1',)),
  dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V (SL1002A090)", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
@@ -31,7 +31,6 @@ COMPS = [
  dict(ref="D2", sym="Device:D", value="SS14 (protezione inversione)", fp="Diode_SMD:D_SMA", nets={"1": "+12V", "2": "+12V_IN"}, at=(66.04, 111.76), mpn="SS14", lcsc="C2480"),
  dict(ref="C2", sym="Device:C", value="100n", fp=C0805, nets={"1": "+12V", "2": "GND"}, at=(83.82, 114.3), mpn="0805 100nF X7R 50V"),
  dict(ref="C3", sym="Device:C", value="10u 25V", fp="Capacitor_SMD:C_1206_3216Metric", nets={"1": "+12V", "2": "GND"}, at=(93.98, 114.3), mpn="1206 10uF 25V X7R"),
- dict(ref="J4", sym="Connector_Generic:Conn_01x01", value="GND / HV return", fp="MountingHole:MountingHole_3.2mm_M3_Pad", nets={"1": "GND"}, at=(45.72, 132.08)),
  dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(73.66, 104.14), nobom=True, pcb=False),
   dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(106.68, 104.14), nobom=True, pcb=False),
 ]
@@ -44,7 +43,7 @@ NOTES = [
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
  ("U1 OPA197 (Ib ~5 pA): div.1 buffer (R6=0R, R7 NM); div.2 guadagno x2 (R6=R7=10k 0.1%). Uscita 10 V a 10 kV.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (la stessa del modulo ADC), D2 contro inversione di polarita'.", 25.4, 163.83, 1.5),
- ("JP1: by-pass del buffer (U1 non montato).  J4: collegare al ritorno (GND) dell'alimentatore HV.", 25.4, 167.64, 1.5),
+ ("JP1: by-pass del buffer (U1 non montato).  J1 = HV+, J5 = HV- (ritorno alimentatore HV, = GND).", 25.4, 167.64, 1.5),
 ]
 
 # BOM variants for JLCPCB assembly: (value, mpn) overrides, None = do not fit
@@ -56,7 +55,6 @@ VARIANTS = {
 def schematic():
     W = [
         [(35.56, 60.96), (44.45, 60.96)],                       # J1 -> R1
-        [(35.56, 50.8), (40.64, 50.8), (40.64, 60.96)],          # J5 (HV out) on the HV line
         [(52.07, 60.96), (91.44, 60.96)],                       # DIV bus
         [(60.96, 60.96), (60.96, 69.85)], [(88.9, 60.96), (88.9, 68.58)],
         [(99.06, 60.96), (132.08, 60.96)],                      # VPROT bus -> U1 +IN
@@ -69,27 +67,28 @@ def schematic():
         [(161.29, 63.5), (170.18, 63.5), (170.18, 66.04), (175.26, 66.04)],  # OUT -> J2
         [(143.51, 45.72), (170.18, 45.72), (170.18, 63.5)],     # JP1 -> OUT
     ]
-    J = [(40.64, 60.96), (60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (119.38, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5), (129.54, 76.2)]
+    J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (119.38, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5), (129.54, 76.2)]
     T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 99.06, 1.5)]
-    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="3", date="2026-12-07", wires=W, junctions=J,
+    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="4", date="2026-12-07", wires=W, junctions=J,
                  net_labels=[("HV", 38.1, 60.96), ("DIV", 78.74, 60.96), ("VPROT", 101.6, 60.96), ("BUF", 149.86, 71.12), ("FB", 129.54, 71.12), ("OUT", 165.1, 63.5)])
 
 def pcb():
     B = pcbgen.Board(libdir=ROOT)
-    W, H = 116.0, 64.0
+    W, H = 116.0, 72.0
     yh = 12.0  # HV row
     def put(ref, x, y, rot=0, side="F"):
         c = next(c for c in COMPS if c["ref"] == ref)
         return B.place(ref, c["fp"], c["value"], x, y, rot, c["nets"], side, c.get("dnp"))
     P = B.pad
     # ---------------- HV / divider row (top) ----------------
-    put("J1", 9, 8); put("J5", 9, 22)
+    put("J1", 8, 6.5); put("J5", 8, 66.5)
     put("R1", 22, yh)                 # pads 22 .. 80
     put("R2", 87, yh)                 # pads 87 .. 111 (DIV .. GND)
     put("F1", 87, 22)                 # pads 87 .. 99.7 (DIV .. GND)
-    B.track("HV", [P("J1", "1"), P("J5", "1")], w=2.5, layer="B")
     B.track("HV", [P("J1", "1"), P("R1", "1")], w=2.5, layer="B")
-    B.track("HV", [P("J5", "1"), P("R1", "1")], w=2.5, layer="B")
+    # HV- return lug on the front edge, far from HV+, tied to GND along the bottom edge
+    j5 = P("J5", "1")
+    B.track("GND", [j5, (j5[0], 70), (74, 70)], w=1.5, layer="B"); B.via("GND", 74, 70, 1.0, 0.5)
     d = P("R1", "2"); r21 = P("R2", "1"); f11 = P("F1", "1")
     B.track("DIV", [d, r21], w=1.5, layer="B")
     B.track("DIV", [r21, f11], w=1.0, layer="B")
@@ -104,11 +103,10 @@ def pcb():
     put("JP1", 91, 35, 180)
     put("C2", 80, 37.5, 270)
     put("C3", 84, 36)
-    put("J2", 76, 58)
-    put("J3", 96, 58)
+    put("J2", 76, 64)
+    put("J3", 96, 64)
     put("D2", 106, 46.5, 90)
-    put("J4", 110, 58)
-    for ref, (x, y) in zip(["H1", "H2", "H3"], [(5, 59), (60, 59), (112, 3.5)]):
+    for ref, (x, y) in zip(["H1", "H2", "H3"], [(35, 62), (62, 62), (112, 3.5)]):
         put(ref, x, y)
     # DIV down through the right bridge to R4 (F.Cu); GND of R2/F1 back on B.Cu
     r4a = P("R4", "1"); xb = 108.5
@@ -165,21 +163,20 @@ def pcb():
     B.edge_rect(0, 0, W, H)
     B.b.GetDesignSettings().SetAuxOrigin(B.v(0, H))
     # isolation slot: HV row + divider tap (top) vs. control electronics (bottom)
-    B.slot_h(12, 106, 29.5, 2.0)
+    B.slot_h(4, 106, 29.5, 2.0)
     # silkscreen
     B.text("! ALTA TENSIONE 10 kV !", 50, 3.5, 2.0, thick=0.35)
-    B.text("HV IN", 20, 3.5, 1.3, thick=0.25)
-    B.text("HV OUT", 21, 25, 1.3, thick=0.25)
+    B.text("HV +", 18, 3.5, 1.5, thick=0.3)
+    B.text("HV - (RITORNO)", 22, 66.5, 1.5, thick=0.3)
     B.text("PARTITORE", 100, 3.5, 1.0, thick=0.15)
     B.text("NESSUN RAME: ZONA ISOLAMENTO HV", 38, 36, 1.2, thick=0.2)
     B.text("SCALA: 10 V = ____ kV", 38, 44, 1.5, thick=0.25)
     B.text("R2 = ______  G = x1 / x2", 38, 49, 1.2, thick=0.2)
-    B.text("OUT GND", 78.5, 63, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
-    B.text("GND +12V", 98.5, 63, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
-    B.text("HV RET", 104, 54, 0.9, thick=0.15)
+    B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     for r in ("H1", "H2", "H3"): B.fps[r].Reference().SetVisible(False)
-    B.fps["F1"].Reference().SetPosition(B.v(93.35, 27.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
-    B.text("IZ0JNY  HV_Divider_10kV  rev3", 40, 60, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.fps["F1"].Reference().SetPosition(B.v(93.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(8, 14)); B.fps["J5"].Reference().SetPosition(B.v(8, 61.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
+    B.text("IZ0JNY  HV_Divider_10kV  rev4", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path

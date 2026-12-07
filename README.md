@@ -5,7 +5,7 @@ con buffer a operazionale e uscita **0–10 V** verso il modulo ADC DFRobot DFR1
 (ADS1115, 0–10 V, 15 bit). La lettura poi va al display su fibra ottica.
 
 > ⚠️ **Alta tensione: pericolo di morte.** Lavorare sempre ad alimentatore spento e
-> scaricato. Il ritorno dell'alimentatore HV va collegato a J4 (GND) prima di dare tensione.
+> scaricato. Il ritorno (−) dell'alimentatore HV va collegato a J5 prima di dare tensione.
 
 ## Contenuto
 
@@ -51,8 +51,8 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 - **U1** OPA197: rail-to-rail, corrente di polarizzazione di circa 5 pA, montato non invertente. Con R6 = 0 Ω e R7 non montata fa da buffer (×1); con R6 = R7 = 10 kΩ 0,1 % ha guadagno ×2. Il DFR1184 ha circa 1 MΩ d'ingresso: senza buffer falserebbe il rapporto del 17%. Alimentato a 12 V, arriva comodamente a 10 V in uscita.
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
 - **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
-- **J2**: due fili verso l'ADC (OUT, GND). **J4**: capocorda M3 per il ritorno dell'alimentatore HV.
-- **J1 (HV IN) e J5 (HV OUT)** sul fronte della scheda: l'alta tensione entra dall'alimentatore ed esce verso il carico, e il partitore la legge in mezzo.
+- **J2**: due fili verso l'ADC (OUT, GND).
+- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: piazzole rotonde con foro M3 per capocorda ad occhiello + vite (J1 Ø10 mm, J5 Ø6 mm). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a 52 mm l'uno dall'altro.
 
 ## Isolamento: distanze (creepage e clearance)
 
@@ -62,7 +62,8 @@ Con una vernice protettiva (conformal coating, colonna A5) basterebbero circa 31
 
 | Percorso | Distanza in aria | Distanza superficiale (creepage) |
 |---|---|---|
-| Rame HV (J1, J5, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
+| Rame HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
+| HV+ (J1) ↔ HV− (J5) e pista di ritorno | ≥ 50 mm | ≥ 54 mm (attorno alla fessura S2) |
 | Rame HV ↔ zona di controllo (massa, elettronica) | ≥ 52 mm | ≥ 65 mm (attorno alla fessura S2) |
 | Rame HV ↔ fori di fissaggio | ≥ 30 mm | ≥ 35 mm (viti di **nylon**) |
 | Punto centrale DIV (R2/F1) ↔ zona di controllo | ≥ 9,5 mm | ≥ 29 mm (attorno alla fessura S2) |
@@ -87,7 +88,7 @@ Raccomandazioni di montaggio:
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
 3. Assemblaggio SMD (facoltativo): CPL `_CPL.csv` e una delle due BOM: `_BOM_div1_200k_x1.csv` (divisore n.1) o `_BOM_div2_100k_x2.csv` (divisore n.2). I componenti THT (resistori HV, GDT, morsetti) si saldano a mano.
-4. Dimensioni scheda: **116 × 64 mm**.
+4. Dimensioni scheda: **116 × 72 mm**.
 
 ## Acquisti futuri (AliExpress)
 
