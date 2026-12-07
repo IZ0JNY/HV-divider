@@ -239,10 +239,13 @@ def pcb():
     # isolation slot: HV row + divider tap (top) vs. control electronics (bottom)
     B.slot_h(4, 116, 29.5, 2.0)
     # silkscreen
-    B.text("! HIGH-VOLTAGE 10 kV !", 50, 3.5, 2.0, thick=0.35)
     B.text("HV +", 22, 3.5, 1.5, thick=0.3)
     B.text("HV - (RETURN)", 28, H - 6, 1.5, thick=0.3)
     B.text("DIVIDER", 103.5, 3.5, 1.0, thick=0.15)
+    # HV warning markers (ISO 7010 W012 style) with arrows pointing at the HV terminals
+    # big HV warning between the two HV inputs (ISO 7010 W012-style lightning triangle)
+    B.hv_warning(15, 82, 16.0)
+    B.text("HIGH-VOLTAGE", 42, 77.5, 3.6, thick=0.6); B.text("10 kV", 42, 85.5, 4.6, thick=0.8)
     B.text("NO COPPER: HV ISOLATION ZONE", 38, 33.8, 1.0, thick=0.18)
     # marker-pen field: this board's fitted values and ratio
     bx0, bx1, by0, by1 = 12, 64, 36, 45.5
@@ -274,7 +277,7 @@ def pcb():
     for r in ("J2", "J3", "J6"): B.fps[r].Reference().SetVisible(False)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
     B.fps["F1"].Reference().SetPosition(B.v(95.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(19, H - 21)); B.fps["C2"].Reference().SetPosition(B.v(87, 37.5))
-    B.text("IZ0JNY  HV_Divider_10kV  rev7", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("IZ0JNY  HV_Divider_10kV  rev7b", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path

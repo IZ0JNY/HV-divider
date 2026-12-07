@@ -92,6 +92,25 @@ class Board:
     def silk_line(self, a, b, w=0.3, layer=pcbnew.F_SilkS):
         s = pcbnew.PCB_SHAPE(self.b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(layer)
         s.SetWidth(mm(w)); s.SetStart(self.v(*a)); s.SetEnd(self.v(*b)); self.b.Add(s)
+    def silk_poly(self, pts, layer=pcbnew.F_SilkS, w=0.1, fill=True):
+        s = pcbnew.PCB_SHAPE(self.b); s.SetShape(pcbnew.SHAPE_T_POLY); s.SetLayer(layer); s.SetWidth(mm(w))
+        s.SetFilled(fill)
+        s.SetPolyPoints([self.v(x, y) for x, y in pts]); self.b.Add(s)
+    def hv_warning(self, cx, cy, side=8.0):
+        """ISO 7010 W012-style warning: triangle outline with a lightning bolt, centred at (cx, cy)."""
+        import math
+        h = side * math.sqrt(3) / 2
+        A = (cx, cy - 2 * h / 3); Bp = (cx - side / 2, cy + h / 3); C = (cx + side / 2, cy + h / 3)
+        for a, b in ((A, Bp), (Bp, C), (C, A)): self.silk_line(a, b, w=0.45)
+        k = side / 8.0
+        bolt = [(0.55, -2.6), (-0.9, 0.2), (0.05, 0.2), (-0.6, 2.2), (1.0, -0.6), (0.05, -0.6), (0.85, -2.6)]
+        self.silk_poly([(cx + x * k, cy + 0.35 * k + y * k * 0.85) for x, y in bolt])
+    def arrow(self, tail, head, w=0.5, hl=2.2, hw=1.6):
+        import math
+        dx, dy = head[0] - tail[0], head[1] - tail[1]; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L
+        base = (head[0] - ux * hl, head[1] - uy * hl)
+        self.silk_line(tail, base, w=w)
+        self.silk_poly([head, (base[0] - uy * hw, base[1] + ux * hw), (base[0] + uy * hw, base[1] - ux * hw)])
     def zone(self, net, layer, poly, clearance=0.5, keepout=False):
         z = pcbnew.ZONE(self.b)
         z.SetLayer(pcbnew.F_Cu if layer == "F" else pcbnew.B_Cu)
