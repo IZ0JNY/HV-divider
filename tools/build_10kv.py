@@ -30,7 +30,7 @@ COMPS = [
  dict(ref="J3", sym="Connector:Screw_Terminal_01x02", value="12V IN (esterna)", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "GND", "2": "+12V_IN"}, at=(45.72, 111.76), rot=180, fpos={"Reference": (-6.5, -3.5), "Value": (-15.5, 5.5)}, mpn="Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P)", lcsc="C8465"),
  dict(ref="F2", sym="Device:Fuse", value="4A slow", fp="Fuse:Fuse_1206_3216Metric", nets={"1": "+12V_IN", "2": "+12V_F"}, at=(57.15, 109.22), rot=90, wired=("1", "2"), fpos={"Reference": (-1.5, -4.4), "Value": (-2.5, -2.2)}, mpn="Littelfuse 0440004.WR (1206 4A slow-blow)", lcsc="C206971"),
  dict(ref="D2", sym="Device:D", value="SS54", fp="Diode_SMD:D_SMC", nets={"1": "+12V", "2": "+12V_F"}, at=(66.04, 109.22), rot=180, fpos={"Reference": (1.5, -3.0), "Value": (-2.0, 3.2)}, mpn="SS54 (5 A 40 V, SMC)", lcsc="C22452"),
- dict(ref="U2", sym="HV_Divider:URB2409LD-30WR3", value="URB2409LD-30WR3 9V 30W", fp="HV_Divider:DCDC_URB_LD-30WR3_2x1_THT", nets={"1": "+12V", "2": "GND", "6": "+9V_ISO", "5": "0V_ISO"}, nc_unlisted=True, at=(215.9, 101.6), wired=("1", "2", "5", "6"), fpos={"Reference": (-10.16, -10.16), "Value": (-10.16, 10.5)}, mpn="HI-LINK URB2409LD-30WR3 (9V 3.33A, 1.5kV)", lcsc="C20199267", jlc_tht=True),
+ dict(ref="U2", sym="HV_Divider:URB2409LD-30WR3", value="URB2409LD-30WR3 9V 30W", fp="HV_Divider:DCDC_URB_LD-30WR3_2x1_THT", nets={"1": "+12V", "2": "GND", "6": "+9V_ISO", "5": "0V_ISO"}, nc_unlisted=True, at=(215.9, 101.6), wired=("1", "2", "5", "6"), fpos={"Reference": (-10.16, -10.16), "Value": (-10.16, 10.5)}, mpn="MORNSUN URB2409LD-30WR3 (9V 3.33A, 1.5kV) - da TME, a mano", lcsc=""),
  dict(ref="C4", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+12V", "2": "GND"}, at=(190.5, 116.84), wired=("1", "2"), mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
  dict(ref="C5", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(236.22, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 8.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
  dict(ref="C6", sym="Device:C_Polarized", value="100u 25V", fp="Capacitor_SMD:CP_Elec_6.3x7.7", nets={"1": "+9V_ISO", "2": "0V_ISO"}, at=(243.84, 101.6), wired=("1", "2"), fpos={"Value": (-3.5, 13.0)}, mpn="NCC EMVE250ARA101MF80G", lcsc="C3008501"),
@@ -277,7 +277,7 @@ def pcb():
     for r in ("J2", "J3", "J6"): B.fps[r].Reference().SetVisible(False)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
     B.fps["F1"].Reference().SetPosition(B.v(95.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(19, H - 21)); B.fps["C2"].Reference().SetPosition(B.v(87, 37.5))
-    B.text("IZ0JNY  HV_Divider_10kV  rev7e", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("IZ0JNY  HV_Divider_10kV  rev7f", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path
