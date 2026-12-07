@@ -31,6 +31,8 @@ COMPS = [
  dict(ref="D2", sym="Device:D", value="SS14", fp="Diode_SMD:D_SMA", nets={"1": "+12V", "2": "+12V_IN"}, at=(66.04, 109.22), rot=180, fpos={"Reference": (1.5, -3.0), "Value": (-2.0, 3.2)}, mpn="SS14", lcsc="C2480"),
  dict(ref="C2", sym="Device:C", value="100n", fp=C0805, nets={"1": "+12V", "2": "GND"}, at=(83.82, 114.3), mpn="0805 100nF X7R 50V", lcsc="C49678"),
  dict(ref="C3", sym="Device:C", value="10u 25V", fp="Capacitor_SMD:C_1206_3216Metric", nets={"1": "+12V", "2": "GND"}, at=(93.98, 114.3), mpn="1206 10uF 25V X7R", lcsc="C13585"),
+ dict(ref="R8", sym="Device:R", value="4k7", fp=R0805, nets={"1": "+12V", "2": "LEDA"}, at=(109.22, 113.03), wired=("1", "2"), mpn="0805 4.7k 1%", lcsc="C17673"),
+ dict(ref="D3", sym="Device:LED", value="LED red", fp="LED_SMD:LED_0805_2012Metric", nets={"1": "GND", "2": "LEDA"}, at=(109.22, 120.65), rot=90, wired=("1", "2"), mpn="NCD0805R1 (red 0805)", lcsc="C84256", fpos={"Reference": (9.0, -1.0), "Value": (12.0, 1.5)}),
  dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(57.15, 109.22), hide_ref=True, fpos={"Value": (-4.0, -3.5)}, nobom=True, pcb=False),
  dict(ref="#FLG02", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V"}, at=(76.2, 109.22), hide_ref=True, fpos={"Value": (-4.0, -3.5)}, nobom=True, pcb=False),
   dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(55.88, 121.92), hide_ref=True, nobom=True, pcb=False),
@@ -86,10 +88,12 @@ def schematic():
         [(83.82, 109.22), (83.82, 110.49)], [(93.98, 109.22), (93.98, 110.49)],
         [(101.6, 109.22), (101.6, 73.66)], [(101.6, 73.66), (101.6, V)],
         [(101.6, V), (137.16, V), (137.16, 55.88)],
+        [(101.6, 109.22), (109.22, 109.22)],                    # +12V -> R8 (power LED)
+        [(109.22, 124.46), (109.22, 125.73), (93.98, 125.73), (93.98, 121.92)],   # LED K -> GND
     ]
     J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (121.92, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5),
          (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (121.92, G), (129.54, G), (137.16, G), (40.64, G), (55.88, 121.92),
-         (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (57.15, 109.22), (76.2, 109.22), (101.6, 73.66)]
+         (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (57.15, 109.22), (76.2, 109.22), (101.6, 73.66), (101.6, 109.22), (93.98, 121.92)]
     T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5)]
     schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="5", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
@@ -97,8 +101,8 @@ def pcb():
     B = pcbgen.Board(libdir=ROOT)
     # schematic has wires only (no labels): use eeschema's automatic net names on the PCB too
     B.netmap = {"HV": "Net-(J1-Pin_1)", "DIV": "Net-(F1-Pad1)", "VPROT": "Net-(JP1-A)", "BUF": "Net-(R5-Pad1)",
-                "FB": "Net-(U1--)", "OUT": "Net-(J2-Pin_1)", "GND": "Net-(J2-Pin_2)", "+12V": "Net-(D1-A)",
-                "+12V_IN": "Net-(D2-A)"}
+                "FB": "Net-(U1--)", "OUT": "Net-(J2-Pin_1)", "GND": "Net-(D3-K)", "+12V": "Net-(D1-A)",
+                "+12V_IN": "Net-(D2-A)", "LEDA": "Net-(D3-A)"}
     W, H = 130.0, 90.0
     yh = 12.0  # HV row
     def put(ref, x, y, rot=0, side="F"):
@@ -128,8 +132,8 @@ def pcb():
     put("JP1", 101, 35, 180)
     put("C2", 90, 37.5, 270)
     put("C3", 94, 36)
-    put("J2", 86, H - 8)
-    put("J3", 106, H - 8)
+    put("J3", 124, 62, 90)            # 12 V in, right edge (opposite HV input), wire entry facing the edge
+    put("J2", 124, 77, 90)            # OUT to ADC, right edge
     put("D2", 116, 46.5, 90)
     # mounting holes for insulating standoffs (4.3 mm: M4, or M3 with washer): rectangle at the 4 corners, 121 x 81 mm
     for ref, (x, y) in zip(["H1", "H2", "H3", "H4"], [(4.5, 4.5), (W - 4.5, 4.5), (4.5, H - 4.5), (W - 4.5, H - 4.5)]):
@@ -163,8 +167,8 @@ def pcb():
     B.track("BUF", [(xo, u6[1]), (r5a[0], u6[1]), r5a], w=0.3)
     # OUT -> J2 and bypass jumper
     j21 = P("J2", "1")
-    B.track("OUT", [r5b, (r5b[0], 52), (j21[0], 52), j21], w=0.4)
-    B.track("OUT", [jp1b, (jp1b[0], 33), (85, 33), (85, 52), (j21[0], 52)], w=0.4)
+    B.track("OUT", [r5b, (r5b[0], 52), (85, 52)], w=0.4)
+    B.track("OUT", [jp1b, (jp1b[0], 33), (85, 33), (85, 52), (85, j21[1]), j21], w=0.4)
     # +12V: D2 -> bus on B.Cu -> U1 pin 7, C2/C3, D1 pin 2
     u7 = P("U1", "7"); d12 = P("D1", "2"); c21 = P("C2", "1"); c31 = P("C3", "1")
     d2k = P("D2", "1"); d2a = P("D2", "2"); j32 = P("J3", "2")
@@ -181,10 +185,15 @@ def pcb():
     B.track("+12V", [(d2k[0] + 2.2, d2k[1]), (d2k[0] + 2.2, 50), (vd[0], 50)], w=0.5, layer="B")
     B.via("+12V", d2k[0] + 2.2, d2k[1])
     B.track("+12V", [d2k, (d2k[0] + 2.2, d2k[1])], w=0.5)
-    B.track("+12V_IN", [j32, (j32[0], d2a[1] + 1.5), (d2a[0], d2a[1] + 1.5), d2a], w=0.8)
+    B.track("+12V_IN", [j32, (j32[0], d2a[1] - 2.0), (d2a[0], d2a[1] - 2.0), d2a], w=0.8)
     c32 = P("C3", "2"); c22 = P("C2", "2")
     B.track("GND", [c32, (97.2, c32[1])], w=0.5); B.via("GND", 97.2, c32[1])
     B.track("GND", [c22, (c22[0], 39.6), (91.8, 39.6)], w=0.5); B.via("GND", 91.8, 39.6)
+    # power LED: +12V -> R8 -> D3 -> GND (pour)
+    put("R8", 104, 54, 270); put("D3", 104, 58, 90)
+    B.via("+12V", 104, 50, 0.8, 0.4)
+    B.track("+12V", [(104, 50), P("R8", "1")], w=0.4)
+    B.track("LEDA", [P("R8", "2"), P("D3", "2")], w=0.4)
     # GND pours: control zone only
     lv = [(82, 31.5), (W - 0.5, 31.5), (W - 0.5, H - 0.5), (82, H - 0.5)]
     B.zone("GND", "F", lv); B.zone("GND", "B", lv)
@@ -207,9 +216,15 @@ def pcb():
     B.text("OUTPUT RATIO SET BY R6/R7", 38, 48, 1.2, thick=0.22)
     B.text("G=1,  R6: 0Ω,  R7: not fitted", 38, 50.8, 1.2, thick=0.22)
     B.text("G=2,  R6: 10kΩ,  R7: 10kΩ", 38, 53.6, 1.2, thick=0.22)
-    B.text("R6 ALWAYS FITTED (G=1: 0Ω)", 96, 53.5, 0.8, thick=0.15)
-    B.text("OUT GND", 88.5, H - 3, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
-    B.text("GND +12V", 108.5, H - 3, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("R6 ALWAYS FITTED", 94, 53.3, 0.8, thick=0.15)
+    B.text("0Ω, G=1", 94, 55.0, 0.8, thick=0.15)
+    B.text("10kΩ, G=2", 94, 56.7, 0.8, thick=0.15)
+    B.text("PWR", 107.5, 58, 0.9, thick=0.15)
+    B.text("J3: 12 V IN", 122.5, 52.3, 1.0, thick=0.18)
+    B.text("J2: TO ADC", 122.5, 67.3, 1.0, thick=0.18)
+    for lab, ref, pn in (("+12V", "J3", "2"), ("GND", "J3", "1"), ("GND", "J2", "2"), ("OUT", "J2", "1")):
+        B.text(lab, 115.3, P(ref, pn)[1], 0.9, thick=0.15)
+    for r in ("J2", "J3"): B.fps[r].Reference().SetVisible(False)
     for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
     B.fps["F1"].Reference().SetPosition(B.v(95.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(19, H - 21)); B.fps["C2"].Reference().SetPosition(B.v(87, 37.5))
     B.text("IZ0JNY  HV_Divider_10kV  rev6", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)

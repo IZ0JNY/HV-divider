@@ -52,7 +52,7 @@ La taratura finale si fa in software, con una tensione nota (tolleranza dei resi
 - **R5** 100 Ω in uscita, **JP1** ponticello a saldare (aperto) per escludere il buffer.
 - **Alimentazione: 12 V esterna su J3**, la stessa che alimenta la scheda ADC. **D2** SS14 protegge dall'inversione di polarità. L'isolamento verso il lettore è garantito dalla fibra ottica.
 - **J2**: due fili verso l'ADC (OUT, GND).
-- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono a ~37 mm in aria l'uno dall'altro, separati dalla fessura S2 (percorso superficiale ~43 mm attorno alla fessura).
+- **J1 = HV+** e **J5 = HV− (ritorno, = GND)** sul fronte della scheda: **piazzole a saldare** per il filo HV (piazzola Ø8 mm, foro metallizzato Ø1,8 mm: il filo passa dal foro e si salda, senza viti o bulloni passanti) con due fori Ø2,6 mm accanto per la **fascetta fermacavo** (scarico di trazione). I morsetti a vite normali non sono adatti a 10 kV. J1 e J5 sono speculari sul lato sinistro, a 50 mm l'uno dall'altro (piazzola-piazzola), ~54 mm in superficie attorno alla fessura S2: IPC-2221B B2 senza vernice. J2/J3 sono sul lato destro, opposto all'ingresso HV. LED rosso D3 (con R8 4,7 kΩ) di accensione sui 12 V.
 
 ## Isolamento: distanze (creepage e clearance)
 
@@ -62,8 +62,8 @@ Con una vernice protettiva (conformal coating, colonna A5) basterebbero circa 31
 
 | Percorso | Distanza in aria | Distanza superficiale (creepage) |
 |---|---|---|
-| Rame HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
-| HV+ (J1) ↔ HV− (J5) e pista di ritorno | ≥ 37 mm | ~43 mm (attorno alla fessura S2): sotto i 50 mm B2, sopra i 31 mm A5 → **vernice protettiva consigliata** |
+| Rame HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2), passo R1 63 mm (R2 29 mm) | 59,5 mm | ~55 mm (fessura sotto R1) |
+| HV+ (J1) ↔ HV− (J5) e pista di ritorno | 50 mm | ~54 mm (attorno alla fessura S2): OK B2 senza vernice |
 | Rame HV ↔ zona di controllo (massa, elettronica) | ≥ 52 mm | ≥ 65 mm (attorno alla fessura S2) |
 | Rame HV ↔ foro di fissaggio H1 (torretta di plastica) | ≥ 7,9 mm | — |
 | Punto centrale DIV (R2/F1) ↔ zona di controllo | ≥ 9,5 mm | ≥ 29 mm (attorno alla fessura S2) |
@@ -73,22 +73,22 @@ quindi la distanza dal controllo è ampiamente sufficiente.
 
 Accorgimenti adottati:
 - **Fessura fresata sotto il corpo di R1** (2 × 48,5 mm): niente percorso superficiale sotto il resistore, dove si accumulano sporco e flussante.
-- **Fessura S2** (2 × 102 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
+- **Fessura S2** (2 × 112 mm) per quasi tutta la larghezza: separa la fila HV + partitore (in alto) dall'elettronica di controllo (in basso). Il segnale DIV e il ritorno GND passano dal ponte a destra.
 - **Nessun piano di massa** nelle zone HV e partitore: il rame GND c'è solo nella zona di controllo (in basso a destra).
 - Piazzole HV grandi e rotonde (piazzole filo Ø8 mm, piazzole di R1 Ø3,5 mm) e piste larghe 2,5 mm: meno campo sui bordi, meno effetto corona.
 - Una regola DRC nel progetto (`.kicad_dru`) vieta rame a meno di **20 mm** dalla rete HV e i fori di fissaggio a meno di 6 mm.
 
 Raccomandazioni di montaggio:
 - Saldature HV lisce e "a goccia", **senza punte**. Pulire bene il flussante con alcool isopropilico.
-- Dopo la pulizia, una vernice protettiva per alta tensione aumenta molto il margine (es. Plastik 70, vernice per HV).
-- Fissare la scheda con le **torrette isolanti** (nylon, M4 o M3) nei 4 fori Ø4,3 mm agli angoli (rettangolo 111 × 63 mm, interasse), con viti di nylon e torrette alte almeno 20-25 mm: la torretta vicino a HV+ (H1) fa parte del percorso di isolamento verso il telaio.
+- Le distanze rispettano IPC B2 per scheda **non verniciata**: la vernice non serve.
+- Fissare la scheda con le **torrette isolanti** (nylon, M4 o M3) nei 4 fori Ø4,3 mm agli angoli (rettangolo 121 × 81 mm, interasse), con viti di nylon e torrette alte almeno 20-25 mm: la torretta vicino a HV+ (H1) fa parte del percorso di isolamento verso il telaio.
 
 ## Ordine su JLCPCB
 
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
 3. Assemblaggio SMD (solo la parte op-amp, lato TOP): caricare `HV_Divider_10kV_JLC_BOM.csv` + `HV_Divider_10kV_JLC_CPL.csv`, uguali per entrambe le schede (codici LCSC già inseriti). **R6 va sempre montata** (0 Ω per ×1, altrimenti l'op-amp è ad anello aperto e satura). R6/R7 (guadagno) **non** sono nell'assemblaggio JLC: si saldano a mano secondo il divisore (n.1: R6 = 0R o ponticello, R7 vuoto; n.2: R6 = R7 = 10k 0,1%). Le rotazioni hanno la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa_*`.
-4. Dimensioni scheda: **120 × 72 mm**, 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 111 × 63 mm) per torrette isolanti M4, o M3 con rondella.
+4. Dimensioni scheda: **130 × 90 mm**, 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 121 × 81 mm) per torrette isolanti M4, o M3 con rondella.
 
 ## Acquisti futuri (AliExpress)
 
@@ -110,4 +110,4 @@ Se modifichi il PCB a mano in KiCad, non rilanciare `build_10kv.py`: sovrascrive
 
 ## Schema
 
-Nello schema tutti i collegamenti sono disegnati con fili (nessuna net label). I nomi delle net nel PCB sono quindi quelli automatici di KiCad (es. `Net-(J1-Pin_1)` = HV, `Net-(J2-Pin_2)` = GND), usati anche nelle regole `.kicad_dru`.
+Nello schema tutti i collegamenti sono disegnati con fili (nessuna net label). I nomi delle net nel PCB sono quindi quelli automatici di KiCad (es. `Net-(J1-Pin_1)` = HV, `Net-(D3-K)` = GND), usati anche nelle regole `.kicad_dru`.
