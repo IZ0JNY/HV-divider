@@ -72,6 +72,17 @@ class Board:
             t.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(180, pcbnew.DEGREES_T)); self.b.Add(t)
         seg((x0, y - r), (x1, y - r)); seg((x1, y + r), (x0, y + r))
         arc((x1, y), (x1, y - r)); arc((x0, y), (x0, y + r))
+    def slot_v(self, x, y0, y1, w=2.0):
+        r = w / 2.0
+        def seg(a, b):
+            t = pcbnew.PCB_SHAPE(self.b); t.SetShape(pcbnew.SHAPE_T_SEGMENT); t.SetLayer(pcbnew.Edge_Cuts)
+            t.SetWidth(mm(0.1)); t.SetStart(self.v(*a)); t.SetEnd(self.v(*b)); self.b.Add(t)
+        def arc(c, st):
+            t = pcbnew.PCB_SHAPE(self.b); t.SetShape(pcbnew.SHAPE_T_ARC); t.SetLayer(pcbnew.Edge_Cuts)
+            t.SetWidth(mm(0.1)); t.SetCenter(self.v(*c)); t.SetStart(self.v(*st))
+            t.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(180, pcbnew.DEGREES_T)); self.b.Add(t)
+        seg((x + r, y0), (x + r, y1)); seg((x - r, y1), (x - r, y0))
+        arc((x, y1), (x + r, y1)); arc((x, y0), (x - r, y0))
     def text(self, s, x, y, size=1.5, layer=pcbnew.F_SilkS, thick=0.25, rot=0):
         t = pcbnew.PCB_TEXT(self.b); t.SetText(s); t.SetPosition(self.v(x, y)); t.SetLayer(layer)
         t.SetTextSize(V(mm(size), mm(size))); t.SetTextThickness(mm(thick)); t.SetTextAngleDegrees(rot)
