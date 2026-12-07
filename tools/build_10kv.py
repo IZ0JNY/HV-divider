@@ -20,7 +20,7 @@ COMPS = [
  dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, fpos={"Reference": (-6.5, -3.0), "Value": (10.0, 8.0)}, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
  dict(ref="R4", sym="Device:R", value="10k", fp=R0805, nets={"1": "DIV", "2": "VPROT"}, at=(95.25, 60.96), rot=90, wired=('1', '2'), mpn="0805 10k 1%", lcsc="C17414"),
  dict(ref="D1", sym="Diode:BAV99", value="BAV199 (clamp)", fp="Package_TO_SOT_SMD:SOT-23", nets={"1": "GND", "2": "+12V", "3": "VPROT"}, at=(109.22, 73.66), rot=180, wired=('3',), mpn="BAV199,215", lcsc="C68971"),
- dict(ref="C1", sym="Device:C", value="10n C0G", fp=C0805, nets={"1": "VPROT", "2": "GND"}, at=(119.38, 73.66), wired=('1',), mpn="CL21C103JBFNNNE (C0G 50V)", lcsc="C27071"),
+ dict(ref="C1", sym="Device:C", value="10n C0G", fp=C0805, nets={"1": "VPROT", "2": "GND"}, at=(121.92, 73.66), wired=('1',), mpn="CL21C103JBFNNNE (C0G 50V)", lcsc="C27071"),
  dict(ref="U1", nc_unlisted=True, sym="Amplifier_Operational:OPA333xxD", value="OPA197ID", fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", nets={"3": "VPROT", "2": "FB", "6": "BUF", "7": "+12V", "4": "GND"}, at=(139.7, 63.5), ds="https://www.ti.com/lit/ds/symlink/opa197.pdf", wired=('2', '3', '6'), mpn="OPA197IDR", lcsc="C79274"),
  dict(ref="R6", sym="Device:R", value="Rf 0R/10k", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R / 0805 10k 0.1%"),
  dict(ref="R7", sym="Device:R", value="Rg NM/10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare / 0805 10k 0.1%"),
@@ -32,6 +32,7 @@ COMPS = [
  dict(ref="C2", sym="Device:C", value="100n", fp=C0805, nets={"1": "+12V", "2": "GND"}, at=(83.82, 114.3), mpn="0805 100nF X7R 50V", lcsc="C49678"),
  dict(ref="C3", sym="Device:C", value="10u 25V", fp="Capacitor_SMD:C_1206_3216Metric", nets={"1": "+12V", "2": "GND"}, at=(93.98, 114.3), mpn="1206 10uF 25V X7R", lcsc="C13585"),
  dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(57.15, 109.22), hide_ref=True, fpos={"Value": (-4.0, -3.5)}, nobom=True, pcb=False),
+ dict(ref="#FLG02", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V"}, at=(76.2, 109.22), hide_ref=True, fpos={"Value": (-4.0, -3.5)}, nobom=True, pcb=False),
   dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(55.88, 121.92), hide_ref=True, nobom=True, pcb=False),
 ]
 for i, at in enumerate([(127, 111.76), (139.7, 111.76), (152.4, 111.76), (165.1, 111.76)], 1):
@@ -63,7 +64,7 @@ def schematic():
         [(52.07, 60.96), (91.44, 60.96)],                       # DIV bus -> R4
         [(60.96, 60.96), (60.96, 69.85)], [(88.9, 60.96), (88.9, 68.58)],   # R2, F1
         [(99.06, 60.96), (132.08, 60.96)],                      # VPROT bus -> U1 +IN
-        [(109.22, 60.96), (109.22, 68.58)], [(119.38, 60.96), (119.38, 69.85)],   # D1, C1
+        [(109.22, 60.96), (109.22, 68.58)], [(121.92, 60.96), (121.92, 69.85)],   # D1, C1
         [(125.73, 60.96), (125.73, 45.72), (135.89, 45.72)],    # VPROT -> JP1
         [(147.32, 63.5), (153.67, 63.5)],                       # U1 out -> R5
         [(149.86, 63.5), (149.86, 78.74)],                      # U1 out -> Rf (R6)
@@ -74,9 +75,9 @@ def schematic():
         # GND rail and drops
         [(35.56, G), (172.72, G)],
         [(60.96, 77.47), (60.96, G)], [(88.9, 78.74), (88.9, G)], [(116.84, 73.66), (116.84, G)],
-        [(119.38, 77.47), (119.38, G)], [(129.54, 88.9), (129.54, G)], [(137.16, 71.12), (137.16, G)],
+        [(121.92, 77.47), (121.92, G)], [(129.54, 88.9), (129.54, G)], [(137.16, 71.12), (137.16, G)],
         [(175.26, 68.58), (172.72, 68.58), (172.72, G)],
-        [(60.96, G), (60.96, 121.92)],
+        [(40.64, G), (40.64, 121.92), (55.88, 121.92)],        # GND rail -> supply GND (left of J3, no crossings)
         [(50.8, 111.76), (55.88, 111.76), (55.88, 121.92), (93.98, 121.92)],
         [(83.82, 118.11), (83.82, 121.92)], [(93.98, 118.11), (93.98, 121.92)],
         # +12V
@@ -86,9 +87,9 @@ def schematic():
         [(101.6, 109.22), (101.6, 73.66)], [(101.6, 73.66), (101.6, V)],
         [(101.6, V), (137.16, V), (137.16, 55.88)],
     ]
-    J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (119.38, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5),
-         (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (119.38, G), (129.54, G), (137.16, G), (60.96, 121.92),
-         (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (57.15, 109.22), (101.6, 73.66)]
+    J = [(60.96, 60.96), (88.9, 60.96), (109.22, 60.96), (121.92, 60.96), (125.73, 60.96), (149.86, 63.5), (170.18, 63.5),
+         (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (121.92, G), (129.54, G), (137.16, G), (40.64, G), (55.88, 121.92),
+         (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (57.15, 109.22), (76.2, 109.22), (101.6, 73.66)]
     T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5)]
     schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 10 kV", COMPS, T, paper="A4", rev="5", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
