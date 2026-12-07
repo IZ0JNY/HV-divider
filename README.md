@@ -65,7 +65,7 @@ Con una vernice protettiva (conformal coating, colonna A5) basterebbero circa 31
 | Rame HV (J1, R1 pin 1) ↔ nodo DIV (R1 pin 2) | 54,5 mm | ~55 mm (fessura sotto R1) |
 | HV+ (J1) ↔ HV− (J5) e pista di ritorno | ≥ 50 mm | ≥ 54 mm (attorno alla fessura S2) |
 | Rame HV ↔ zona di controllo (massa, elettronica) | ≥ 52 mm | ≥ 65 mm (attorno alla fessura S2) |
-| Rame HV ↔ fori di fissaggio | ≥ 30 mm | ≥ 35 mm (viti di **nylon**) |
+| Rame HV ↔ fori di fissaggio | ≥ 26 mm | ≥ 30 mm |
 | Punto centrale DIV (R2/F1) ↔ zona di controllo | ≥ 9,5 mm | ≥ 29 mm (attorno alla fessura S2) |
 
 Il punto centrale in funzionamento normale sta sotto i 10 V. Se R1 cede, il GDT lo limita a circa 90 V,
@@ -81,14 +81,14 @@ Accorgimenti adottati:
 Raccomandazioni di montaggio:
 - Saldature HV lisce e "a goccia", **senza punte**. Pulire bene il flussante con alcool isopropilico.
 - Dopo la pulizia, una vernice protettiva per alta tensione aumenta molto il margine (es. Plastik 70, vernice per HV).
-- Fissare la scheda con distanziali e viti di **nylon**, a ≥ 30 mm da qualunque parte metallica.
+- Fissare la scheda con le **torrette isolanti** (nylon, M4 o M3) nei 4 fori Ø4,3 mm, a ≥ 30 mm da qualunque parte metallica.
 
 ## Ordine su JLCPCB
 
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
 3. Assemblaggio SMD (facoltativo): CPL `_CPL.csv` e una delle due BOM: `_BOM_div1_200k_x1.csv` (divisore n.1) o `_BOM_div2_100k_x2.csv` (divisore n.2). I componenti THT (resistori HV, GDT, morsetti) si saldano a mano.
-4. Dimensioni scheda: **116 × 72 mm**.
+4. Dimensioni scheda: **120 × 72 mm**, 4 fori di fissaggio Ø4,3 mm (non metallizzati) per torrette isolanti M4, o M3 con rondella.
 
 ## Acquisti futuri (AliExpress)
 

@@ -34,8 +34,8 @@ COMPS = [
  dict(ref="#FLG01", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "+12V_IN"}, at=(73.66, 104.14), nobom=True, pcb=False),
   dict(ref="#FLG03", sym="power:PWR_FLAG", value="PWR_FLAG", nets={"1": "GND"}, at=(106.68, 104.14), nobom=True, pcb=False),
 ]
-for i, at in enumerate([(127, 111.76), (139.7, 111.76), (152.4, 111.76)], 1):
-    COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M3 NYLON", fp="MountingHole:MountingHole_3.2mm_M3", nets={}, at=at, nobom=True))
+for i, at in enumerate([(127, 111.76), (139.7, 111.76), (152.4, 111.76), (165.1, 111.76)], 1):
+    COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M4/M3 torretta isolante", fp="MountingHole:MountingHole_4.3mm_M4", nets={}, at=at, nobom=True))
 
 NOTES = [
  ("PARTITORE HV 10 kV  -  10 kV = 10 V (1 V = 1 kV).  div.1: R2=200k, G=x1 (1001:1).  div.2: R2=100k, G=x2 (2001:1)", 25.4, 147.32, 1.8),
@@ -74,7 +74,7 @@ def schematic():
 
 def pcb():
     B = pcbgen.Board(libdir=ROOT)
-    W, H = 116.0, 72.0
+    W, H = 120.0, 72.0
     yh = 12.0  # HV row
     def put(ref, x, y, rot=0, side="F"):
         c = next(c for c in COMPS if c["ref"] == ref)
@@ -106,8 +106,11 @@ def pcb():
     put("J2", 76, 64)
     put("J3", 96, 64)
     put("D2", 106, 46.5, 90)
-    for ref, (x, y) in zip(["H1", "H2", "H3"], [(35, 62), (62, 62), (112, 3.5)]):
+    # mounting holes for insulating standoffs (4.3 mm: M4, or M3 with washer), >= 20 mm from HV+
+    for ref, (x, y) in zip(["H1", "H2", "H3", "H4"], [(5.5, 42), (45, 63), (115.5, 22), (115.5, 67.5)]):
         put(ref, x, y)
+        c = pcbgen.pcbnew.PCB_SHAPE(B.b); c.SetShape(pcbgen.pcbnew.SHAPE_T_CIRCLE); c.SetLayer(pcbgen.pcbnew.F_SilkS)
+        c.SetWidth(pcbgen.mm(0.2)); c.SetCenter(B.v(x, y)); c.SetEnd(B.v(x + 4.0, y)); B.b.Add(c)
     # DIV down through the right bridge to R4 (F.Cu); GND of R2/F1 back on B.Cu
     r4a = P("R4", "1"); xb = 108.5
     B.track("DIV", [f11, (f11[0], 26), (xb, 26), (xb, r4a[1]), r4a], w=0.5)
@@ -174,7 +177,7 @@ def pcb():
     B.text("R2 = ______  G = x1 / x2", 38, 49, 1.2, thick=0.2)
     B.text("OUT GND", 78.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     B.text("GND +12V", 98.5, 69, 0.9, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
-    for r in ("H1", "H2", "H3"): B.fps[r].Reference().SetVisible(False)
+    for r in ("H1", "H2", "H3", "H4"): B.fps[r].Reference().SetVisible(False)
     B.fps["F1"].Reference().SetPosition(B.v(93.35, 27.5)); B.fps["J1"].Reference().SetPosition(B.v(8, 14)); B.fps["J5"].Reference().SetPosition(B.v(8, 61.5)); B.fps["C2"].Reference().SetPosition(B.v(77, 37.5))
     B.text("IZ0JNY  HV_Divider_10kV  rev4", 48, 56, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
