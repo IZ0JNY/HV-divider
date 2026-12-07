@@ -48,6 +48,8 @@ NOTES = [
 ]
 
 # BOM variants for JLCPCB assembly: (value, mpn) overrides, None = do not fit
+# R6/R7 (gain) are SMD but hand-soldered by the user per variant: not in the JLC assembly files
+HAND_SMD = ("R6", "R7")
 VARIANTS = {
     "div1_200k_x1": {"R2": ("200k 2W", ""), "R6": ("0R", "0805 0R", "C17477"), "R7": None},
     "div2_100k_x2": {"R2": ("100k 2W", ""), "R6": ("10k 0.1%", "TNPW080510K0BEEA 0.1% 25ppm", "C844893"), "R7": ("10k 0.1%", "TNPW080510K0BEEA 0.1% 25ppm", "C844893")},

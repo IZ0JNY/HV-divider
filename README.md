@@ -12,7 +12,7 @@ con buffer a operazionale e uscita **0–10 V** verso il modulo ADC DFRobot DFR1
 | Cartella / file | Cosa contiene |
 |---|---|
 | `HV_Divider_10kV/` | Progetto KiCad 7: `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, regole DRC HV (`.kicad_dru`) |
-| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, per ogni divisore: BOM e CPL per l'assemblaggio SMD JLC (`_JLC_BOM_*`, `_JLC_CPL_*`) e BOM completa (`_BOM_completa_*`) |
+| `HV_Divider_10kV/fab/` | File per **JLCPCB**: zip Gerber+forature, BOM e CPL per l'assemblaggio SMD JLC (`_JLC_BOM.csv`, `_JLC_CPL.csv`, uguali per i due divisori) e BOM completa per divisore (`_BOM_completa_*`) |
 | `HV_Divider.pretty/` | Footprint custom: resistori HV assiali, GDT, piazzole a saldare per filo HV |
 | `docs/` | Schema in PDF/PNG e anteprima del PCB |
 | `tools/` | Script Python che generano footprint, schema, PCB e file di produzione |
@@ -87,7 +87,7 @@ Raccomandazioni di montaggio:
 
 1. Caricare `HV_Divider_10kV/fab/HV_Divider_10kV_gerber_JLCPCB.zip`.
 2. Opzioni: 2 strati, FR-4, 1,6 mm, rame 1 oz, HASL senza piombo. Le fessure sono già nel file del contorno (Edge.Cuts) e nella foratura NPTH: JLCPCB le fresa senza costi extra.
-3. Assemblaggio SMD (solo la parte op-amp, lato TOP): per il divisore n.1 caricare `_JLC_BOM_div1_200k_x1.csv` + `_JLC_CPL_div1_200k_x1.csv`, per il n.2 `_JLC_BOM_div2_100k_x2.csv` + `_JLC_CPL_div2_100k_x2.csv`. Codici LCSC già inseriti. Le rotazioni hanno già la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa_*`.
+3. Assemblaggio SMD (solo la parte op-amp, lato TOP): caricare `HV_Divider_10kV_JLC_BOM.csv` + `HV_Divider_10kV_JLC_CPL.csv`, uguali per entrambe le schede (codici LCSC già inseriti). R6/R7 (guadagno) **non** sono nell'assemblaggio JLC: si saldano a mano secondo il divisore (n.1: R6 = 0R o ponticello, R7 vuoto; n.2: R6 = R7 = 10k 0,1%). Le rotazioni hanno la correzione KiCad→JLC per SOT-23 (+180°) e SOIC (+270°): controllare comunque nell'anteprima JLC il pin 1 di U1, l'orientamento di D1 e la banda del catodo di D2. I componenti THT (R1, R2, F1, J1, J2, J3, J5) si saldano a mano: vedi `_BOM_completa_*`.
 4. Dimensioni scheda: **120 × 72 mm**, 4 fori di fissaggio Ø4,3 mm agli angoli (non metallizzati, interasse 111 × 63 mm) per torrette isolanti M4, o M3 con rondella.
 
 ## Acquisti futuri (AliExpress)

@@ -41,11 +41,13 @@ pos = list(csv.DictReader(open(tmp))); os.remove(tmp)
 for vname, over in getattr(M, "VARIANTS", {"": {}}).items():
     sfx = "_" + vname if vname else ""
     items = list(parts(over))
-    asm = [it for it in items if it[0] in smd]
-    with open(os.path.join(out, name + "_JLC_BOM" + sfx + ".csv"), "w", newline="") as f:
+    hand = set(getattr(M, "HAND_SMD", ()))
+    asm = [it for it in items if it[0] in smd and it[0] not in hand]
+    jsfx = "" if hand else sfx   # with hand-fitted variant parts the JLC files are the same for every variant
+    with open(os.path.join(out, name + "_JLC_BOM" + jsfx + ".csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
         for (val, fp, lcsc, mpn), refs in group(asm): w.writerow([val, ",".join(refs), fp, lcsc])
-    with open(os.path.join(out, name + "_JLC_CPL" + sfx + ".csv"), "w", newline="") as f:
+    with open(os.path.join(out, name + "_JLC_CPL" + jsfx + ".csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         refs = {it[0] for it in asm}
         for row in pos:
@@ -58,5 +60,5 @@ for vname, over in getattr(M, "VARIANTS", {"": {}}).items():
     with open(os.path.join(out, name + "_BOM_completa" + sfx + ".csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "MPN", "Qty", "Montaggio"])
         for (val, fp, lcsc, mpn), refs in group(items):
-            w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), "JLC (SMD)" if refs[0] in smd else "a mano (THT)"])
+            w.writerow([val, ",".join(refs), fp, lcsc, mpn, len(refs), ("a mano (SMD 0805, guadagno)" if refs[0] in hand else "JLC (SMD)") if refs[0] in smd else "a mano (THT)"])
 print(sorted(os.listdir(out)))
