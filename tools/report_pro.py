@@ -459,15 +459,15 @@ if os.path.exists(_ob):
     _missing = sorted(set(_ours) - _seen); _extra = sorted(_seen - set(_ours))
     S.append(PageBreak())
     S.append(Paragraph("7.2 · Distinta di montaggio ordinata (export JLCPCB)", h2))
-    S.append(P("Questa è la distinta che JLCPCB ha effettivamente selezionato per l'ordine (file «bom.xls» esportato dal sito, "
-               "copiato in docs/JLC_ordine_bom_export.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 8: "
+    S.append(P("Questa è la distinta che JLCPCB ha effettivamente selezionato per l'ordine della rev. 8 (elenco componenti del sito, "
+               "trascritto in docs/JLC_ordine_bom_rev8.csv). Ogni riga è confrontata con la BOM JLC del progetto rev. 8: "
                "stesso componente, stesso codice JLC/LCSC, stessi designatori. Le quantità totali si riferiscono alle 2 schede assemblate."))
     S.append(T(rows, [24, 30, 21, 57, 13, 13, 16], font=7))
     S.append(Spacer(1, 3))
     _res = ("<b>Esito del confronto:</b> %d righe, %d componenti per scheda. " % (len(_ord), len(_seen)) +
             ("Nessuna sostituzione: tutti i codici coincidono con la BOM del progetto. " if not _bad else "<font color='#c0392b'>%d righe con codice diverso.</font> " % _bad) +
             ("Nessun componente mancante o in più. " if not (_missing or _extra) else "Mancanti: %s. In più: %s. " % (", ".join(_missing) or "nessuno", ", ".join(_extra) or "nessuno")) +
-            "Non sono in distinta, e quindi si montano a mano: R1, R2, R6, R7, F1 (GDT) e i morsetti J2, J3, J6.")
+            "Non sono in distinta, e quindi si montano a mano: U2 (TRACO TSR 3-2490N), R1, R2, R6, R7, F1 (GDT) e i morsetti J2, J3, J6.")
     S.append(P(_res))
 # ------------------------------------------------------------------ 8 assembly
 S.append(PageBreak())
@@ -499,7 +499,7 @@ S.append(Paragraph("9.3 · Fase 3 — Isolamento e prima accensione HV", h2))
 S += (B(["Con R1 e R2 montati e la scheda pulita, misurare se possibile l'isolamento J1–GND con un megaohmmetro a 1–5 kV (deve dare circa 200 MΩ, cioè R1).",
             "Collegare prima HV− a J5, poi HV+ a J1. Salire per gradi (1, 2, 5, 10 kV) leggendo l'uscita: niente rumori di scarica, odori o riscaldamento.",
             "Con 1 kV in ingresso l'uscita vale circa 1,0 V (G = 1) o 2,0 V (G = 2)."]))
-S.append(Paragraph("9.4 · Fase 4 — Taratura", h2))
+S.append(CondPageBreak(75 * mm)); S.append(Paragraph("9.4 · Fase 4 — Taratura", h2))
 S.append(P("Con una tensione nota (sonda HV di riferimento) si calcola per ogni scheda il fattore k = V<sub>HV</sub> / V<sub>OUT</sub> e lo si salva nel "
            "firmware del display. Il valore teorico è 1001 (G = 1) o 500,5 (G = 2); la tolleranza attesa prima della taratura è ± 5–6 %."))
 S.append(T([["Grandezza", "Atteso", "Scheda 1", "Scheda 2"],
