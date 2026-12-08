@@ -143,6 +143,7 @@ FOOTPRINTS = [
     lambda: axial("R_Axial_L24_D9_P30", 24, 9, 30, pad=3.0, drill=1.2, descr="Glass-glaze resistor 3 W, L24 D9, pitch 30 mm"),
     lambda: axial("R_Axial_L100_D9_P110", 100, 9, 110, pad=3.5, drill=1.3, descr="Glass-glaze resistor 10 W, L100 D9, pitch 110 mm"),
     lambda: axial("R_Axial_HV_L100_D9_P110", 100, 9, 110, pad=4.0, drill=1.3, with_slot=True, descr="HV glass-glaze resistor 10 W, L100 D9, pitch 110 mm, slot under body"),
+    lambda: axial("R_Axial_HV_L100_D9_P120", 100, 9, 120, pad=4.0, drill=1.3, with_slot=True, descr="HV resistor 10 W (RI80 style), L100 D9, pitch 120 mm (room for lead bending), slot under body"),
     gdt, lug, wire_pad, dcdc_2x1, tsr3n,
 ]
 

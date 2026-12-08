@@ -8,7 +8,7 @@ DRU = '''(version 1)
   (condition "A.NetName == 'Net-(J1-Pin_1)' && B.Reference == 'H*'")
   (constraint hole_clearance (min 6mm)))
 '''
-def write(out, name):
+def write(out, name, dru=None):
     open(os.path.join(out, "fp-lib-table"), "w").write(
         '(fp_lib_table\n  (version 7)\n  (lib (name "HV_Divider")(type "KiCad")(uri "${KIPRJMOD}/../HV_Divider.pretty")(options "")(descr "Footprint HV per il partitore"))\n)\n')
     open(os.path.join(out, "sym-lib-table"), "w").write(
@@ -20,4 +20,4 @@ def write(out, name):
     p = os.path.join(out, name + ".kicad_pro")
     if not os.path.exists(p):
         json.dump(pro, open(p, "w"), indent=2)
-    open(os.path.join(out, name + ".kicad_dru"), "w").write(DRU)
+    open(os.path.join(out, name + ".kicad_dru"), "w").write(dru or DRU)

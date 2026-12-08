@@ -110,3 +110,9 @@ Se modifichi il PCB a mano in KiCad, non rilanciare `build_10kv.py`: sovrascrive
 ## Schema
 
 Nello schema tutti i collegamenti sono disegnati con fili (nessuna net label). I nomi delle net nel PCB sono quindi quelli automatici di KiCad (es. `Net-(J1-Pin_1)` = HV, `Net-(D3-K)` = GND), usati anche nelle regole `.kicad_dru`.
+
+## Partitore 30 kV (rev1)
+
+- Ramo alto R1A + R1B = 2× 500 MΩ 10 W (100 × 9 mm) in serie, ramo basso R2 = 300 kΩ 10 W: 3334:1, 30 kV = 9,0 V (G = 1) o 10 V con R6 = 1,1 kΩ / R7 = 10 kΩ (G = 1,11).
+- Scheda 300 × 130 mm: HV+ (J1) in alto a sinistra, HV− (J5) in basso a ≥ 150 mm (IPC-2221B B2 senza vernice a 30 kV). Elettronica identica alla 10 kV rev8 (stessa BOM JLC).
+- Rigenerare: `/usr/bin/python3 tools/build_30kv.py` poi `/usr/bin/python3 tools/fab.py HV_Divider_30kV HV_Divider_30kV build_30kv`.

@@ -1,0 +1,11 @@
+(version 1)
+# Regole per alta tensione: HV+ (J1, 30 kV) e nodo centrale R1A-R1B (15 kV) lontani da qualunque altro rame
+(rule "HV clearance"
+  (condition "A.NetName == 'Net-(J1-Pin_1)' && B.NetName != 'Net-(J1-Pin_1)'")
+  (constraint clearance (min 20mm)))
+(rule "HV mid clearance"
+  (condition "A.NetName == 'Net-(R1A-Pad2)' && B.NetName != 'Net-(R1A-Pad2)' && B.NetName != 'Net-(J1-Pin_1)'")
+  (constraint clearance (min 15mm)))
+(rule "HV to mounting holes"
+  (condition "A.NetName == 'Net-(J1-Pin_1)' && B.Reference == 'H*'")
+  (constraint hole_clearance (min 6mm)))
