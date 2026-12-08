@@ -277,7 +277,8 @@ def pcb():
     B.text("HV - (RETURN)", 140, H - 21, 1.5, thick=0.3)
     B.hv_warning(22, 92, 20.0)
     B.text("HIGH-VOLTAGE", 72, 86, 4.4, thick=0.75); B.text("30 kV", 72, 96.5, 5.6, thick=0.95)
-    B.text("Designer: Ivan IZ0JNY", 72, 108, 2.0, thick=0.3)
+    B.text("Designer: Ivan IZ0JNY", 72, 107, 2.0, thick=0.3)
+    B.text("ivan@iz0jny.it", 72, 111, 1.6, thick=0.25)
     B.text("<- HV- WIRE (TIE-WRAPS), EXIT LEFT PARALLEL TO HV+", 65, H - 4.5, 1.2, thick=0.2)
     B.text("NO COPPER: HV ISOLATION ZONE", 75, 34, 1.0, thick=0.18)
     bx0, bx1, by0, by1 = 35, 115, 37.5, 47
