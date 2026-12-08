@@ -22,8 +22,8 @@ COMPS = [
  dict(ref="D1", sym="Diode:BAV99", value="BAV199 (clamp)", fp="Package_TO_SOT_SMD:SOT-23", nets={"1": "GND", "2": "+12V", "3": "VPROT"}, at=(109.22, 73.66), rot=180, wired=('3',), mpn="BAV199,215", lcsc="C68971"),
  dict(ref="C1", sym="Device:C", value="10n C0G", fp=C0805, nets={"1": "VPROT", "2": "GND"}, at=(121.92, 73.66), wired=('1',), mpn="CL21C103JBFNNNE (C0G 50V)", lcsc="C27071"),
  dict(ref="U1", nc_unlisted=True, sym="Amplifier_Operational:OPA333xxD", value="OPA197ID", fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", nets={"3": "VPROT", "2": "FB", "6": "BUF", "7": "+12V", "4": "GND"}, at=(139.7, 63.5), ds="https://www.ti.com/lit/ds/symlink/opa197.pdf", wired=('2', '3', '6'), mpn="OPA197IDR", lcsc="C79274"),
- dict(ref="R6", sym="Device:R", value="Rf 0R / 22k6", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R (G=1) / ERA-6AEB2262V 22.6k 0.1% (G=3.26)"),
- dict(ref="R7", sym="Device:R", value="Rg NM / 10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare (G=1) / CPF0805B10KE 10k 0.1% (G=3.26)"),
+ dict(ref="R6", sym="Device:R", value="Rf 0R / 23k2", fp=R0805, nets={"1": "FB", "2": "BUF"}, at=(146.05, 78.74), rot=90, wired=("1", "2"), mpn="0805 0R (G=1) / ERA-6AEB2322V 23.2k 0.1% (G=3.32)"),
+ dict(ref="R7", sym="Device:R", value="Rg NM / 10k", fp=R0805, nets={"1": "FB", "2": "GND"}, at=(129.54, 85.09), wired=("1",), mpn="non montare (G=1) / CPF0805B10KE 10k 0.1% (G=3.32)"),
  dict(ref="R5", sym="Device:R", value="100R", fp=R0805, nets={"1": "BUF", "2": "OUT"}, at=(157.48, 63.5), rot=90, wired=('1', '2'), mpn="0805 100R 1%", lcsc="C17408"),
  dict(ref="JP1", sym="Jumper:SolderJumper_2_Open", value="BYPASS (open)", fp="Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", nets={"1": "VPROT", "2": "OUT"}, at=(139.7, 45.72), wired=('1', '2')),
  dict(ref="J2", sym="Connector:Screw_Terminal_01x02", value="OUT to ADC", fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", nets={"1": "OUT", "2": "GND"}, at=(180.34, 66.04), wired=('1',), mpn="Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P)", lcsc="C8465"),
@@ -47,10 +47,10 @@ for i, at in enumerate([(127, 116.84), (139.7, 116.84), (152.4, 116.84), (165.1,
     COMPS.append(dict(ref="H%d" % i, sym="Mechanical:MountingHole", value="M4/M3", fp="MountingHole:MountingHole_4.3mm_M4", nets={}, at=at, nobom=True))
 
 NOTES = [
- ("PARTITORE HV 30 kV  -  R1 1G + R2 100k = 10001:1.   G=1: 3.0 V = 30 kV.   G=3.26: 9.78 V = 30 kV (10 V = 30.7 kV)", 25.4, 147.32, 1.8),
+ ("PARTITORE HV 30 kV  -  R1 1G + R2 100k = 10001:1.   G=1: 3.0 V = 30 kV.   G=3.32: 10 V = 30 kV", 25.4, 147.32, 1.8),
  ("Corrente a 30 kV: 30 uA.  P(R1) = 0.9 W (15% di 6 W), V(R1) = 60% di 50 kV.  P(R2) = 0.09 mW.", 25.4, 152.4, 1.5),
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
- ("U1 OPA197 (Ib ~5 pA): G=1 buffer (R6=0R, R7 NM); G=3.26 (R6=22.6k, R7=10k 0.1%). R6/R7 saldate a mano.", 25.4, 160.02, 1.5),
+ ("U1 OPA197 (Ib ~5 pA): G=1 buffer (R6=0R, R7 NM); G=3.32 (R6=23.2k, R7=10k 0.1%). R6/R7 saldate a mano.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (almeno 3 A), F2 fusibile 4 A, D2 SS54 contro inversione di polarita'.", 25.4, 163.83, 1.5),
  ("U2: TRACO TSR 3-2490N (non isolato) 12 V -> 9 V 3 A su J6, 0 V = GND = HV-. Vin min 11 V: alimentare 12-13 V.", 25.4, 175.26, 1.5),
  ("H1-H5: fori 4.3 mm per torrette isolanti M4/M3.  JP1: by-pass del buffer (U1 non montato).", 25.4, 167.64, 1.5),
@@ -106,7 +106,7 @@ def schematic():
          (129.54, 78.74), (60.96, G), (88.9, G), (116.84, G), (121.92, G), (129.54, G), (137.16, G), (40.64, G), (55.88, 121.92),
          (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (76.2, 109.22),
          (109.22, 109.22), (190.5, 109.22), (190.5, 125.73), (109.22, 125.73), (215.9, 125.73), (236.22, 96.52), (243.84, 96.52), (251.46, 96.52), (236.22, 106.68), (243.84, 106.68), (251.46, 106.68), (101.6, 73.66), (101.6, 109.22), (93.98, 121.92)]
-    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5), ("OUTPUT RATIO SET BY R6/R7 (saldate a mano):", 124.46, 99.06, 1.4), ("G=1:  R6 = 0Ω,  R7 non montata   ->  3.0 V = 30 kV", 124.46, 102.87, 1.3), ("G=3.26:  R6 = 22.6kΩ, R7 = 10kΩ 0.1%   ->  9.78 V = 30 kV (10 V = 30.7 kV)", 124.46, 106.68, 1.3), ("USCITA 9 V 3 A (non isolata, 0 V = GND) per altra scheda", 200.66, 83.82, 1.5)]
+    T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5), ("OUTPUT RATIO SET BY R6/R7 (saldate a mano):", 124.46, 99.06, 1.4), ("G=1:  R6 = 0Ω,  R7 non montata   ->  3.0 V = 30 kV", 124.46, 102.87, 1.3), ("G=3.32:  R6 = 23.2kΩ, R7 = 10kΩ 0.1%   ->  10 V = 30 kV", 124.46, 106.68, 1.3), ("USCITA 9 V 3 A (non isolata, 0 V = GND) per altra scheda", 200.66, 83.82, 1.5)]
     schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 30 kV", COMPS, T, paper="A4", rev="3", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
 def pcb():
@@ -242,7 +242,7 @@ def pcb():
     B.text("DIVIDER", 103.5, 3.5, 1.0, thick=0.15)
     B.text("R6 ALWAYS FITTED", 94, 53.3, 0.8, thick=0.15)
     B.text("0Ω, G=1", 94, 55.0, 0.8, thick=0.15)
-    B.text("22.6kΩ, G=3.26", 94, 56.7, 0.8, thick=0.15)
+    B.text("23.2kΩ, G=3.32", 94, 56.7, 0.8, thick=0.15)
     B.text("PWR", 107.5, 58, 0.9, thick=0.15)
     B.text("J3: 12 V IN", 124.6, 44.6, 0.9, thick=0.16); B.text("3 A MIN", 124.6, 46.2, 0.9, thick=0.16)
     B.fps["C7"].Reference().SetPosition(B.v(113.8, H - 41.3))
@@ -277,7 +277,7 @@ def pcb():
     B.text("R2: 100kΩ 2W", 75, 57.1, 1.2, thick=0.22)
     B.text("OUTPUT RATIO SET BY R6/R7", 75, 61.5, 1.2, thick=0.22)
     B.text("G=1,  R6: 0Ω,  R7: not fitted   (3 V = 30 kV)", 75, 64.3, 1.2, thick=0.22)
-    B.text("G=3.26,  R6: 22.6kΩ,  R7: 10kΩ   (10 V = 30.7 kV)", 75, 67.1, 1.2, thick=0.22)
+    B.text("G=3.32,  R6: 23.2kΩ,  R7: 10kΩ   (10 V = 30 kV)", 75, 67.1, 1.2, thick=0.22)
     B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(131, H - 12))
     B.text("IZ0JNY  HV_Divider_30kV  rev3", 75, 75, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
