@@ -303,8 +303,8 @@ S += B([L("<b>Carico minimo:</b> il manuale chiede che l'uscita sia sempre colle
           "<b>Pulsed mode:</b> the CX-300A (and the same family) can pulse the output (1–2000 Hz, duty 10–100 %). The divider has an input filter (75 Hz cut-off on the 10 kV board, 145 Hz on the 30 kV board): at 100 % duty the reading is the DC voltage; in pulsed mode it is a filtered value that depends on frequency and duty and must not be taken as the peak voltage."),
         L("<b>Lettura indipendente:</b> il display dell'alimentatore dà un'indicazione; il partitore tarato con la nanoHam dà una misura indipendente, precisa e leggibile a distanza.",
           "<b>Independent readback:</b> the supply's display gives an indication; the calibrated divider with the nanoHam gives an independent, accurate measurement that can be read remotely."),
-        L("<b>Regolazione remota:</b> la tensione si regola con il potenziometro «Volt Adj». Il modo di comandarlo da remoto (attraverso la nanoHam e la fibra) è in fase di studio e sarà descritto in una revisione successiva di questa relazione.",
-          "<b>Remote regulation:</b> the voltage is set by the «Volt Adj» potentiometer. How to drive it remotely (through the nanoHam and the fiber) is being studied and will be described in a later revision of this report.")])
+        L("<b>Nessun ingresso di programmazione:</b> la tensione si regola solo con il potenziometro «Volt Adj», e al minimo l'uscita resta a circa 1 kV (CX-50) o 3 kV (CX-300A). Lo zero vero si ottiene solo togliendo la rete. Il comando remoto è descritto al cap. 7.1.",
+          "<b>No programming input:</b> the voltage is set only by the «Volt Adj» potentiometer, and at minimum the output stays at about 1 kV (CX-50) or 3 kV (CX-300A). A true zero is reached only by removing mains power. Remote control is described in section 7.1.")])
 # ------------------------------------------------------------------ 4 dividers
 S.append(PageBreak())
 S.append(Paragraph(L("5 · I partitori HV: calcoli di alta tensione", "5 · The HV dividers: high-voltage calculations"), h1))
@@ -426,8 +426,8 @@ S += B([L("<b>Misura:</b> la nanoHam campiona l'uscita del partitore, la convert
           "<b>Measurement:</b> the nanoHam samples the divider output, converts it to kV with k and sends it over fiber."),
         L("<b>Visualizzazione:</b> il GigaDisplay mostra il valore, l'andamento e gli allarmi; i dati possono essere registrati anche su PC con nanoHam Console.",
           "<b>Display:</b> the GigaDisplay shows the value, its trend and alarms; data can also be logged on a PC with nanoHam Console."),
-        L("<b>Regolazione:</b> l'operatore imposta la tensione dal touch; il GigaDisplay confronta il valore impostato con quello misurato e invia la correzione al lato HV, che agisce sul comando dell'alimentatore.",
-          "<b>Regulation:</b> the operator enters the set-point on the touch screen; the GigaDisplay compares it with the measured value and sends the correction to the HV side, which drives the supply's control input."),
+        L("<b>Regolazione:</b> l'operatore imposta la tensione dal touch; il GigaDisplay confronta il valore impostato con quello misurato e invia la correzione al lato HV, che agisce sul potenziometro dell'alimentatore tramite la scheda «pot remoto» (cap. 7.1).",
+          "<b>Regulation:</b> the operator enters the set-point on the touch screen; the GigaDisplay compares it with the measured value and sends the correction to the HV side, which drives the supply's potentiometer through the «remote pot» board (section 7.1)."),
         L("<b>Isolamento anche per il comando:</b> anche il comando passa per la fibra, quindi la regolazione non crea nessun collegamento elettrico tra le due zone.",
           "<b>Isolated command path:</b> the command also travels over the fiber, so regulation creates no electrical connection between the two zones.")])
 S.append(box(L("Sicurezza della regolazione (consigliato)", "Regulation safety (recommended)"),
@@ -436,6 +436,25 @@ S.append(box(L("Sicurezza della regolazione (consigliato)", "Regulation safety (
                 "Maximum settable voltage per supply (10 kV / 30 kV) and a limited ramp rate. If the fiber breaks or the nanoHam receives no command for a set time, the HV side must bring the supply to zero on its own. "
                 "The nanoHam relay outputs can serve as a hardware interlock. A reading stuck at about 11 V means divider saturation or failure and must switch the HV off.")], "note"))
 
+
+S.append(Paragraph(L("7.1 · Comando remoto del potenziometro (lavoro futuro)", "7.1 · Remote potentiometer control (future work)"), h2))
+S.append(P(L("Poiché gli alimentatori CXDZ non hanno un ingresso di programmazione, è stata studiata una piccola scheda «pot remoto» che sostituisce il potenziometro. "
+             "Non esiste ancora un PCB: la soluzione dipende dalle misure del potenziometro originale, ancora da fare.",
+             "Since the CXDZ supplies have no programming input, a small «remote pot» board replacing the potentiometer has been studied. No PCB exists yet: "
+             "the solution depends on measurements of the original potentiometer, still to be done.")))
+S.append(T([[L("Elemento", "Item"), L("Proposta A (consigliata)", "Option A (recommended)")],
+            [L("Comando", "Command"), L("La nanoHam genera un PWM e lo invia su fibra plastica (HFBR-1521Z / HFBR-2521Z) alla scheda «pot remoto» sul lato rete dell'alimentatore.",
+                                         "The nanoHam generates a PWM signal and sends it over plastic fiber (HFBR-1521Z / HFBR-2521Z) to the «remote pot» board on the mains side of the supply.")],
+            [L("Attuazione", "Actuation"), L("Filtro RC e OPA197 pilotano il nodo del cursore del potenziometro, con un limite massimo hardware della tensione impostabile.",
+                                             "An RC filter and an OPA197 drive the potentiometer wiper node, with a hardware limit on the maximum settable voltage.")],
+            [L("Sicurezza", "Safety"), L("Un watchdog a pompa di carica tiene chiuso un relè bipolare di rete solo finché arrivano i fronti del PWM; un pulsante di emergenza è in serie alla bobina. Senza comando l'alimentatore resta senza rete, cioè a 0 V veri.",
+                                         "A charge-pump watchdog keeps a double-pole mains relay closed only while PWM edges keep arriving; an emergency button is in series with the coil. Without a command the supply has no mains power, i.e. a true 0 V.")],
+            [L("Regolazione", "Regulation"), L("Anello PI nella nanoHam a 20 Hz, sulla misura del partitore, con rampa di 1 kV/s. Intervento su sovratensione, partitore aperto (lettura satura) o messaggio di vita del GigaDisplay assente per 1 s.",
+                                               "PI loop in the nanoHam at 20 Hz on the divider reading, with a 1 kV/s ramp. Trips on overvoltage, open divider (saturated reading) or GigaDisplay heartbeat missing for 1 s.")],
+            [L("Proposta B", "Option B"), L("Potenziometro digitale MCP41HV51 con ATtiny, se il potenziometro originale risulta usato come resistenza variabile.",
+                                            "MCP41HV51 digital potentiometer with an ATtiny, if the original potentiometer turns out to be wired as a variable resistor.")]], [30, 144]))
+S.append(P(L("Così il GigaDisplay imposta la tensione e mostra la misura, la nanoHam chiude l'anello vicino all'alimentatore, e tutti i collegamenti tra le zone restano in fibra.",
+             "This way the GigaDisplay sets the voltage and shows the reading, the nanoHam closes the loop next to the supply, and every link between zones stays optical.")))
 # ------------------------------------------------------------------ 7 status
 S.append(PageBreak())
 S.append(Paragraph(L("8 · Stato del progetto", "8 · Project status"), h1))
@@ -445,13 +464,14 @@ S.append(T([[L("Parte", "Part"), L("Stato", "Status")],
             [L("Partitore 30 kV rev. 3g", "30 kV divider rev. 3g"), L("File di produzione JLCPCB rev. 3g pronti (DRC senza errori, netlist verificata). R1 Ohmite MOX-5N, R6/R7, TSR 3-2490N, GDT e morsetti ordinati da Mouser. Da comprare: filo HV in silicone da 40 kV.",
                                                                       "JLCPCB production files rev. 3g ready (DRC clean, netlist verified). R1 Ohmite MOX-5N, R6/R7, TSR 3-2490N, GDT and terminals ordered from Mouser. Still to buy: 40 kV silicone HV wire.")],
             [L("Ordine Mouser", "Mouser order"), L("Effettuato l'8/12/2026, 84,83 €: componenti a mano per 2 × 10 kV e 1 × 30 kV, torrette e viti di nylon.", "Placed on 08/12/2026, €84.83: hand-fitted parts for 2 × 10 kV and 1 × 30 kV, nylon standoffs and screws.")],
+            [L("Comando remoto dell'HV", "Remote HV control"), L("Studio fatto (proposta A consigliata, cap. 7.1); in attesa delle misure del potenziometro. Nessun PCB ancora.", "Study done (option A recommended, section 7.1); waiting for potentiometer measurements. No PCB yet.")],
             ["nanoHam 1.1, DFR1184, TEL0153, GigaDisplay", L("Hardware esistente di IZ0JNY; firmware di misura e regolazione da completare con i fattori k di taratura.", "Existing IZ0JNY hardware; measurement and regulation firmware to be completed with the calibration factors k.")],
             [L("Collaudo", "Testing"), L("Tutti i valori di questa relazione sono calcolati: le schede non sono ancora state provate al banco.", "All values in this report are calculated: the boards have not been bench-tested yet.")]], [44, 130]))
 S.append(Paragraph(L("8.1 · Collaudo previsto", "8.1 · Planned tests"), h2))
 S += B([L("Partitore senza R1: 12 V, 9 V su J6, buffer con tensione iniettata sul nodo DIV.", "Divider without R1: 12 V, 9 V on J6, buffer with a voltage injected on the DIV node."),
         L("Collegamento nanoHam e fibra: lettura a zero sul GigaDisplay.", "nanoHam and fiber connection: zero reading on the GigaDisplay."),
         L("Prima accensione HV a gradini, con sonda HV di riferimento: calcolo di k per ogni scheda.", "First HV power-up in steps with a reference HV probe: k computed for each board."),
-        L("Prova della regolazione e delle sicurezze (limite, rampa, perdita della fibra).", "Test of regulation and safety functions (limit, ramp, fiber loss).")])
+        L("Misura del potenziometro degli alimentatori, scelta tra proposta A e B, progetto della scheda «pot remoto»; poi prova della regolazione e delle sicurezze.", "Measure the supplies' potentiometer, choose option A or B, design the «remote pot» board; then test regulation and safety functions.")])
 S.append(Paragraph(L("8.2 · Documenti di dettaglio", "8.2 · Detailed documents"), h2))
 S += B([L("HV_Divider_10kV_rev8_documentazione_DC-Lab_ordinato_5pz.pdf — partitore 10 kV (italiano).", "HV_Divider_10kV_rev8_documentazione_DC-Lab_ordinato_5pz.pdf — 10 kV divider (Italian)."),
         L("HV_Divider_30kV_rev3g_documentazione_DC-Lab.pdf — partitore 30 kV, con tutti i calcoli HV (italiano).", "HV_Divider_30kV_rev3g_documentazione_DC-Lab.pdf — 30 kV divider, with all HV calculations (Italian)."),
