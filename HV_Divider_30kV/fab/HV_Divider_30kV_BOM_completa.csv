@@ -15,7 +15,7 @@ OUT to ADC,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8
 HV- (ritorno alimentatore HV),J5,HV_WirePad_D8_Drill1.8_TieHoles,,,1,a mano (THT)
 9V OUT (non isolato),J6,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465,Morsetto a vite 2P passo 5.08 mm (es. Kangnex WJ500V-5.08-2P),1,a mano (THT)
 BYPASS (open),JP1,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,1,a mano (THT)
-1G 5W 40kV,R1,R_Axial_HV_L106_D9_P120,,"Ohmite MOX-4N-131007FE (1 GOhm 1%, 40 kV, 5 W, 105 x 8.8 mm) - da acquistare",1,a mano (THT)
+1G 6W 50kV,R1,R_Axial_HV_L131_D9_P145,,"Ohmite MOX-5N-131007JE (1 GOhm 5%, 50 kV, 6 W, 130.6 x 8.8 mm) - Mouser 588-MOX-5N-131007JE",1,a mano (THT)
 100k 2W,R2,R_Axial_L18_D8_P29,,100k 2W vetro (magazzino),1,a mano (THT)
 10k,R4,R_0805_2012Metric,C17414,0805 10k 1%,1,JLC (SMD)
 100R,R5,R_0805_2012Metric,C17408,0805 100R 1%,1,JLC (SMD)

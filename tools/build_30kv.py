@@ -15,7 +15,7 @@ R0805 = "Resistor_SMD:R_0805_2012Metric"; C0805 = "Capacitor_SMD:C_0805_2012Metr
 COMPS = [
  dict(ref="J1", sym="Connector_Generic:Conn_01x01", value="HV+ (30 kV max)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "HV"}, at=(30.48, 60.96), rot=180, wired=('1',)),
  dict(ref="J5", sym="Connector_Generic:Conn_01x01", value="HV- (ritorno alimentatore HV)", fp="HV_Divider:HV_WirePad_D8_Drill1.8_TieHoles", nets={"1": "GND"}, at=(30.48, 93.98), rot=180),
- dict(ref="R1", sym="Device:R", value="1G 5W 40kV", fp="HV_Divider:R_Axial_HV_L106_D9_P120", mpn="Ohmite MOX-4N-131007FE (1 GOhm 1%, 40 kV, 5 W, 105 x 8.8 mm) - da acquistare", nets={"1": "HV", "2": "DIV"}, at=(48.26, 60.96), rot=90, wired=('1', '2')),
+ dict(ref="R1", sym="Device:R", value="1G 6W 50kV", fp="HV_Divider:R_Axial_HV_L131_D9_P145", mpn="Ohmite MOX-5N-131007JE (1 GOhm 5%, 50 kV, 6 W, 130.6 x 8.8 mm) - Mouser 588-MOX-5N-131007JE", nets={"1": "HV", "2": "DIV"}, at=(48.26, 60.96), rot=90, wired=('1', '2')),
  dict(ref="R2", sym="Device:R", value="100k 2W", fp="HV_Divider:R_Axial_L18_D8_P29", mpn="100k 2W vetro (magazzino)", nets={"1": "DIV", "2": "GND"}, at=(60.96, 73.66), fpos={"Reference": (-8.5, -1.27), "Value": (-11.0, 1.27)}, wired=('1',)),
  dict(ref="F1", sym="Device:GDT_2Pin", value="GDT 90V", fp="HV_Divider:GDT_Axial_D8_L6_P12.7", nets={"1": "DIV", "3": "GND"}, at=(88.9, 73.66), rot=180, fpos={"Reference": (-6.5, -3.0), "Value": (10.0, 8.0)}, wired=('1',), mpn="SL1002A090 (o GDT 90V 2 elettrodi)"),
  dict(ref="R4", sym="Device:R", value="10k", fp=R0805, nets={"1": "DIV", "2": "VPROT"}, at=(95.25, 60.96), rot=90, wired=('1', '2'), mpn="0805 10k 1%", lcsc="C17414"),
@@ -48,7 +48,7 @@ for i, at in enumerate([(127, 116.84), (139.7, 116.84), (152.4, 116.84), (165.1,
 
 NOTES = [
  ("PARTITORE HV 30 kV  -  R1 1G + R2 100k = 10001:1.   G=1: 3.0 V = 30 kV.   G=3.32: 10 V = 30 kV", 25.4, 147.32, 1.8),
- ("Corrente a 30 kV: 30 uA.  P(R1) = 0.9 W (18% di 5 W), V(R1) = 75% di 40 kV.  P(R2) = 0.09 mW.", 25.4, 152.4, 1.5),
+ ("Corrente a 30 kV: 30 uA.  P(R1) = 0.9 W (15% di 6 W), V(R1) = 60% di 50 kV.  P(R2) = 0.09 mW.", 25.4, 152.4, 1.5),
  ("Protezione: F1 GDT 90 V su DIV, R4 10k serie, D1 BAV199 clamp verso +12V/GND, C1 filtro (tau ~2 ms).", 25.4, 156.21, 1.5),
  ("U1 OPA197 (Ib ~5 pA): G=1 buffer (R6=0R, R7 NM); G=3.32 (R6=23.2k, R7=10k 0.1%). R6/R7 saldate a mano.", 25.4, 160.02, 1.5),
  ("Alimentazione: 12 V esterna su J3 (almeno 3 A), F2 fusibile 4 A, D2 SS54 contro inversione di polarita'.", 25.4, 163.83, 1.5),
@@ -107,7 +107,7 @@ def schematic():
          (83.82, 121.92), (83.82, 109.22), (93.98, 109.22), (76.2, 109.22),
          (109.22, 109.22), (190.5, 109.22), (190.5, 125.73), (109.22, 125.73), (215.9, 125.73), (236.22, 96.52), (243.84, 96.52), (251.46, 96.52), (236.22, 106.68), (243.84, 106.68), (251.46, 106.68), (101.6, 73.66), (101.6, 109.22), (93.98, 121.92)]
     T = list(NOTES) + [("ALTA TENSIONE", 30.48, 40.64, 2.0), ("BASSA TENSIONE (elettronica)", 99.06, 38.1, 1.5), ("Alimentazione 12 V esterna", 40.64, 101.6, 1.5), ("OUTPUT RATIO SET BY R6/R7 (saldate a mano):", 124.46, 99.06, 1.4), ("G=1:  R6 = 0Ω,  R7 non montata   ->  3.0 V = 30 kV", 124.46, 102.87, 1.3), ("G=3.32:  R6 = 23.2kΩ, R7 = 10kΩ 0.1%   ->  10 V = 30 kV", 124.46, 106.68, 1.3), ("USCITA 9 V 3 A (non isolata, 0 V = GND) per altra scheda", 200.66, 83.82, 1.5)]
-    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 30 kV", COMPS, T, paper="A4", rev="2", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
+    schgen.write(os.path.join(OUT, NAME + ".kicad_sch"), NAME, "Partitore HV 30 kV", COMPS, T, paper="A4", rev="3", date="2026-12-07", wires=W, junctions=J, pin_labels=False)
 
 def pcb():
     B = pcbgen.Board(libdir=ROOT)
@@ -123,9 +123,9 @@ def pcb():
         c = next(c for c in COMPS if c["ref"] == ref)
         return B.place(ref, c["fp"], c["value"], x, y, rot, c["nets"], side, c.get("dnp"))
     P = B.pad
-    # ---------------- HV: J1 -> R1 (single 1 GOhm 40 kV) -> DIV ----------------
+    # ---------------- HV: J1 -> R1 (single 1 GOhm 50 kV) -> DIV ----------------
     put("J1", 12.5, 16)
-    put("R1", 20.5, yh)               # pads 20.5 (30 kV) .. 140.5 (DIV)
+    put("R1", 20.5, yh)               # pads 20.5 (30 kV) .. 165.5 (DIV)
     B.track("HV", [P("J1", "1"), P("R1", "1")], w=2.5, layer="B")
     # HV- return >= 150 mm from HV+ (IPC-2221B B2 uncoated, 30 kV), tied to the GND pour of the DC-DC strip
     put("J5", 140, H - 12)
@@ -262,7 +262,7 @@ def pcb():
     B.b.GetDesignSettings().SetAuxOrigin(B.v(0, H))
     B.slot_h(4, 116 + DX, 29.5, 2.0)    # isolation slot under the HV row, bridge for DIV/GND at the right
     B.text("HV +", 22, 3.5, 1.5, thick=0.3)
-    B.text("R1  1 GΩ  40 kV  (30 kV -> 0)", 80.5, 3.5, 1.0, thick=0.15)
+    B.text("R1  1 GΩ  50 kV  (30 kV -> 0)", 93, 3.5, 1.0, thick=0.15)
     B.text("HV - (RETURN)", 140, H - 21, 1.5, thick=0.3)
     B.hv_warning(22, 92, 20.0)
     B.text("HIGH-VOLTAGE", 72, 86, 4.4, thick=0.75); B.text("30 kV", 72, 96.5, 5.6, thick=0.95)
@@ -273,13 +273,13 @@ def pcb():
     B.text("THIS BOARD:  R6 = _______   R7 = _______   G = _____", 75, 40, 1.0, thick=0.18)
     B.text("RATIO  1 : __________     10 V = ______ kV", 75, 44, 1.3, thick=0.22)
     B.text("HV DIVIDER  (10001 : 1)", 75, 51.5, 1.2, thick=0.22)
-    B.text("R1: 1GΩ 5W 40kV (Ohmite MOX-4)", 75, 54.3, 1.2, thick=0.22)
+    B.text("R1: 1GΩ 6W 50kV (Ohmite MOX-5N)", 75, 54.3, 1.2, thick=0.22)
     B.text("R2: 100kΩ 2W", 75, 57.1, 1.2, thick=0.22)
     B.text("OUTPUT RATIO SET BY R6/R7", 75, 61.5, 1.2, thick=0.22)
     B.text("G=1,  R6: 0Ω,  R7: not fitted   (3 V = 30 kV)", 75, 64.3, 1.2, thick=0.22)
     B.text("G=3.32,  R6: 23.2kΩ,  R7: 10kΩ   (10 V = 30 kV)", 75, 67.1, 1.2, thick=0.22)
     B.fps["J1"].Reference().SetPosition(B.v(19, 21)); B.fps["J5"].Reference().SetPosition(B.v(131, H - 12))
-    B.text("IZ0JNY  HV_Divider_30kV  rev2", 75, 75, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
+    B.text("IZ0JNY  HV_Divider_30kV  rev3", 75, 75, 1.0, layer=pcbgen.pcbnew.B_SilkS, thick=0.15)
     path = os.path.join(OUT, NAME + ".kicad_pcb")
     B.finish(path)
     return path

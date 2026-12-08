@@ -1,12 +1,12 @@
-# Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev2, un solo resistore HV)
+# Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev3, un solo resistore HV)
 
 Quantità per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C1–C7, F2, R4, R5, R8) li monta JLC e non sono in lista.
 
-**Mouser:** il file `Mouser_BOM_HV_Divider.csv` si carica direttamente nel **BOM Tool di Mouser** (mouser.it → BOM Tool → carica file): legge i codici costruttore e ti mette tutto nel carrello con le quantità. I link qui sotto aprono la ricerca Mouser del codice costruttore; il numero Mouser lo trovi sulla pagina (di solito è prefisso + codice, es. 588-MOX-4N-131007FE). Da qui non riesco a leggere il sito Mouser, quindi prezzi e disponibilità controllali lì.
+**Mouser:** il file `Mouser_BOM_HV_Divider.csv` si carica direttamente nel **BOM Tool di Mouser** (mouser.it → BOM Tool → carica file): legge i codici costruttore e ti mette tutto nel carrello con le quantità. I link qui sotto aprono la ricerca Mouser del codice costruttore; il numero Mouser lo trovi sulla pagina (di solito è prefisso + codice, es. 588-MOX-5N-131007JE). Da qui non riesco a leggere il sito Mouser, quindi prezzi e disponibilità controllali lì.
 
 | # | Cosa | Codice costruttore | 10 kV (×2) | 30 kV (×1) | Totale | Mouser |
 |---|------|--------------------|:---:|:---:|:---:|------|
-| 1 | Resistore HV 30 kV (R1, uno solo): 1 GΩ 1 %, 40 kV, 5 W, 105 × 8,8 mm | Ohmite **MOX-4N-131007FE** (oppure MOX-4N-131007JE, 5 %) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=MOX-4N-131007FE) |
+| 1 | Resistore HV 30 kV (R1, uno solo): 1 GΩ 5 %, **50 kV**, 6 W, 130,6 × 8,8 mm (scheda rev3) | Ohmite **MOX-5N-131007JE**, Mouser **588-MOX-5N-131007JE** (~37 $, 98 pz a stock l'8/12) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=MOX-5N-131007JE) |
 | 2 | DC-DC 12 V → 9 V 3 A (U2) | TRACO **TSR 3-2490N** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=TSR%203-2490N) · anche [TME](https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/) |
 | 3 | R6 30 kV (G = 3,32 → 10 V a 30 kV): 23,2 kΩ 0,1 % 0805 | Vishay **TNPW080523K2BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080523K2BEEA) |
 | 4 | R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805 | Vishay **TNPW080510K0BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080510K0BEEA) |

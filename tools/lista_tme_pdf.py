@@ -25,7 +25,7 @@ T = "https://www.tme.eu/it/details/"
 M = "https://www.mouser.it/c/?q="
 def L(u, txt): return f'<link href="{u}" color="blue"><u>{txt}</u></link>'
 rows = [
- ("1", "Resistore HV 30 kV (R1): 1 GΩ 1 %, 40 kV, 5 W, 105 × 8,8 mm", "Ohmite <b>MOX-4N-131007FE</b>", "–", "1", "<b>1</b>", "<b>Mouser</b> (TME non ha resistori oltre 10 kV)<br/>" + L(M+"MOX-4N-131007FE", "cerca su Mouser")),
+ ("1", "Resistore HV 30 kV (R1): 1 GΩ 5 %, <b>50 kV</b>, 6 W, 130,6 × 8,8 mm (scheda rev3)", "Ohmite <b>MOX-5N-131007JE</b>", "–", "1", "<b>1</b>", "<b>Mouser 588-MOX-5N-131007JE</b><br/>~37 $ · 98 pz a stock (8/12)<br/>" + L(M+"MOX-5N-131007JE", "cerca su Mouser")),
  ("2", "DC-DC 12 V → 9 V 3 A (U2)", "TRACO TSR 3-2490N", "2", "1", "<b>3</b>", "TME <b>TSR3-2490N</b><br/>6,51 € netti · 8 pz a magazzino<br/>" + L(T+"tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/", "pagina TME")),
  ("3", "R6 30 kV (G = 3,32): 23,2 kΩ 0,1 % 0805", "Vishay TNPW080523K2BEEA", "–", "1", "<b>1</b>", "<b>Mouser, con l'Ohmite</b> (su TME a 0,1 % c'è solo in bobine da 5000 pz)<br/>" + L(M+"TNPW080523K2BEEA", "cerca su Mouser")),
  ("4", "R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805", "Vishay TNPW080510K0BEEA", "–", "1", "<b>1</b>", "<b>Mouser, con l'Ohmite</b><br/>" + L(M+"TNPW080510K0BEEA", "cerca su Mouser")),
@@ -56,15 +56,15 @@ def deco(c, d):
     c.drawString(15*mm, h-9*mm, "HV Divider 10 kV / 30 kV · Lista della spesa (TME)")
     c.setFont("DV", 8.5); c.drawRightString(w-15*mm, h-9*mm, "Gruppo DC-Lab · Progetto e PCB: Ivan IZ0JNY")
     c.setFillColor(colors.grey); c.setFont("DV", 7.5)
-    c.drawString(15*mm, 8*mm, "Revisioni: 10 kV rev8 · 30 kV rev2 · 08/12/2026")
+    c.drawString(15*mm, 8*mm, "Revisioni: 10 kV rev8 · 30 kV rev3 · 08/12/2026")
     c.drawRightString(w-15*mm, 8*mm, f"Pagina {d.page}")
     c.restoreState()
 doc = SimpleDocTemplate(sys.argv[1], pagesize=landscape(A4), leftMargin=15*mm, rightMargin=15*mm,
                         topMargin=22*mm, bottomMargin=15*mm, title="Lista spesa TME HV Divider 10 kV / 30 kV", author="Ivan IZ0JNY - DC-Lab")
-story = [Paragraph("Lista della spesa con codici TME: partitori HV 10 kV (rev8) e 30 kV (rev2)", sT), Spacer(1, 3),
+story = [Paragraph("Lista della spesa con codici TME: partitori HV 10 kV (rev8) e 30 kV (rev3)", sT), Spacer(1, 3),
  Paragraph("Quantità per <b>2 schede da 10 kV + 1 scheda da 30 kV</b>. Gli SMD (U1, D1–D3, C1–C7, F2, R4, R5, R8) li monta JLC e non sono in lista. "
            "Codici, prezzi e giacenze TME letti dalle pagine TME l'08/12/2026 (prezzi netti per 1 pezzo, IVA esclusa): le giacenze cambiano, ricontrolla prima di ordinare. "
-           "<b>Ordine Mouser piccolo:</b> MOX-4N-131007FE + TNPW080523K2BEEA + TNPW080510K0BEEA. Se TME non ha ancora GDT e morsetti, aggiungi a Mouser anche 2027-09-BLF ×3 e 1715721 ×9.", sN), Spacer(1, 6), t,
+           "<b>Ordine Mouser piccolo:</b> MOX-5N-131007JE + TNPW080523K2BEEA + TNPW080510K0BEEA. Se TME non ha ancora GDT e morsetti, aggiungi a Mouser anche 2027-09-BLF ×3 e 1715721 ×9.", sN), Spacer(1, 6), t,
  Paragraph("Già in magazzino (non comprare)", sS),
  Paragraph("• 2× 200 MΩ 5 W 15 kV (R1 delle due 10 kV) &nbsp;&nbsp;• 1× 200 kΩ 2 W (R2 di una 10 kV) &nbsp;&nbsp;• 1× 100 kΩ 2 W (R2 della 30 kV)", sN),
  Paragraph("Note", sS),

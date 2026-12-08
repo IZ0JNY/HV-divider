@@ -25,7 +25,7 @@ M = "https://www.mouser.it/c/?q="
 def L(q, txt="cerca su Mouser"):
     return f'<link href="{M}{q}" color="blue"><u>{txt}</u></link>'
 rows = [
- ("1", "Resistore HV 30 kV (R1): 1 GΩ 1 %, 40 kV, 5 W, 105 × 8,8 mm", "Ohmite <b>MOX-4N-131007FE</b><br/>(o MOX-4N-131007JE, 5 %)", "–", "1", "<b>1</b>", L("MOX-4N-131007FE")),
+ ("1", "Resistore HV 30 kV (R1): 1 GΩ 5 %, <b>50 kV</b>, 6 W, 130,6 × 8,8 mm (scheda rev3)", "Ohmite <b>MOX-5N-131007JE</b><br/>Mouser <b>588-MOX-5N-131007JE</b>", "–", "1", "<b>1</b>", L("MOX-5N-131007JE") + "<br/>~37 $ · 98 pz a stock (8/12)"),
  ("2", "DC-DC 12 V → 9 V 3 A (U2)", "TRACO <b>TSR 3-2490N</b>", "2", "1", "<b>3</b>", L("TSR%203-2490N") + '<br/><link href="https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/" color="blue"><u>oppure TME</u></link>'),
  ("3", "R6 30 kV (G = 3,32): 23,2 kΩ 0,1 % 0805", "Vishay <b>TNPW080523K2BEEA</b>", "–", "1", "<b>1</b>", L("TNPW080523K2BEEA")),
  ("4", "R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805", "Vishay <b>TNPW080510K0BEEA</b>", "–", "1", "<b>1</b>", L("TNPW080510K0BEEA")),
@@ -56,15 +56,15 @@ def deco(c, d):
     c.drawString(15*mm, h-9*mm, "HV Divider 10 kV / 30 kV · Lista della spesa")
     c.setFont("DV", 8.5); c.drawRightString(w-15*mm, h-9*mm, "Gruppo DC-Lab · Progetto e PCB: Ivan IZ0JNY")
     c.setFillColor(colors.grey); c.setFont("DV", 7.5)
-    c.drawString(15*mm, 8*mm, "Revisioni: 10 kV rev8 · 30 kV rev2 · 08/12/2026")
+    c.drawString(15*mm, 8*mm, "Revisioni: 10 kV rev8 · 30 kV rev3 · 08/12/2026")
     c.drawRightString(w-15*mm, 8*mm, f"Pagina {d.page}")
     c.restoreState()
 doc = SimpleDocTemplate(sys.argv[1], pagesize=landscape(A4), leftMargin=15*mm, rightMargin=15*mm,
                         topMargin=22*mm, bottomMargin=15*mm, title="Lista spesa HV Divider 10 kV / 30 kV", author="Ivan IZ0JNY - DC-Lab")
-story = [Paragraph("Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev2)", sT), Spacer(1, 3),
+story = [Paragraph("Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev3)", sT), Spacer(1, 3),
  Paragraph("Quantità per <b>2 schede da 10 kV + 1 scheda da 30 kV</b>. Gli SMD (U1, D1–D3, C1–C7, F2, R4, R5, R8) li monta JLC e non sono in lista. "
            "Il file <b>Mouser_BOM_HV_Divider.csv</b> si carica nel <b>BOM Tool di Mouser</b> (mouser.it → BOM Tool → carica file): legge i codici costruttore e mette tutto nel carrello. "
-           "Il numero Mouser di solito è prefisso + codice (es. 588-MOX-4N-131007FE). Prezzi e disponibilità vanno controllati sul sito.", sN), Spacer(1, 6), t,
+           "Il numero Mouser di solito è prefisso + codice (es. 588-MOX-5N-131007JE). Prezzi e disponibilità vanno controllati sul sito.", sN), Spacer(1, 6), t,
  Paragraph("Già in magazzino (non comprare)", sS),
  Paragraph("• 2× 200 MΩ 5 W 15 kV (R1 delle due 10 kV) &nbsp;&nbsp;• 1× 200 kΩ 2 W (R2 di una 10 kV) &nbsp;&nbsp;• 1× 100 kΩ 2 W (R2 della 30 kV)", sN),
  Paragraph("Note", sS),

@@ -111,8 +111,8 @@ Se modifichi il PCB a mano in KiCad, non rilanciare `build_10kv.py`: sovrascrive
 
 Nello schema tutti i collegamenti sono disegnati con fili (nessuna net label). I nomi delle net nel PCB sono quindi quelli automatici di KiCad (es. `Net-(J1-Pin_1)` = HV, `Net-(D3-K)` = GND), usati anche nelle regole `.kicad_dru`.
 
-## Partitore 30 kV (rev2)
+## Partitore 30 kV (rev3)
 
-- Ramo alto: un solo R1 = 1 GΩ 40 kV 5 W (Ohmite MOX-4N, 105 mm), ramo basso R2 = 100 kΩ 2 W: 10001:1, 30 kV = 3,0 V (G = 1) o 10 V con R6 = 23,2 kΩ / R7 = 10 kΩ (G = 3,32).
+- Ramo alto: un solo R1 = 1 GΩ 50 kV 6 W (Ohmite MOX-5N-131007JE, 130,6 mm, passo 145 mm; rev2 usava MOX-4N 40 kV, introvabile), ramo basso R2 = 100 kΩ 2 W: 10001:1, 30 kV = 3,0 V (G = 1) o 10 V con R6 = 23,2 kΩ / R7 = 10 kΩ (G = 3,32).
 - Scheda 222 × 130 mm: HV+ (J1) in alto a sinistra, HV− (J5) in basso a ≥ 150 mm (IPC-2221B B2 senza vernice a 30 kV). Elettronica identica alla 10 kV rev8 (stessa BOM JLC).
 - Rigenerare: `/usr/bin/python3 tools/build_30kv.py` poi `/usr/bin/python3 tools/fab.py HV_Divider_30kV HV_Divider_30kV build_30kv`.
