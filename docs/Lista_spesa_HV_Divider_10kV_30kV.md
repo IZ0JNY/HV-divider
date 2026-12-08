@@ -8,8 +8,8 @@ Quantità per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C
 |---|------|--------------------|:---:|:---:|:---:|------|
 | 1 | Resistore HV 30 kV (R1, uno solo): 1 GΩ 5 %, **50 kV**, 6 W, 130,6 × 8,8 mm (scheda rev3) | Ohmite **MOX-5N-131007JE**, Mouser **588-MOX-5N-131007JE** (~37 $, 98 pz a stock l'8/12) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=MOX-5N-131007JE) |
 | 2 | DC-DC 12 V → 9 V 3 A (U2) | TRACO **TSR 3-2490N** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=TSR%203-2490N) · anche [TME](https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/) |
-| 3 | R6 30 kV (G = 3,32 → 10 V a 30 kV): 23,2 kΩ 0,1 % 0805 | Vishay **TNPW080523K2BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080523K2BEEA) |
-| 4 | R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805 | Vishay **TNPW080510K0BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080510K0BEEA) |
+| 3 | R6 30 kV (G = 3,26 → 9,78 V a 30 kV): 22,6 kΩ 0,1 % 0805 | Panasonic **ERA-6AEB2262V**, Mouser **667-ERA-6AEB2262V** (~0,10 $, 24.782 pz a stock l'8/12) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=ERA-6AEB2262V) |
+| 4 | R7 30 kV (G = 3,26): 10 kΩ 0,1 % 0805 | TE **CPF0805B10KE**, Mouser **279-CPF0805B10KE** (~0,24 $, 15.848 pz a stock l'8/12) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=CPF0805B10KE) |
 | 5 | R6 10 kV (G = 1): 0 Ω 0805 | Vishay **CRCW08050000Z0EA** (o un ponticello di stagno) | 2 | – | **2** | [cerca](https://www.mouser.it/c/?q=CRCW08050000Z0EA) |
 | 6 | Scaricatore a gas F1: 90 V, 2 elettrodi, reofori assiali | Bourns **2027-09-BLF** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=2027-09-BLF) |
 | 7 | Morsetti a vite 2 poli passo 5,08 mm (J2, J3, J6) | Phoenix Contact **1715721** (MKDS 1,5/2-5,08) | 6 | 3 | **9** | [cerca](https://www.mouser.it/c/?q=1715721) |
@@ -26,5 +26,5 @@ Quantità per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C
 ## Note
 - R6 e R7 sono **0805**, non 1206.
 - 10 kV: R2 = 200 kΩ, R6 = 0 Ω, R7 vuota → 10 V a 10 kV.
-- 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): R6 = 0 Ω e R7 vuota → 3,0 V a 30 kV; R6 = 23,2 kΩ e R7 = 10 kΩ → 10 V a 30 kV.
+- 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): R6 = 0 Ω e R7 vuota → 3,0 V a 30 kV; R6 = 22,6 kΩ e R7 = 10 kΩ (G = 3,26) → 9,78 V a 30 kV; fondo scala 10 V = 30,7 kV. (Il 23,2 kΩ 0,1 % 0805 non è disponibile su Mouser.)
 - Alimentatore 12–13 V, almeno 3 A, flottante (non a terra).

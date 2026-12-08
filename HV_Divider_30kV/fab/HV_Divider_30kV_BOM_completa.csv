@@ -19,8 +19,8 @@ BYPASS (open),JP1,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,1,a mano (THT
 100k 2W,R2,R_Axial_L18_D8_P29,,100k 2W vetro (magazzino),1,a mano (THT)
 10k,R4,R_0805_2012Metric,C17414,0805 10k 1%,1,JLC (SMD)
 100R,R5,R_0805_2012Metric,C17408,0805 100R 1%,1,JLC (SMD)
-Rf 0R / 23k2,R6,R_0805_2012Metric,,0805 0R (G=1) / TNPW080523K2BEEA 23.2k 0.1% (G=3.32),1,"a mano (SMD 0805, guadagno)"
-Rg NM / 10k,R7,R_0805_2012Metric,,non montare (G=1) / TNPW080510K0BEEA 10k 0.1% (G=3.32),1,"a mano (SMD 0805, guadagno)"
+Rf 0R / 22k6,R6,R_0805_2012Metric,,0805 0R (G=1) / ERA-6AEB2262V 22.6k 0.1% (G=3.26),1,"a mano (SMD 0805, guadagno)"
+Rg NM / 10k,R7,R_0805_2012Metric,,non montare (G=1) / CPF0805B10KE 10k 0.1% (G=3.26),1,"a mano (SMD 0805, guadagno)"
 4k7,R8,R_0805_2012Metric,C17673,0805 4.7k 1%,1,JLC (SMD)
 OPA197ID,U1,SOIC-8_3.9x4.9mm_P1.27mm,C79274,OPA197IDR,1,JLC (SMD)
 TSR 3-2490N 9V 3A,U2,Converter_DCDC_TRACO_TSR-3N_THT,,"TRACO POWER TSR 3-2490N (9V 3A, non isolato), a mano - TME: https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/",1,a mano (THT)

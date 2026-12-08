@@ -27,8 +27,8 @@ def L(q, txt="cerca su Mouser"):
 rows = [
  ("1", "Resistore HV 30 kV (R1): 1 GΩ 5 %, <b>50 kV</b>, 6 W, 130,6 × 8,8 mm (scheda rev3)", "Ohmite <b>MOX-5N-131007JE</b><br/>Mouser <b>588-MOX-5N-131007JE</b>", "–", "1", "<b>1</b>", L("MOX-5N-131007JE") + "<br/>~37 $ · 98 pz a stock (8/12)"),
  ("2", "DC-DC 12 V → 9 V 3 A (U2)", "TRACO <b>TSR 3-2490N</b>", "2", "1", "<b>3</b>", L("TSR%203-2490N") + '<br/><link href="https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/" color="blue"><u>oppure TME</u></link>'),
- ("3", "R6 30 kV (G = 3,32): 23,2 kΩ 0,1 % 0805", "Vishay <b>TNPW080523K2BEEA</b>", "–", "1", "<b>1</b>", L("TNPW080523K2BEEA")),
- ("4", "R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805", "Vishay <b>TNPW080510K0BEEA</b>", "–", "1", "<b>1</b>", L("TNPW080510K0BEEA")),
+ ("3", "R6 30 kV (G = 3,26): 22,6 kΩ 0,1 % 0805", "Panasonic <b>ERA-6AEB2262V</b>, Mouser <b>667-ERA-6AEB2262V</b>", "–", "1", "<b>1</b>", L("ERA-6AEB2262V")),
+ ("4", "R7 30 kV (G = 3,26): 10 kΩ 0,1 % 0805", "TE <b>CPF0805B10KE</b>, Mouser <b>279-CPF0805B10KE</b>", "–", "1", "<b>1</b>", L("CPF0805B10KE")),
  ("5", "R6 10 kV (G = 1): 0 Ω 0805", "Vishay <b>CRCW08050000Z0EA</b><br/>(o ponticello di stagno)", "2", "–", "<b>2</b>", L("CRCW08050000Z0EA")),
  ("6", "Scaricatore a gas F1: 90 V, 2 elettrodi, assiale", "Bourns <b>2027-09-BLF</b>", "2", "1", "<b>3</b>", L("2027-09-BLF")),
  ("7", "Morsetti a vite 2 poli, passo 5,08 mm (J2, J3, J6)", "Phoenix Contact <b>1715721</b><br/>(MKDS 1,5/2-5,08)", "6", "3", "<b>9</b>", L("1715721")),
@@ -70,6 +70,6 @@ story = [Paragraph("Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev3)"
  Paragraph("Note", sS),
  Paragraph("• R6 e R7 sono <b>0805</b>, non 1206.<br/>"
            "• 10 kV: R2 = 200 kΩ, R6 = 0 Ω, R7 non montata → 10 V a 10 kV.<br/>"
-           "• 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): R6 = 0 Ω e R7 non montata → 3,0 V a 30 kV; R6 = 23,2 kΩ e R7 = 10 kΩ → 10 V a 30 kV.<br/>"
+           "• 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): R6 = 0 Ω e R7 non montata → 3,0 V a 30 kV; R6 = 22,6 kΩ e R7 = 10 kΩ (G = 3,26) → 9,78 V a 30 kV, 10 V = 30,7 kV.<br/>"
            "• Alimentatore 12–13 V, almeno 3 A, flottante (HV− non va a terra).", sN)]
 doc.build(story, onFirstPage=deco, onLaterPages=deco)

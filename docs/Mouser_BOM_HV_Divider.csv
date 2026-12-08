@@ -1,9 +1,9 @@
-Manufacturer Part Number,Manufacturer,Quantity,Description
-MOX-5N-131007JE,Ohmite,1,R1 30 kV: 1 GOhm 5% 50 kV 6 W axial 130.6 x 8.8 mm (Mouser 588-MOX-5N-131007JE)
-TSR 3-2490N,TRACO Power,3,U2: DC-DC 9 V 3 A SIP-3 (2x 10 kV + 1x 30 kV)
-TNPW080523K2BEEA,Vishay,1,R6 30 kV (G=3.32): 23.2k 0.1% 0805
-TNPW080510K0BEEA,Vishay,1,R7 30 kV (G=3.32): 10k 0.1% 0805
-CRCW08050000Z0EA,Vishay,2,R6 10 kV (G=1): 0 Ohm 0805
-2027-09-BLF,Bourns,3,F1: GDT 90 V 2 electrodes axial leads
-1715721,Phoenix Contact,9,J2/J3/J6: screw terminal 2 pos 5.08 mm
-ROX2SJ200K,TE Connectivity,1,R2 10 kV: 200 kOhm 5% 2 W metal oxide axial 16 x 5.5 mm (Mouser 279-ROX2SJ200K)
+Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description
+588-MOX-5N-131007JE,MOX-5N-131007JE,Ohmite,1,R1 30 kV: 1 GOhm 5% 50 kV 6 W axial 130.6 x 8.8 mm
+,TSR 3-2490N,TRACO Power,3,U2: DC-DC 9 V 3 A SIP-3 (2x 10 kV + 1x 30 kV)
+667-ERA-6AEB2262V,ERA-6AEB2262V,Panasonic,1,R6 30 kV (G=3.26): 22.6k 0.1% 0805
+279-CPF0805B10KE,CPF0805B10KE,TE Connectivity,1,R7 30 kV (G=3.26): 10k 0.1% 0805
+71-CRCW0805-0-E3,CRCW08050000Z0EA,Vishay,2,R6 10 kV (G=1): 0 Ohm 0805
+652-2027-09-BLF,2027-09-BLF,Bourns,3,F1: GDT 90 V 2 electrodes axial leads
+651-1715721,1715721,Phoenix Contact,9,J2/J3/J6: screw terminal 2 pos 5.08 mm
+279-ROX2SJ200K,ROX2SJ200K,TE Connectivity,1,R2 10 kV: 200 kOhm 5% 2 W metal oxide axial 16 x 5.5 mm
