@@ -13,7 +13,7 @@ Quantità per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C
 | 5 | R6 10 kV (G = 1): 0 Ω 0805 | Vishay **CRCW08050000Z0EA** (o un ponticello di stagno) | 2 | – | **2** | [cerca](https://www.mouser.it/c/?q=CRCW08050000Z0EA) |
 | 6 | Scaricatore a gas F1: 90 V, 2 elettrodi, reofori assiali | Bourns **2027-09-BLF** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=2027-09-BLF) |
 | 7 | Morsetti a vite 2 poli passo 5,08 mm (J2, J3, J6) | Phoenix Contact **1715721** (MKDS 1,5/2-5,08) | 6 | 3 | **9** | [cerca](https://www.mouser.it/c/?q=1715721) |
-| 8 | Resistore ramo basso 10 kV (R2): 200 kΩ 2 W, corpo ≤ 18 × 8 mm | ne hai 1, ne manca 1: va bene un 200 kΩ 2 W assiale qualsiasi (lavora a 10 V) | 2 | – | **1** | [cerca](https://www.mouser.it/c/passive-components/resistors/through-hole-resistors/?q=200k%202W) |
+| 8 | Resistore ramo basso 10 kV (R2): 200 kΩ 2 W 5 % ossido metallico, 16 × 5,5 mm (entra nel footprint R2: passo 29 mm, foro 1,2 mm) | TE **ROX2SJ200K**, Mouser **279-ROX2SJ200K** (~0,34 $, 7.339 pz a stock l'8/12); ne hai 1, ne manca 1 | 2 | – | **1** | [cerca](https://www.mouser.it/c/?q=ROX2SJ200K) |
 | 9 | Torrette esagonali in nylon M4 F-F 25 mm + viti nylon M4 × 8 | qualsiasi in PA66 | 8 + 16 | 5 + 10 | **13 + 26** | [cerca](https://www.mouser.it/c/?q=nylon%20standoff%20M4%2025mm) (o AliExpress, costano meno) |
 | 10 | Filo HV in silicone | 20 kV per le 10 kV, **40 kV** per la 30 kV | ~1 m | ~1 m | ~2 m | non su Mouser: AliExpress "silicone high voltage wire 40kV" |
 | 11 | Fascette piccole 2,5 mm | – | 4 | 2 | 6 | qualsiasi |

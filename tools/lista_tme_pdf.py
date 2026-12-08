@@ -32,7 +32,7 @@ rows = [
  ("5", "R6 10 kV (G = 1): 0 Ω 0805", "Vishay CRCW08050000Z0EA", "2", "–", "<b>2</b>", "TME <b>CRCW08050000Z0EA</b><br/>0,08 € netti · 30.000 pz a magazzino<br/>" + L(T+"crcw08050000z0ea/resistori-smd/vishay/", "pagina TME")),
  ("6", "Scaricatore a gas F1: 90 V, 2 elettrodi, reofori assiali", "Bourns 2027-09-BLF", "2", "1", "<b>3</b>", "TME <b>2027-09-BLF</b><br/>1,14 € netti · <font color='#C0392B'><b>0 a magazzino oggi</b></font><br/>" + L(T+"2027-09-blf/scaricatori-a-gas/bourns/", "pagina TME")),
  ("7", "Morsetti a vite 2 poli, passo 5,08 mm (J2, J3, J6)", "Phoenix Contact 1715721 (MKDS 1,5/2-5,08)", "6", "3", "<b>9</b>", "TME <b>MKDS1.5/2-5.08</b><br/>0,85 € netti · <font color='#C0392B'><b>0 a magazzino oggi</b></font><br/>" + L(T+"mkds1.5_2-5.08/morsettiere-per-pcb/phoenix-contact/", "pagina TME")),
- ("8", "R2 10 kV: 200 kΩ 2 W assiale, corpo ≤ 18 × 8 mm (ne hai 1)", "qualsiasi 200 kΩ 2 W", "2", "–", "<b>1</b>", "TME o AliExpress"),
+ ("8", "R2 10 kV: 200 kΩ 2 W 5 % assiale, ossido metallico, 16 × 5,5 mm (entra nel footprint R2: passo 29 mm, foro 1,2 mm) (ne hai 1)", "TE <b>ROX2SJ200K</b>, Mouser <b>279-ROX2SJ200K</b> (~0,34 $, 7.339 pz a stock l'8/12)", "2", "–", "<b>1</b>", "Mouser (con l'Ohmite)"),
  ("9", "Torrette nylon M4 F-F 25 mm + viti nylon M4 × 8", "qualsiasi, PA66", "8 + 16", "5 + 10", "<b>13 + 26</b>", "AliExpress (costa meno)"),
  ("10", "Filo HV in silicone (20 kV per le 10 kV, 40 kV per la 30 kV)", "–", "~1 m", "~1 m", "<b>~2 m</b>", "AliExpress"),
  ("11", "Fascette piccole 2,5 mm", "–", "4", "2", "<b>6</b>", "qualsiasi"),

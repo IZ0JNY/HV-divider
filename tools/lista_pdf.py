@@ -32,7 +32,7 @@ rows = [
  ("5", "R6 10 kV (G = 1): 0 Ω 0805", "Vishay <b>CRCW08050000Z0EA</b><br/>(o ponticello di stagno)", "2", "–", "<b>2</b>", L("CRCW08050000Z0EA")),
  ("6", "Scaricatore a gas F1: 90 V, 2 elettrodi, assiale", "Bourns <b>2027-09-BLF</b>", "2", "1", "<b>3</b>", L("2027-09-BLF")),
  ("7", "Morsetti a vite 2 poli, passo 5,08 mm (J2, J3, J6)", "Phoenix Contact <b>1715721</b><br/>(MKDS 1,5/2-5,08)", "6", "3", "<b>9</b>", L("1715721")),
- ("8", "R2 10 kV: 200 kΩ 2 W assiale, corpo ≤ 18 × 8 mm (ne hai 1)", "qualsiasi 200 kΩ 2 W", "2", "–", "<b>1</b>", L("200k%202W")),
+ ("8", "R2 10 kV: 200 kΩ 2 W 5 % assiale, ossido metallico, 16 × 5,5 mm (entra nel footprint R2: passo 29 mm, foro 1,2 mm) (ne hai 1)", "TE <b>ROX2SJ200K</b>, Mouser <b>279-ROX2SJ200K</b> (~0,34 $, 7.339 pz a stock l'8/12)", "2", "–", "<b>1</b>", L("ROX2SJ200K")),
  ("9", "Torrette nylon M4 F-F 25 mm + viti nylon M4 × 8", "qualsiasi, PA66", "8 + 16", "5 + 10", "<b>13 + 26</b>", "AliExpress (costa meno)"),
  ("10", "Filo HV in silicone (20 kV per le 10 kV, 40 kV per la 30 kV)", "–", "~1 m", "~1 m", "<b>~2 m</b>", "AliExpress"),
  ("11", "Fascette piccole 2,5 mm", "–", "4", "2", "<b>6</b>", "qualsiasi"),
