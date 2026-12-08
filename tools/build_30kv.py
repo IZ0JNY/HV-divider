@@ -131,6 +131,17 @@ def pcb():
     put("J5", 140, H - 12)
     j5 = P("J5", "1")
     B.track("GND", [j5, (j5[0], H - 2.5), (153, H - 2.5)], w=1.5, layer="B"); B.via("GND", 153, H - 2.5, 1.0, 0.5)
+    # extra cable-tie hole pairs: HV- wire runs left along the bottom edge and leaves the board parallel to the HV+ wire (J1)
+    pc = pcbgen.pcbnew
+    for i, x in enumerate((110, 80, 50, 20)):
+        fp = pc.FOOTPRINT(B.b); fp.SetFPID(pc.LIB_ID("HV_Divider", "TieHoles_2x2.6_P7")); fp.SetReference("TH%d" % (i + 1)); fp.SetValue("TIE")
+        fp.SetAttributes(pc.FP_EXCLUDE_FROM_BOM | pc.FP_EXCLUDE_FROM_POS_FILES | pc.FP_BOARD_ONLY)
+        for dy in (-3.5, 3.5):
+            p = pc.PAD(fp); p.SetAttribute(pc.PAD_ATTRIB_NPTH); p.SetLayerSet(p.UnplatedHoleMask())
+            p.SetShape(pc.PAD_SHAPE_CIRCLE); p.SetSize(pc.VECTOR2I(pcbgen.mm(2.6), pcbgen.mm(2.6))); p.SetDrillSize(pc.VECTOR2I(pcbgen.mm(2.6), pcbgen.mm(2.6)))
+            p.SetNumber(""); p.SetPos0(pc.VECTOR2I(0, pcbgen.mm(dy))); p.SetPosition(pc.VECTOR2I(0, pcbgen.mm(dy))); fp.Add(p)
+        fp.Reference().SetVisible(False); fp.Value().SetVisible(False)
+        B.b.Add(fp); fp.SetPosition(B.v(x, H - 12))
     for ref, (x, y) in zip(["H1", "H2", "H3", "H4", "H5"], [(4.5, 4.5), (W - 4.5, 4.5), (4.5, H - 4.5), (W - 4.5, H - 4.5), (100, H - 4.5)]):
         put(ref, x, y)
         c = pcbgen.pcbnew.PCB_SHAPE(B.b); c.SetShape(pcbgen.pcbnew.SHAPE_T_CIRCLE); c.SetLayer(pcbgen.pcbnew.F_SilkS)
@@ -267,6 +278,7 @@ def pcb():
     B.hv_warning(22, 92, 20.0)
     B.text("HIGH-VOLTAGE", 72, 86, 4.4, thick=0.75); B.text("30 kV", 72, 96.5, 5.6, thick=0.95)
     B.text("Designer: Ivan IZ0JNY", 72, 108, 2.0, thick=0.3)
+    B.text("<- HV- WIRE (TIE-WRAPS), EXIT LEFT PARALLEL TO HV+", 65, H - 4.5, 1.2, thick=0.2)
     B.text("NO COPPER: HV ISOLATION ZONE", 75, 34, 1.0, thick=0.18)
     bx0, bx1, by0, by1 = 35, 115, 37.5, 47
     for a, b in [((bx0, by0), (bx1, by0)), ((bx1, by0), (bx1, by1)), ((bx1, by1), (bx0, by1)), ((bx0, by1), (bx0, by0))]:
