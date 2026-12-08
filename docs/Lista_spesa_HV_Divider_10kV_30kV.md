@@ -7,7 +7,7 @@ I link TME aprono la ricerca del codice: il sito di TME non si lascia leggere in
 | # | Cosa | Codice consigliato | Q.tà 10 kV (×2) | Q.tà 30 kV (×1) | Totale | Dove |
 |---|------|--------------------|:---:|:---:|:---:|------|
 | 1 | DC-DC 12 V → 9 V 3 A (U2) | TRACO TSR 3-2490N | 2 | 1 | **3** | [TME](https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/) |
-| 2 | Resistore HV in vetro, ramo alto 30 kV (R1A, R1B) | 500 MΩ 10 W, corpo **100 × 9 mm** (come i tuoi 10 W) | – | 2 | **2** | AliExpress, cerca "RI80 10W 500M". Attenzione: il Token RI80-10 originale è lungo 144 mm e non entra |
+| 2 | Resistore HV in vetro, ramo alto 30 kV (R1A, R1B) | 500 MΩ 10 W, corpo **100 × 9 mm** (come i tuoi 10 W) | – | 2 | **2** | AliExpress/eBay: cerca "RI80 10W 500M" (versione cinese 9 × 100 mm, 30 kV), es. [eBay RI80-10W 30KV](https://www.ebay.com/itm/404023004884) scegliendo il valore 500M. Il Token RI80-10 originale è lungo 144 mm e non entra |
 | 3 | Resistore HV in vetro, 10 kV (R1) | 200 MΩ 5 W 15 kV | 2 | – | 0 | già in magazzino (2 pz) |
 | 4 | Resistore in vetro, ramo basso 10 kV (R2) | 200 kΩ 2 W | 2 | – | **1** | ne hai 1 in magazzino, ne manca 1 |
 | 5 | Resistore ramo basso 30 kV (R2) | 300 kΩ 10 W (100 × 9 mm) | – | 1 | 0 | già in magazzino |
