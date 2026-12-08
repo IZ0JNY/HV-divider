@@ -133,7 +133,7 @@ def pcb():
     B.track("GND", [j5, (j5[0], H - 2.5), (153, H - 2.5)], w=1.5, layer="B"); B.via("GND", 153, H - 2.5, 1.0, 0.5)
     # extra cable-tie hole pairs: HV- wire runs left along the bottom edge and leaves the board parallel to the HV+ wire (J1)
     pc = pcbgen.pcbnew
-    for i, x in enumerate(range(125, 10, -10)):
+    for i, x in enumerate(range(125, 10, -20)):
         fp = pc.FOOTPRINT(B.b); fp.SetFPID(pc.LIB_ID("HV_Divider", "TieHoles_2x2.6_P7")); fp.SetReference("TH%d" % (i + 1)); fp.SetValue("TIE")
         fp.SetAttributes(pc.FP_EXCLUDE_FROM_BOM | pc.FP_EXCLUDE_FROM_POS_FILES | pc.FP_BOARD_ONLY)
         for dy in (-3.5, 3.5):
