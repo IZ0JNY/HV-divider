@@ -1,29 +1,30 @@
 # Lista della spesa: partitori HV 10 kV (rev8) e 30 kV (rev2, un solo resistore HV)
 
-Quantità calcolate per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C1–C7, F2, R4, R5, R8) li monta JLC e non sono in lista.
+Quantità per **2 schede da 10 kV + 1 scheda da 30 kV**. Gli SMD (U1, D1–D3, C1–C7, F2, R4, R5, R8) li monta JLC e non sono in lista.
 
-I link TME aprono la ricerca del codice: il sito di TME non si lascia leggere in automatico, quindi prezzi e disponibilità vanno controllati lì.
+**Mouser:** il file `Mouser_BOM_HV_Divider.csv` si carica direttamente nel **BOM Tool di Mouser** (mouser.it → BOM Tool → carica file): legge i codici costruttore e ti mette tutto nel carrello con le quantità. I link qui sotto aprono la ricerca Mouser del codice costruttore; il numero Mouser lo trovi sulla pagina (di solito è prefisso + codice, es. 588-MOX-4N-131007FE). Da qui non riesco a leggere il sito Mouser, quindi prezzi e disponibilità controllali lì.
 
-| # | Cosa | Codice consigliato | Q.tà 10 kV (×2) | Q.tà 30 kV (×1) | Totale | Dove |
+| # | Cosa | Codice costruttore | 10 kV (×2) | 30 kV (×1) | Totale | Mouser |
 |---|------|--------------------|:---:|:---:|:---:|------|
-| 1 | DC-DC 12 V → 9 V 3 A (U2) | TRACO TSR 3-2490N | 2 | 1 | **3** | [TME](https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/) |
-| 2 | Resistore HV, ramo alto 30 kV (R1, **uno solo**) | **Ohmite MOX-4N-131007FE** (1 GΩ 1 %, 40 kV, 5 W, 105 × 8,8 mm); va bene anche MOX-4N-131007JE (5 %) | – | 1 | **1** | [Farnell/element14](https://my.element14.com/ohmite/mox-4n-131007je/res-1g-5-5w-axial-thick-film/dp/2364047), Mouser, Digi-Key |
-| 3 | Resistore HV in vetro, 10 kV (R1) | 200 MΩ 5 W 15 kV | 2 | – | 0 | già in magazzino (2 pz) |
-| 4 | Resistore in vetro, ramo basso 10 kV (R2) | 200 kΩ 2 W | 2 | – | **1** | ne hai 1 in magazzino, ne manca 1 |
-| 5 | Resistore ramo basso 30 kV (R2) | 100 kΩ 2 W (18 × 8 mm) | – | 1 | 0 | già in magazzino |
-| 6 | R6 per G = 1 (10 kV, 10 V a 10 kV) | 0 Ω **0805** (o un ponticello di stagno) | 2 | – | **2** | qualsiasi 0805 0 Ω |
-| 7 | R6 per G = 3,32 (30 kV, 10 V a 30 kV) | 23,2 kΩ 0,1 % **0805**, Vishay TNPW080523K2BEEA | – | 1 | **1** | [TME](https://www.tme.eu/it/katalog/?queryPhrase=TNPW080523K2BEEA) |
-| 8 | R7 per G = 3,32 (30 kV) | 10 kΩ 0,1 % **0805**, Vishay TNPW080510K0BEEA | – | 1 | **1** | [TME](https://www.tme.eu/it/katalog/?queryPhrase=TNPW080510K0BEEA) |
-| 9 | Scaricatore a gas F1, 90 V, 2 elettrodi, assiale con reofori (Ø 8 × 6 mm) | Bourns 2027-09-BLF (o equivalente con fili) | 2 | 1 | **3** | [TME](https://www.tme.eu/it/katalog/?queryPhrase=2027-09-B) |
-| 10 | Morsetti a vite 2 poli, passo 5,08 mm (J2, J3, J6) | Phoenix MKDS 1,5/2-5,08 (1715721) o Kangnex WJ500V-5.08-2P | 6 | 3 | **9** | [TME](https://www.tme.eu/it/katalog/?queryPhrase=1715721) |
-| 11 | Torrette esagonali in **nylon** M4, femmina-femmina, alte 25 mm | qualsiasi in poliammide PA66 | 8 | 5 | **13** | TME o AliExpress |
-| 12 | Viti in nylon M4 × 8 mm (2 per torretta) | poliammide | 16 | 10 | **26** | TME o AliExpress |
-| 13 | Filo HV in silicone (HV+ e HV−) | isolato almeno 20 kV per la 10 kV, **40 kV** per la 30 kV | ~1 m | ~1 m | ~2 m | AliExpress, cerca "silicone high voltage wire 40kV" |
-| 14 | Fascette piccole (fissaggio fili HV) | 2,5 mm | 4 | 2 | 6 | qualsiasi |
+| 1 | Resistore HV 30 kV (R1, uno solo): 1 GΩ 1 %, 40 kV, 5 W, 105 × 8,8 mm | Ohmite **MOX-4N-131007FE** (oppure MOX-4N-131007JE, 5 %) | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=MOX-4N-131007FE) |
+| 2 | DC-DC 12 V → 9 V 3 A (U2) | TRACO **TSR 3-2490N** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=TSR%203-2490N) · anche [TME](https://www.tme.eu/it/details/tsr3-2490n/convertitori-dc-dc/traco-power/tsr-3-2490n/) |
+| 3 | R6 30 kV (G = 3,32 → 10 V a 30 kV): 23,2 kΩ 0,1 % 0805 | Vishay **TNPW080523K2BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080523K2BEEA) |
+| 4 | R7 30 kV (G = 3,32): 10 kΩ 0,1 % 0805 | Vishay **TNPW080510K0BEEA** | – | 1 | **1** | [cerca](https://www.mouser.it/c/?q=TNPW080510K0BEEA) |
+| 5 | R6 10 kV (G = 1): 0 Ω 0805 | Vishay **CRCW08050000Z0EA** (o un ponticello di stagno) | 2 | – | **2** | [cerca](https://www.mouser.it/c/?q=CRCW08050000Z0EA) |
+| 6 | Scaricatore a gas F1: 90 V, 2 elettrodi, reofori assiali | Bourns **2027-09-BLF** | 2 | 1 | **3** | [cerca](https://www.mouser.it/c/?q=2027-09-BLF) |
+| 7 | Morsetti a vite 2 poli passo 5,08 mm (J2, J3, J6) | Phoenix Contact **1715721** (MKDS 1,5/2-5,08) | 6 | 3 | **9** | [cerca](https://www.mouser.it/c/?q=1715721) |
+| 8 | Resistore ramo basso 10 kV (R2): 200 kΩ 2 W, corpo ≤ 18 × 8 mm | ne hai 1, ne manca 1: va bene un 200 kΩ 2 W assiale qualsiasi (lavora a 10 V) | 2 | – | **1** | [cerca](https://www.mouser.it/c/passive-components/resistors/through-hole-resistors/?q=200k%202W) |
+| 9 | Torrette esagonali in nylon M4 F-F 25 mm + viti nylon M4 × 8 | qualsiasi in PA66 | 8 + 16 | 5 + 10 | **13 + 26** | [cerca](https://www.mouser.it/c/?q=nylon%20standoff%20M4%2025mm) (o AliExpress, costano meno) |
+| 10 | Filo HV in silicone | 20 kV per le 10 kV, **40 kV** per la 30 kV | ~1 m | ~1 m | ~2 m | non su Mouser: AliExpress "silicone high voltage wire 40kV" |
+| 11 | Fascette piccole 2,5 mm | – | 4 | 2 | 6 | qualsiasi |
+
+## Già in magazzino (non comprare)
+- 2× 200 MΩ 5 W 15 kV (R1 delle due 10 kV).
+- 1× 200 kΩ 2 W (R2 di una 10 kV).
+- 1× 100 kΩ 2 W (R2 della 30 kV).
 
 ## Note
-
-- R6 e R7 sono **0805**, non 1206: il footprint sulla scheda è 0805.
-- Sulle schede da 10 kV, con R2 = 200 kΩ, serve solo R6 = 0 Ω (G = 1) e R7 resta vuota.
-- Sulla 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): con R6 = 0 Ω e R7 vuota escono 3,0 V a 30 kV; con R6 = 23,2 kΩ e R7 = 10 kΩ (G = 3,32) escono 10 V a 30 kV.
-- Alimentatore 12–13 V, almeno 3 A, flottante (non a terra), uno per scheda o condiviso.
+- R6 e R7 sono **0805**, non 1206.
+- 10 kV: R2 = 200 kΩ, R6 = 0 Ω, R7 vuota → 10 V a 10 kV.
+- 30 kV (R1 1 GΩ + R2 100 kΩ = 10001:1): R6 = 0 Ω e R7 vuota → 3,0 V a 30 kV; R6 = 23,2 kΩ e R7 = 10 kΩ → 10 V a 30 kV.
+- Alimentatore 12–13 V, almeno 3 A, flottante (non a terra).
